@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<base target="_top">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#EEF1F4">
+<title>Buget – demo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper:#EEF1F4; --surface:#FFFFFF; --ink:#1C2430; --mute:#6A7584; --line:#D9DEE5; --track:#DDE2E8;
+    --bt:#0F8B8D; --tichete:#E39B00; --over:#D64545; --warn:#E39B00;
+    --r-lg:22px; --r-sm:10px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --paper:#151A21; --surface:#1E252E; --ink:#E9EDF2; --mute:#8F9AA8; --line:#2C3541; --track:#2C3541; --bt:#2FB5B7; --tichete:#F2B33D; --over:#EF6A6A; --warn:#F2B33D; }
+  }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html, body { margin:0; background:var(--paper); color:var(--ink); }
+  body { font:16px/1.4 "Barlow", -apple-system, system-ui, sans-serif; padding:14px 18px 120px; max-width:520px; margin:0 auto; }
+  .num { font-family:"Barlow Condensed", "Barlow", sans-serif; font-variant-numeric:tabular-nums; }
+  button { font:inherit; color:inherit; cursor:pointer; }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline:2px solid var(--bt); outline-offset:2px; }
+
+  /* Bara de sus */
+  .top { display:flex; align-items:center; justify-content:space-between; }
+  .luna { font-size:22px; font-weight:600; }
+  .stare { font-size:13px; color:var(--mute); }
+  .ref { width:42px; height:42px; border-radius:21px; border:1px solid var(--line); background:var(--surface); font-size:20px; line-height:1; }
+  .ref.spin { animation:rot .9s linear infinite; }
+  @keyframes rot { to { transform:rotate(360deg); } }
+
+  /* Cadranul */
+  .cadran { position:relative; margin:6px auto 0; width:100%; max-width:340px; }
+  .cadran svg { display:block; width:100%; height:auto; }
+  .centru { position:absolute; left:0; right:0; top:38%; text-align:center; }
+  .peZi { font-size:64px; font-weight:700; line-height:.95; letter-spacing:-.5px; }
+  .peZi small { font-size:24px; font-weight:600; margin-left:3px; }
+  .subPeZi { font-size:14px; color:var(--mute); margin-top:4px; }
+  .ritm { text-align:center; font-size:15px; margin:-18px 0 18px; font-weight:500; }
+  .ritm .subPeZi { margin:0 0 2px; }
+  .ritm b { font-weight:600; }
+
+  /* Cele două surse de bani */
+  .surse { display:grid; grid-template-columns:1fr 1fr; background:var(--surface); border-radius:var(--r-lg); overflow:hidden; }
+  .sursa { padding:14px 16px 15px; position:relative; }
+  .sursa + .sursa { border-left:1px solid var(--line); }
+  .sursa::before { content:""; position:absolute; left:16px; top:0; width:28px; height:3px; border-radius:0 0 3px 3px; }
+  .sursa.bt::before { background:var(--bt); }
+  .sursa.tk::before { background:var(--tichete); }
+  .sursa .nume { font-size:13px; color:var(--mute); }
+  .sursa .val { font-size:30px; font-weight:600; line-height:1.1; }
+  .sursa .det { font-size:13px; color:var(--mute); }
+
+  h2 { font-size:17px; font-weight:600; margin:26px 2px 8px; }
+
+  /* Categorii */
+  .lista { background:var(--surface); border-radius:var(--r-lg); padding:4px 16px; }
+  .cat { padding:11px 0; border-bottom:1px solid var(--line); }
+  .cat:last-child { border-bottom:0; }
+  .cat .r1 { display:flex; justify-content:space-between; gap:10px; font-size:15px; }
+  .cat .r1 .num { font-size:17px; white-space:nowrap; }
+  .cat .r2 { font-size:12.5px; color:var(--mute); margin-top:1px; }
+  .bara { height:6px; background:var(--track); border-radius:3px; margin-top:6px; overflow:hidden; position:relative; }
+  .bara i { position:absolute; left:0; top:0; bottom:0; border-radius:3px; }
+  .bara .azi { position:absolute; top:-2px; bottom:-2px; width:2px; background:var(--ink); opacity:.35; }
+  .maiMult { display:block; width:100%; background:none; border:0; color:var(--bt); font-weight:600; padding:10px 0 8px; }
+
+  /* Tranzacții */
+  .zi { font-size:13px; color:var(--mute); margin:14px 2px 4px; }
+  .tx { display:flex; align-items:center; gap:12px; padding:9px 0; border-bottom:1px solid var(--line); }
+  .tx:last-child { border-bottom:0; }
+  .punct { width:9px; height:9px; border-radius:50%; flex:none; background:var(--mute); }
+  .punct.BT { background:var(--bt); } .punct.Up { background:var(--tichete); }
+  .tx .txt { flex:1; min-width:0; }
+  .tx .com { font-size:15px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .tx .cat2 { font-size:12.5px; color:var(--mute); }
+  .tx .suma { font-size:18px; font-weight:600; white-space:nowrap; }
+  .tx .suma.in { color:var(--bt); }
+  .tx.respins { opacity:.45; } .tx.respins .suma { text-decoration:line-through; }
+  .gol { color:var(--mute); font-size:14px; padding:14px 0; }
+
+  /* Butonul de adăugare + foaia de jos */
+  .fab { position:fixed; left:50%; transform:translateX(-50%); bottom:calc(18px + env(safe-area-inset-bottom)); height:56px; padding:0 30px;
+         border-radius:28px; border:0; background:var(--ink); color:var(--paper); font-size:17px; font-weight:600; box-shadow:0 6px 20px rgba(28,36,48,.28); }
+  .fundal { position:fixed; inset:0; background:rgba(10,14,20,.38); opacity:0; pointer-events:none; transition:opacity .2s; }
+  .foaie { position:fixed; left:0; right:0; bottom:0; max-width:520px; margin:0 auto; background:var(--surface); border-radius:24px 24px 0 0;
+           padding:10px 18px calc(22px + env(safe-area-inset-bottom)); transform:translateY(105%); visibility:hidden; transition:transform .28s cubic-bezier(.2,.8,.2,1), visibility 0s .28s; }
+  .fundal.on { opacity:1; pointer-events:auto; }
+  .foaie.on { transform:none; visibility:visible; transition:transform .28s cubic-bezier(.2,.8,.2,1); }
+  .maner { width:40px; height:5px; border-radius:3px; background:var(--line); margin:0 auto 12px; }
+  .seg { display:flex; background:var(--paper); border-radius:12px; padding:3px; margin-bottom:8px; }
+  .seg button { flex:1; border:0; background:none; padding:9px 4px; border-radius:9px; font-size:15px; font-weight:500; color:var(--mute); }
+  .seg button.on { background:var(--surface); color:var(--ink); box-shadow:0 1px 3px rgba(0,0,0,.12); }
+  .sumaIn { display:flex; align-items:baseline; justify-content:center; gap:6px; margin:12px 0 6px; }
+  .sumaIn input { width:70%; border:0; background:none; text-align:center; font:700 52px/1 "Barlow Condensed", sans-serif; color:var(--ink); padding:0; }
+  .sumaIn input:focus-visible { outline:none; }
+  .sumaIn input::placeholder { color:var(--track); }
+  .sumaIn span { font-size:20px; color:var(--mute); font-weight:600; }
+  .camp { width:100%; font-size:17px; padding:12px 14px; border-radius:var(--r-sm); border:1px solid var(--line); background:var(--paper); color:var(--ink); margin-top:8px; }
+  .salveaza { width:100%; margin-top:14px; height:52px; border:0; border-radius:14px; background:var(--bt); color:#fff; font-size:17px; font-weight:600; }
+  .salveaza:disabled { opacity:.5; }
+  .msg { text-align:center; font-size:14px; min-height:20px; margin-top:8px; color:var(--mute); }
+
+  #login { display:none; background:var(--surface); border-radius:var(--r-lg); padding:20px; margin-top:30px; }
+  #login p { color:var(--mute); font-size:14px; margin:4px 0 10px; }
+
+  @media (prefers-reduced-motion: reduce) { * { transition:none !important; animation:none !important; } }
+
+  /* Navigare luni + butoane sus */
+  .top { gap:8px; }
+  .lunaNav { display:flex; align-items:center; gap:2px; margin-left:-8px; }
+  .nav { width:34px; height:40px; border:0; background:none; font-size:26px; line-height:1; color:var(--mute); }
+  .nav:disabled { opacity:.25; }
+  .actiuni { display:flex; gap:8px; }
+  .lunaTrecuta { text-align:center; font-size:15px; color:var(--mute); margin:-8px 0 16px; }
+
+  .tx { width:100%; border:0; border-bottom:1px solid var(--line); background:none; text-align:left; }
+  .tx:active { background:var(--paper); }
+
+  /* Foaia de editare tranzacție */
+  .txCap { text-align:center; margin:4px 0 10px; }
+  .txCap .com { font-size:17px; font-weight:600; }
+  .txCap .suma { font-size:34px; font-weight:700; }
+  .txCap .det { font-size:13px; color:var(--mute); }
+  .bif { display:flex; gap:10px; align-items:flex-start; font-size:15px; margin:12px 2px 2px; }
+  .bif input { width:22px; height:22px; margin:0; flex:none; accent-color:var(--bt); }
+  .sterge { width:100%; margin-top:10px; height:46px; border:1px solid var(--line); border-radius:14px; background:none; color:var(--over); font-weight:600; }
+  .sterge.confirma { background:var(--over); color:#fff; border-color:var(--over); }
+
+  /* Ecranul de setări */
+  .setari { position:fixed; inset:0; background:var(--paper); overflow-y:auto; -webkit-overflow-scrolling:touch; transform:translateX(100%); visibility:hidden;
+            transition:transform .28s cubic-bezier(.2,.8,.2,1), visibility 0s .28s; z-index:5; }
+  .setari.on { transform:none; visibility:visible; transition:transform .28s cubic-bezier(.2,.8,.2,1); }
+  .setari .in { max-width:520px; margin:0 auto; padding:14px 18px 60px; }
+  .setari .seg { position:sticky; top:0; z-index:2; margin:10px 0 14px; box-shadow:0 0 0 6px var(--paper); }
+  .explic { font-size:14px; color:var(--mute); margin:0 2px 12px; }
+  .rand { background:var(--surface); border-radius:16px; padding:12px; margin-bottom:8px; }
+  .rand .l1 { display:flex; gap:8px; align-items:center; }
+  .rand input[type=text] { flex:1; min-width:0; font-size:16px; padding:9px 10px; border-radius:var(--r-sm); border:1px solid var(--line); background:var(--paper); color:var(--ink); }
+  .rand input.sumaMica { flex:0 0 112px; text-align:right; font-family:"Barlow Condensed", sans-serif; font-size:19px; }
+  .rand select { font-size:15px; padding:9px 8px; border-radius:var(--r-sm); border:1px solid var(--line); background:var(--paper); color:var(--ink); max-width:55%; }
+  .rand .l2 { display:flex; gap:8px; margin-top:8px; }
+  .rand .l2 .seg { margin:0; flex:1; position:static; box-shadow:none; }
+  .rand .l2 .seg button { padding:6px 2px; font-size:14px; }
+  .x { flex:none; width:36px; height:36px; border-radius:18px; border:0; background:var(--paper); color:var(--mute); font-size:18px; }
+  .adaugaRand { width:100%; height:46px; border:1.5px dashed var(--line); border-radius:14px; background:none; color:var(--bt); font-weight:600; margin:4px 0 6px; }
+  .bilant { background:var(--surface); border-radius:16px; padding:12px 14px; margin-bottom:12px; font-size:15px; }
+  .bilant div { display:flex; justify-content:space-between; padding:2px 0; }
+  .bilant .tot { border-top:1px solid var(--line); margin-top:4px; padding-top:6px; font-weight:600; }
+  .salveazaFix { position:sticky; bottom:calc(10px + env(safe-area-inset-bottom)); }
+  .filtru { margin:14px 0 0; }
+  .ini { display:inline-flex; align-items:center; justify-content:center; width:18px; height:18px; border-radius:9px; font-size:11px; font-weight:600;
+         background:var(--paper); color:var(--mute); margin-left:6px; vertical-align:1px; }
+  .ini.T { background:rgba(15,139,141,.15); color:var(--bt); } .ini.G { background:rgba(227,155,0,.18); color:var(--tichete); }
+  .lblCine { font-size:13px; color:var(--mute); margin:12px 2px 4px; }
+  .econ { margin-top:12px; background:var(--surface); border-radius:var(--r-lg); padding:12px 16px 10px; cursor:pointer; }
+  .econ .cap { display:flex; justify-content:space-between; align-items:baseline; }
+  .econ .cap .nume { font-size:13px; color:var(--mute); }
+  .econ .cap .val { font-size:28px; font-weight:600; }
+  .econ .delta { font-size:13px; color:var(--mute); margin-top:1px; }
+  .econ .conturiEc { display:flex; flex-wrap:wrap; gap:4px 16px; margin-top:8px; padding-top:8px; border-top:1px solid var(--line); font-size:14px; }
+  .econ .conturiEc span b { font-weight:600; }
+  .vechi { font-size:12px; color:var(--mute); margin-top:6px; }
+  .dat { margin-top:12px; background:var(--surface); border-radius:var(--r-lg); padding:12px 16px; cursor:pointer; }
+  .dat .r { display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
+  .dat .r + .r { margin-top:4px; }
+  .dat .et { font-size:13px; color:var(--mute); }
+  .dat .v { font-size:22px; font-weight:600; }
+  .dat .urm { font-size:13px; color:var(--mute); margin-top:6px; }
+  .datorie { background:var(--surface); border-radius:16px; padding:14px; margin-bottom:10px; }
+  .datorie .sus { display:flex; justify-content:space-between; gap:10px; align-items:baseline; }
+  .datorie .pers { font-size:17px; font-weight:600; }
+  .datorie .rest { font-size:22px; font-weight:600; white-space:nowrap; }
+  .datorie .info { font-size:13px; color:var(--mute); margin-top:2px; }
+  .datorie .scad.tarziu { color:var(--over); font-weight:600; }
+  .datorie .act { display:flex; gap:8px; margin-top:10px; }
+  .datorie .act button { flex:1; height:40px; border-radius:12px; border:1px solid var(--line); background:var(--paper); font-weight:600; font-size:15px; }
+  .datorie .act .prim { background:var(--bt); color:#fff; border-color:var(--bt); }
+  .datorie .act .sec.confirma { background:var(--over); color:#fff; border-color:var(--over); }
+  .formMic { margin-top:10px; padding-top:10px; border-top:1px solid var(--line); }
+  .formMic .camp { margin-top:6px; }
+  .dir.out .rest { color:var(--over); } .dir.in .rest { color:var(--bt); }
+  .cauta { width:100%; font-size:16px; padding:10px 12px; border-radius:var(--r-sm); border:1px solid var(--line); background:var(--surface); color:var(--ink); margin-bottom:10px; }
+  .demoBar { background:var(--surface); border:1.5px dashed var(--tichete); border-radius:16px; padding:12px 14px; margin-bottom:14px; font-size:14px; color:var(--mute); }
+  .demoBar b { color:var(--ink); }
+  .demoBar button { margin-top:10px; width:100%; height:42px; border-radius:12px; border:0; background:var(--tichete); color:#1C2430; font-weight:600; font-size:15px; }
+  .demoMsg { margin-top:8px; font-size:13px; color:var(--bt); }
+  .demoMsg:empty { display:none; }
+</style>
+</head>
+<body>
+  <div class="demoBar" role="note">
+    <div><b>Demo cu date fictive.</b> Poți apăsa orice; nimic nu se salvează, iar la reîncărcare totul revine la început.</div>
+    <button onclick="simuleazaSms()">Simulează o plată cu cardul</button>
+    <div id="demoMsg" class="demoMsg"></div>
+  </div>
+  <div id="login">
+    <div class="luna">Buget</div>
+    <p>Scrie cheia secretă din foaia Config. Ca să nu ți-o mai ceară, deschide linkul cu <b>?k=cheia</b> la final și salvează-l pe ecran.</p>
+    <input id="cheie" class="camp" type="password" autocomplete="off" placeholder="Cheia secretă">
+    <button class="salveaza" onclick="salveazaCheia()">Intră</button>
+    <div class="msg" id="loginMsg"></div>
+  </div>
+
+  <main id="app" hidden>
+    <div class="top">
+      <div>
+        <div class="lunaNav">
+          <button class="nav" onclick="schimbaLuna(-1)" aria-label="Luna anterioară">‹</button>
+          <div class="luna" id="luna">Buget</div>
+          <button class="nav" id="navUrm" onclick="schimbaLuna(1)" aria-label="Luna următoare">›</button>
+        </div>
+        <div class="stare" id="actualizat">Se încarcă…</div>
+      </div>
+      <div class="actiuni">
+        <button id="btnRef" class="ref" onclick="incarca()" aria-label="Actualizează">↻</button>
+        <button class="ref" onclick="deschideSetari()" aria-label="Setări">⚙︎</button>
+      </div>
+    </div>
+
+    <div class="cadran" aria-live="polite">
+      <svg viewBox="0 0 300 250" role="img" aria-label="Cât din bugetul lunar din BT ai cheltuit">
+        <path id="arcTrack" d="" fill="none" stroke="var(--track)" stroke-width="16" stroke-linecap="round" pathLength="100"/>
+        <path id="arcSpent" d="" fill="none" stroke="var(--bt)" stroke-width="16" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/>
+        <line id="tickAzi" x1="0" y1="0" x2="0" y2="0" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
+        <text id="lblAzi" x="0" y="0" font-size="12" fill="var(--mute)" text-anchor="middle" font-family="Barlow, sans-serif">azi</text>
+      </svg>
+      <div class="centru">
+        <div class="peZi num" id="peZiBT">–</div>
+        <div class="subPeZi" id="subPeZi">de cheltuit azi din BT</div>
+      </div>
+    </div>
+    <div class="ritm"><div class="subPeZi" id="ramasLinie"></div><div id="ritm"></div></div>
+
+    <div class="surse">
+      <div class="sursa bt">
+        <div class="nume">Sold BT</div>
+        <div class="val num" id="soldBT">–</div>
+        <div class="det" id="cheltLuna">&nbsp;</div>
+      </div>
+      <div class="sursa tk">
+        <div class="nume">Tichete</div>
+        <div class="val num" id="soldT">–</div>
+        <div class="det" id="peZiT">&nbsp;</div>
+      </div>
+    </div>
+
+    <div class="econ" id="econ" onclick="deschideSetari('economii')" role="button" aria-label="Economii. Atinge ca să actualizezi" hidden></div>
+
+    <div class="dat" id="dat" onclick="deschideDatorii()" role="button" aria-label="Datorii"></div>
+
+    <div class="seg filtru" id="segFiltru" role="tablist" aria-label="Arată cheltuielile pentru"></div>
+
+    <h2 id="titluCat">Unde s-au dus banii luna asta</h2>
+    <div class="lista" id="tabel"></div>
+
+    <h2>Tranzacții</h2>
+    <div class="lista" id="ultimele"></div>
+  </main>
+
+  <button class="fab" id="fab" onclick="deschide('foaieAdd')" hidden>+ Adaugă</button>
+  <div class="fundal" id="fundal" onclick="inchide()"></div>
+
+  <!-- Adăugare -->
+  <div class="foaie" id="foaieAdd" role="dialog" aria-label="Adaugă o tranzacție">
+    <div class="maner"></div>
+    <div class="seg" id="segTip">
+      <button data-v="Cheltuiala" class="on">Cheltuială</button><button data-v="Venit">Alimentare / venit</button>
+    </div>
+    <div class="seg" id="segCont">
+
+    </div>
+    <div class="sumaIn"><input id="suma" type="text" inputmode="decimal" placeholder="0" aria-label="Suma în lei"><span>lei</span></div>
+    <input id="com" class="camp" type="text" placeholder="Unde? ex. Lidl" aria-label="Unde">
+    <select id="cat" class="camp" aria-label="Categorie" onchange="arataEcon()"><option value="">Categorie automată</option></select>
+    <div id="boxEcon" hidden>
+      <select id="contEc" class="camp" aria-label="Contul de economii"></select>
+      <div class="msg" id="hintEcon" style="text-align:left;margin-top:6px"></div>
+    </div>
+    <button class="salveaza" id="btnAdd" onclick="adauga()">Salvează</button>
+    <div class="msg" id="addMsg"></div>
+  </div>
+
+  <!-- Editare tranzacție -->
+  <div class="foaie" id="foaieTx" role="dialog" aria-label="Editează tranzacția">
+    <div class="maner"></div>
+    <div class="txCap">
+      <div class="com" id="txCom"></div>
+      <div class="suma num" id="txSuma"></div>
+      <div class="det" id="txDet"></div>
+    </div>
+    <select id="txCat" class="camp" aria-label="Categorie"></select>
+    <div class="lblCine">Cine a cheltuit</div>
+    <div class="seg" id="segCine"></div>
+    <label class="bif"><input type="checkbox" id="txReg"><span id="txRegTxt">Pune mereu acest comerciant în categoria asta</span></label>
+    <button class="salveaza" id="btnTx" onclick="salveazaTx()">Salvează</button>
+    <button class="sterge" id="btnDel" onclick="stergeTx()">Șterge tranzacția</button>
+    <div class="msg" id="txMsg"></div>
+  </div>
+
+  <!-- Datorii -->
+  <div class="setari" id="datorii" role="dialog" aria-label="Datorii">
+    <div class="in">
+      <div class="top">
+        <div class="luna">Datorii</div>
+        <button class="ref" onclick="inchideDatorii()" aria-label="Închide">✕</button>
+      </div>
+      <div id="datCont" style="margin-top:12px"><div class="gol">Se încarcă…</div></div>
+    </div>
+  </div>
+
+  <!-- Setări -->
+  <div class="setari" id="setari" role="dialog" aria-label="Setări">
+    <div class="in">
+      <div class="top">
+        <div class="luna">Setări</div>
+        <button class="ref" onclick="inchideSetari()" aria-label="Închide setările">✕</button>
+      </div>
+      <div class="seg" id="segSet">
+        <button data-v="buget" class="on">Buget</button><button data-v="venituri">Venituri</button><button data-v="reguli">Reguli</button><button data-v="solduri">Solduri</button><button data-v="economii">Economii</button>
+      </div>
+      <div id="setCont"><div class="gol">Se încarcă…</div></div>
+    </div>
+  </div>
+
+<script>
+// ───────────── DEMO: înlocuiește serverul Google cu date fictive, în memorie ─────────────
+(function () {
+  var EU = 'Andrei', PERS = ['Andrei', 'Maria'];
+  var CONTURI = ['BT', 'Up Andrei', 'Up Maria', 'Numerar Andrei', 'Numerar Maria'];
+  var CAT_VENIT = ['Salariu', 'Tichete de masă', 'Alte venituri', 'Transfer intern', 'Economii', 'Datorii'];
+  var TRANSFER_CAT = ['Economii', 'Datorii'];
+  var CONTEAZA = ['Cheltuiala', 'Pre-auth', 'Retur'];
+
+  var buget = [
+    { categorie: 'Locuință (chirie/rată)', tip: 'Fix', buget: 2400, din: 'BT' },
+    { categorie: 'Utilități', tip: 'Fix', buget: 450, din: 'BT' },
+    { categorie: 'Internet & telefon', tip: 'Fix', buget: 120, din: 'BT' },
+    { categorie: 'Abonamente', tip: 'Fix', buget: 90, din: 'BT' },
+    { categorie: 'Mâncare – supermarket', tip: 'Variabil', buget: 1400, din: 'Tichete' },
+    { categorie: 'Mâncare – în oraș & livrări', tip: 'Variabil', buget: 500, din: 'BT' },
+    { categorie: 'Cafea & gustări', tip: 'Variabil', buget: 150, din: 'BT' },
+    { categorie: 'Mașină – combustibil', tip: 'Variabil', buget: 600, din: 'BT' },
+    { categorie: 'Copil', tip: 'Variabil', buget: 400, din: 'BT' },
+    { categorie: 'Casă & bricolaj', tip: 'Variabil', buget: 250, din: 'BT' },
+    { categorie: 'Sănătate & farmacie', tip: 'Variabil', buget: 200, din: 'BT' },
+    { categorie: 'Distracție & ieșiri', tip: 'Variabil', buget: 300, din: 'BT' },
+    { categorie: 'Diverse', tip: 'Variabil', buget: 200, din: 'BT' },
+    { categorie: 'Necategorizat', tip: 'Variabil', buget: 0, din: 'BT' }
+  ];
+  var venituri = [
+    { nume: 'Salariu Andrei', suma: 7200, cont: 'BT' }, { nume: 'Salariu Maria', suma: 6100, cont: 'BT' },
+    { nume: 'Tichete Andrei', suma: 800, cont: 'Up Andrei' }, { nume: 'Tichete Maria', suma: 800, cont: 'Up Maria' }
+  ];
+  var reguli = [['LIDL', 'Mâncare – supermarket'], ['KAUFLAND', 'Mâncare – supermarket'], ['MEGA IMAGE', 'Mâncare – supermarket'],
+    ['GLOVO', 'Mâncare – în oraș & livrări'], ['1MINUTE', 'Cafea & gustări'], ['STARBUCKS', 'Cafea & gustări'], ['OMV', 'Mașină – combustibil'],
+    ['PETROM', 'Mașină – combustibil'], ['NETFLIX', 'Abonamente'], ['SPOTIFY', 'Abonamente'], ['ENEL', 'Utilități'], ['DIGI', 'Internet & telefon'],
+    ['DEDEMAN', 'Casă & bricolaj'], ['CATENA', 'Sănătate & farmacie'], ['CINEMA', 'Distracție & ieșiri']].map(function (r) { return { cheie: r[0], categorie: r[1] }; });
+  var soldInit = { 'Up Andrei': 140, 'Up Maria': 95, 'Numerar Andrei': 230, 'Numerar Maria': 120 };
+  var soldBTInit = 9850;
+  var economii = [{ cont: 'Investiții (ETF)', valoare: 18400 }, { cont: 'Cash acasă', valoare: 4000 }];
+  var datorii = [
+    { id: 'd1', directie: 'Datorez', persoana: 'Vlad', suma: 1200, plati: [300], scadenta: 9, nota: 'până la salariu', cine: 'Andrei' },
+    { id: 'd2', directie: 'Îmi datorează', persoana: 'Ioana', suma: 250, plati: [], scadenta: null, nota: 'bilete concert', cine: 'Maria' }
+  ];
+
+  // ── tranzacții fictive în luna curentă (și luna trecută) ──
+  var acum = new Date(), zi = acum.getDate();
+  var tx = [], idx = 0;
+  function add(zileInUrma, ora, cont, tip, suma, com, cat, cine) {
+    // tranzacțiile din „ultimele ~26 de zile” se comprimă în luna curentă, ca demo-ul să arate plin oricând
+    var z = zileInUrma <= 26 ? Math.round(zileInUrma * (zi - 1) / 26) : zileInUrma;
+    var d = new Date(acum); d.setDate(d.getDate() - z); d.setHours(ora, (idx * 17) % 60, 0, 0);
+    if (d > acum) d = new Date(acum.getTime() - (idx % 5 + 1) * 37 * 60000);
+    tx.push({ rand: ++idx, iso: d.toISOString(), t: d.getTime(), ora: String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'),
+      cont: cont, tip: tip, suma: suma, comerciant: com, categorie: cat, cine: cine || (cont === 'BT' ? 'Comun' : cont.split(' ')[1]) });
+  }
+  var sablon = [
+    [0, 8, 'BT', 'Cheltuiala', -16.5, '1MINUTE VICTORIEI', 'Cafea & gustări', 'Comun'],
+    [0, 13, 'Up Maria', 'Cheltuiala', -84.3, 'Lidl', 'Mâncare – supermarket'],
+    [1, 19, 'BT', 'Cheltuiala', -92, 'GLOVO', 'Mâncare – în oraș & livrări', 'Andrei'],
+    [1, 9, 'BT', 'Cheltuiala', -260, 'OMV 0123', 'Mașină – combustibil', 'Comun'],
+    [2, 18, 'Up Andrei', 'Cheltuiala', -142.7, 'Kaufland', 'Mâncare – supermarket'],
+    [2, 21, 'BT', 'Respinsa', -59.99, 'NETFLIX.COM', 'Abonamente', 'Comun'],
+    [3, 11, 'BT', 'Cheltuiala', -48.9, 'CATENA 112', 'Sănătate & farmacie', 'Maria'],
+    [3, 16, 'Numerar Andrei', 'Cheltuiala', -35, 'Piață', 'Mâncare – supermarket'],
+    [4, 10, 'BT', 'Cheltuiala', -186.4, 'DEDEMAN', 'Casă & bricolaj', 'Andrei'],
+    [5, 20, 'BT', 'Cheltuiala', -120, 'CINEMA CITY', 'Distracție & ieșiri', 'Comun'],
+    [6, 12, 'Up Maria', 'Cheltuiala', -96.2, 'Mega Image', 'Mâncare – supermarket'],
+    [7, 8, 'BT', 'Cheltuiala', -14, '1MINUTE VICTORIEI', 'Cafea & gustări', 'Andrei'],
+    [8, 10, 'BT', 'Cheltuiala', -389, 'ENEL ENERGIE', 'Utilități', 'Comun'],
+    [9, 9, 'BT', 'Cheltuiala', -60, 'DIGI', 'Internet & telefon', 'Comun'],
+    [10, 15, 'BT', 'Cheltuiala', -2400, 'Chirie', 'Locuință (chirie/rată)', 'Comun'],
+    [11, 17, 'BT', 'Cheltuiala', -75, 'Grădiniță – activități', 'Copil', 'Maria'],
+    [12, 9, 'BT', 'Venit', 6100, 'Salariu Maria', 'Salariu', 'Maria'],
+    [13, 9, 'Up Maria', 'Venit', 800, 'Alimentare tichete', 'Tichete de masă', 'Maria'],
+    [14, 19, 'BT', 'Transfer', -1000, 'Depunere investiții', 'Economii', 'Andrei'],
+    [15, 13, 'BT', 'Cheltuiala', -44.5, 'Spotify', 'Abonamente', 'Comun'],
+    [17, 18, 'BT', 'Cheltuiala', -212, 'PETROM', 'Mașină – combustibil', 'Comun'],
+    [20, 12, 'Up Andrei', 'Cheltuiala', -118, 'Lidl', 'Mâncare – supermarket'],
+    [22, 9, 'BT', 'Venit', 7200, 'Salariu Andrei', 'Salariu', 'Andrei'],
+    [23, 9, 'Up Andrei', 'Venit', 800, 'Alimentare tichete', 'Tichete de masă', 'Andrei'],
+    [26, 14, 'BT', 'Cheltuiala', -67, 'GLOVO', 'Mâncare – în oraș & livrări', 'Maria'],
+    [33, 13, 'BT', 'Cheltuiala', -150, 'Kaufland', 'Mâncare – supermarket', 'Comun'],
+    [38, 20, 'BT', 'Cheltuiala', -340, 'Restaurant', 'Distracție & ieșiri', 'Comun']
+  ];
+  sablon.forEach(function (s) { add.apply(null, s); });
+
+  // ── utilitare ──
+  function luna(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); }
+  function lunaCur() { return luna(new Date()); }
+  function nr(x) { var s = String(x == null ? '' : x).replace(/\s/g, ''); if (/^-?\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, ''); s = s.replace(',', '.'); var n = parseFloat(s); return isNaN(n) ? 0 : n; }
+  function efectiv(t) { return (t.tip === 'Respinsa') ? 0 : t.suma; }
+  function categorizeaza(com, tip, cont) {
+    var u = ' ' + String(com || '').toUpperCase() + ' ';
+    for (var i = 0; i < reguli.length; i++) if (reguli[i].cheie && u.indexOf(reguli[i].cheie.toUpperCase()) > -1) return reguli[i].categorie;
+    if (tip === 'Venit') return cont.indexOf('Up') === 0 ? 'Tichete de masă' : 'Alte venituri';
+    return cont.indexOf('Up') === 0 ? 'Mâncare – supermarket' : 'Necategorizat';
+  }
+  function soldCont(c) { return (soldInit[c] || 0) + tx.reduce(function (s, t) { return s + (t.cont === c ? efectiv(t) : 0); }, 0); }
+  function datoriiCalc() {
+    return datorii.map(function (d) {
+      var p = d.plati.reduce(function (s, x) { return s + x; }, 0), sc = null;
+      if (d.scadenta) { sc = new Date(acum.getFullYear(), acum.getMonth(), d.scadenta, 12); if (sc < acum && d.scadenta < 28) sc.setMonth(sc.getMonth() + 1); }
+      return { id: d.id, directie: d.directie, persoana: d.persoana, suma: d.suma, platit: p, rest: Math.round((d.suma - p) * 100) / 100,
+        scadenta: sc ? sc.toISOString() : '', nota: d.nota, cine: d.cine, status: d.suma - p < 0.005 ? 'Achitată' : 'Activă', plati: [] };
+    });
+  }
+
+  function sumar(l) {
+    l = l || lunaCur();
+    var curenta = l === lunaCur();
+    var dinLuna = tx.filter(function (t) { return luna(new Date(t.iso)) === l; });
+    var ch = function (f) { return -dinLuna.filter(function (t) { return CONTEAZA.indexOf(t.tip) > -1 && f(t); }).reduce(function (s, t) { return s + efectiv(t); }, 0); };
+    var tabel = buget.map(function (b) {
+      var c = ch(function (t) { return t.categorie === b.categorie; });
+      return { categorie: b.categorie, tip: b.tip, buget: b.buget, cheltuit: c, cheltuitBT: ch(function (t) { return t.categorie === b.categorie && t.cont === 'BT'; }), ramas: b.buget - c };
+    });
+    var bugetBT = buget.filter(function (b) { return b.tip === 'Variabil' && b.din === 'BT'; }).reduce(function (s, b) { return s + b.buget; }, 0);
+    var cheltBT = tabel.filter(function (r) { return r.tip === 'Variabil'; }).reduce(function (s, r) { return s + r.cheltuitBT; }, 0);
+    var zileLuna = new Date(+l.slice(0, 4), +l.slice(5, 7), 0).getDate();
+    var zile = curenta ? zileLuna - acum.getDate() + 1 : 0;
+    var soldT = soldCont('Up Andrei') + soldCont('Up Maria');
+    var pus = -dinLuna.filter(function (t) { return t.categorie === 'Economii' && t.tip === 'Transfer'; }).reduce(function (s, t) { return s + t.suma; }, 0);
+    var dl = datoriiCalc(), act = dl.filter(function (d) { return d.status !== 'Achitată'; });
+    return {
+      luna: l, lunaCurenta: lunaCur(), eu: EU, persoane: PERS, conturi: CONTURI,
+      soldBT: soldBTInit + tx.filter(function (t) { return t.cont === 'BT'; }).reduce(function (s, t) { return s + efectiv(t); }, 0),
+      bugetBT: bugetBT, cheltuitBT: cheltBT, ramasBT: bugetBT - cheltBT, zile: zile, peZiBT: zile ? (bugetBT - cheltBT) / zile : '–',
+      soldTichete: soldT, peZiTichete: zile ? soldT / zile : '–',
+      up: [{ cont: 'Up Andrei', sold: soldCont('Up Andrei') }, { cont: 'Up Maria', sold: soldCont('Up Maria') }],
+      cheltuitLuna: ch(function () { return true; }),
+      incasatLuna: dinLuna.filter(function (t) { return t.tip === 'Venit'; }).reduce(function (s, t) { return s + t.suma; }, 0),
+      tabel: tabel,
+      tranzactii: dinLuna.slice().sort(function (a, b) { return b.t - a.t; }),
+      categorii: buget.map(function (b) { return b.categorie; }).concat(CAT_VENIT),
+      economii: { conturi: economii.map(function (e) { return { cont: e.cont, valoare: e.valoare, data: new Date(acum.getTime() - 3 * 864e5).toISOString() }; }),
+        total: economii.reduce(function (s, e) { return s + e.valoare; }, 0), totalStart: 21600, pusDeoparte: pus },
+      datorii: { active: act, datorez: act.filter(function (d) { return d.directie === 'Datorez'; }).reduce(function (s, d) { return s + d.rest; }, 0),
+        imiDatoreaza: act.filter(function (d) { return d.directie !== 'Datorez'; }).reduce(function (s, d) { return s + d.rest; }, 0) }
+    };
+  }
+  function setari() {
+    return { buget: buget.map(function (b) { return Object.assign({}, b); }), venituri: venituri.map(function (v) { return Object.assign({}, v); }),
+      reguli: reguli.map(function (r) { return Object.assign({}, r); }), solduri: Object.keys(soldInit).map(function (c) { return { cont: c, sold: Math.round(soldCont(c) * 100) / 100 }; }),
+      economii: economii.map(function (e) { return Object.assign({ data: new Date().toISOString() }, e); }), categoriiVenit: CAT_VENIT, conturi: CONTURI, persoane: PERS };
+  }
+  function adaugaTx(o, cine) {
+    var d = new Date(), suma = Math.abs(nr(o.suma));
+    var tip = o.tip === 'Venit' ? 'Venit' : 'Cheltuiala';
+    var cat = o.categorie || categorizeaza(o.comerciant, tip, o.cont);
+    var semn = tip === 'Venit' ? suma : -suma;
+    if (TRANSFER_CAT.indexOf(cat) > -1) tip = 'Transfer';
+    tx.push({ rand: ++idx, iso: d.toISOString(), t: d.getTime(), ora: String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'),
+      cont: o.cont, tip: tip, suma: semn, comerciant: o.comerciant || '', categorie: cat, cine: cine || (o.cont === 'BT' ? 'Comun' : EU) });
+  }
+  function gasesteTx(o) { return tx.filter(function (t) { return t.rand === o.rand; })[0]; }
+
+  var API = {
+    getSumar: function (k, l) { return sumar(l); },
+    adaugaManual: function (k, o) {
+      if (!nr(o.suma)) throw new Error('Sumă invalidă');
+      adaugaTx(o, EU);
+      if (o.categorie === 'Economii' && o.contEconomii) economii.forEach(function (e) { if (e.cont === o.contEconomii) e.valoare += (o.tip === 'Venit' ? -1 : 1) * Math.abs(nr(o.suma)); });
+      return sumar();
+    },
+    editeazaTranzactie: function (k, o) {
+      var t = gasesteTx(o); if (!t) throw new Error('Tranzacția nu mai există.');
+      if (o.categorie) {
+        t.categorie = o.categorie;
+        if (TRANSFER_CAT.indexOf(o.categorie) > -1 && ['Cheltuiala', 'Venit'].indexOf(t.tip) > -1) t.tip = 'Transfer';
+        else if (TRANSFER_CAT.indexOf(o.categorie) < 0 && t.tip === 'Transfer') t.tip = t.suma < 0 ? 'Cheltuiala' : 'Venit';
+      }
+      if (o.cine) t.cine = o.cine;
+      if (o.regula && o.comerciant && o.categorie) reguli.unshift({ cheie: String(o.comerciant).toUpperCase(), categorie: o.categorie });
+      return sumar(o.luna);
+    },
+    stergeTranzactie: function (k, o) { tx = tx.filter(function (t) { return t.rand !== o.rand; }); return sumar(o.luna); },
+    getSetari: function () { return setari(); },
+    salveazaBuget: function (k, rows) {
+      var nec = rows.filter(function (r) { return r.categorie === 'Necategorizat'; })[0];
+      buget = rows.filter(function (r) { return r.categorie && r.categorie !== 'Necategorizat'; })
+        .map(function (r) { return { categorie: r.categorie, tip: r.tip, buget: nr(r.buget), din: r.din }; })
+        .concat([{ categorie: 'Necategorizat', tip: 'Variabil', buget: nec ? nr(nec.buget) : 0, din: 'BT' }]);
+      rows.forEach(function (r) { if (r.orig && r.orig !== r.categorie) tx.forEach(function (t) { if (t.categorie === r.orig) t.categorie = r.categorie; }); });
+      return setari();
+    },
+    salveazaVenituri: function (k, rows) { venituri = rows.filter(function (r) { return r.nume; }); return setari(); },
+    salveazaReguli: function (k, rows) { reguli = rows.filter(function (r) { return r.cheie; }); return setari(); },
+    salveazaSolduri: function (k, rows) { rows.forEach(function (s) { soldInit[s.cont] = nr(s.sold) - (soldCont(s.cont) - (soldInit[s.cont] || 0)); }); return setari(); },
+    salveazaEconomii: function (k, rows) { economii = rows.filter(function (r) { return r.cont; }).map(function (r) { return { cont: r.cont, valoare: nr(r.valoare) }; }); return setari(); },
+    getDatorii: function () { return datoriiCalc(); },
+    adaugaDatorie: function (k, o) {
+      if (!nr(o.suma) || !o.persoana) throw new Error('Completează persoana și suma.');
+      var sc = o.scadenta ? new Date(o.scadenta + 'T12:00:00').getDate() : null;
+      datorii.push({ id: 'd' + Date.now(), directie: o.directie, persoana: o.persoana, suma: Math.abs(nr(o.suma)), plati: [], scadenta: sc, nota: o.nota, cine: EU });
+      if (o.cont) adaugaTx({ cont: o.cont, tip: o.directie === 'Datorez' ? 'Venit' : 'Cheltuiala', suma: o.suma, comerciant: (o.directie === 'Datorez' ? 'Împrumut de la ' : 'Împrumut către ') + o.persoana, categorie: 'Datorii' }, EU);
+      return datoriiCalc();
+    },
+    platesteDatorie: function (k, o) {
+      var d = datorii.filter(function (x) { return x.id === o.id; })[0]; if (!d) throw new Error('Datoria nu mai există.');
+      var rest = d.suma - d.plati.reduce(function (s, x) { return s + x; }, 0), s = Math.min(Math.abs(nr(o.suma)), rest);
+      d.plati.push(s);
+      if (o.cont) adaugaTx({ cont: o.cont, tip: d.directie === 'Datorez' ? 'Cheltuiala' : 'Venit', suma: s, comerciant: (d.directie === 'Datorez' ? 'Datorie returnată lui ' : 'Datorie primită de la ') + d.persoana, categorie: 'Datorii' }, EU);
+      return datoriiCalc();
+    },
+    stergeDatorie: function (k, id) { datorii = datorii.filter(function (d) { return d.id !== id; }); return datoriiCalc(); }
+  };
+
+  // google.script.run fals: răspunde asincron, ca serverul real
+  window.google = { script: { run: (function mk(ok, err) {
+    return new Proxy({}, { get: function (_, name) {
+      if (name === 'withSuccessHandler') return function (f) { return mk(f, err); };
+      if (name === 'withFailureHandler') return function (f) { return mk(ok, f); };
+      return function () {
+        var a = arguments;
+        setTimeout(function () {
+          try { var r = API[name].apply(null, a); if (ok) ok(JSON.parse(JSON.stringify(r))); }
+          catch (e) { if (err) err(e); }
+        }, 250);
+      };
+    } });
+  })(null, null) } };
+
+  // „SMS” simulat de la bancă, pentru demonstrație
+  var COM = [['LIDL', 34.9, 120], ['KAUFLAND', 40, 180], ['1MINUTE VICTORIEI', 9, 22], ['GLOVO', 45, 110], ['OMV 0123', 150, 280], ['CATENA 112', 15, 70], ['MAGAZIN NOU SRL', 20, 90]];
+  window.simuleazaSms = function () {
+    var c = COM[Math.floor(Math.random() * COM.length)], s = Math.round((c[1] + Math.random() * (c[2] - c[1])) * 100) / 100;
+    adaugaTx({ cont: 'BT', tip: 'Cheltuiala', suma: s, comerciant: c[0], categorie: '' }, 'Comun');
+    var b = document.getElementById('demoMsg');
+    b.textContent = 'SMS primit: plată ' + s.toLocaleString('ro-RO', { minimumFractionDigits: 2 }) + ' lei la ' + c[0] + '. A apărut singură în listă.';
+    if (typeof incarca === 'function') incarca();
+  };
+})();
+
+</script>
+<script>
+  var CHEIE = 'demo';
+  if (!CHEIE) { try { CHEIE = localStorage.getItem('bugetCheie') || ''; } catch (e) {} }
+  var filtru = '', contConstruit = false, seIncarca = false, toateCat = [], extins = false, D = null, lunaSel = null, txSel = null, txExtins = false, SET = null, tabSet = 'buget';
+  var LUNI = ['Ianuarie','Februarie','Martie','Aprilie','Mai','Iunie','Iulie','August','Septembrie','Octombrie','Noiembrie','Decembrie'];
+
+  function $(id) { return document.getElementById(id); }
+  function nr(x) { var n = Number(x); return (x === '' || x === null || x === undefined || isNaN(n)) ? null : n; }
+  function parseLei(s) { s = String(s == null ? '' : s).replace(/\s/g, ''); if (/^-?\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, ''); if (s.indexOf(',') > -1 && s.indexOf('.') > -1) s = s.replace(/\./g, '').replace(',', '.'); else s = s.replace(',', '.'); var n = parseFloat(s); return isNaN(n) ? 0 : n; }
+  function lei(x, dec) {
+    var n = nr(x); if (n === null) return '–';
+    var d = dec === undefined ? (Math.abs(n) >= 1000 ? 0 : 2) : dec;
+    return n.toLocaleString('ro-RO', { minimumFractionDigits: d, maximumFractionDigits: d });
+  }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function run(fn) { var a = [].slice.call(arguments, 1); return new Promise(function (ok, err) { var r = google.script.run.withSuccessHandler(ok).withFailureHandler(err); r[fn].apply(r, a); }); }
+
+  // ── Cadranul: arc de 240°, de la 150° la 390° ──
+  var CX = 150, CY = 140, R = 112, A0 = 150, SW = 240;
+  function pct(a) { var r = a * Math.PI / 180; return [CX + R * Math.cos(r), CY + R * Math.sin(r)]; }
+  (function () {
+    var p0 = pct(A0), p1 = pct(A0 + SW);
+    var d = 'M' + p0[0].toFixed(1) + ' ' + p0[1].toFixed(1) + ' A' + R + ' ' + R + ' 0 1 1 ' + p1[0].toFixed(1) + ' ' + p1[1].toFixed(1);
+    $('arcTrack').setAttribute('d', d); $('arcSpent').setAttribute('d', d);
+  })();
+
+  function deseneazaCadran(fCheltuit, fTimp, culoare, arataAzi) {
+    var f = Math.max(0, Math.min(1, fCheltuit));
+    $('arcSpent').setAttribute('stroke-dasharray', (f * 100).toFixed(2) + ' 100');
+    $('arcSpent').setAttribute('stroke', culoare);
+    var a = (A0 + SW * Math.max(0, Math.min(1, fTimp))) * Math.PI / 180;
+    var ri = R - 14, ro = R + 14, rl = R + 28;
+    $('tickAzi').setAttribute('x1', CX + ri * Math.cos(a)); $('tickAzi').setAttribute('y1', CY + ri * Math.sin(a));
+    $('tickAzi').setAttribute('x2', CX + ro * Math.cos(a)); $('tickAzi').setAttribute('y2', CY + ro * Math.sin(a));
+    $('lblAzi').setAttribute('x', CX + rl * Math.cos(a)); $('lblAzi').setAttribute('y', CY + rl * Math.sin(a) + 4);
+    $('tickAzi').style.display = $('lblAzi').style.display = arataAzi ? '' : 'none';
+  }
+
+  function arata(d) {
+    D = d;
+    $('login').style.display = 'none'; $('app').hidden = false; $('fab').hidden = false;
+
+    var p = String(d.luna || '').split('-'), an = +p[0], ln = +p[1];
+    var curenta = d.luna === d.lunaCurenta;
+    $('luna').textContent = (LUNI[ln - 1] || 'Buget') + (an !== new Date().getFullYear() ? ' ' + an : '');
+    $('navUrm').disabled = curenta;
+
+    var acum = new Date(), zileLuna = new Date(an, ln, 0).getDate();
+    var fTimp = curenta ? (acum.getDate() - 0.5) / zileLuna : 1;
+    var buget = nr(d.bugetBT) || 0, chelt = nr(d.cheltuitBT) || 0;
+    var fChelt = buget > 0 ? chelt / buget : 0;
+    var dif = chelt - buget * fTimp;
+    var culoare = fChelt > 1 ? 'var(--over)' : (dif > buget * 0.1 ? 'var(--warn)' : 'var(--bt)');
+    deseneazaCadran(fChelt, fTimp, culoare, curenta);
+
+    if (curenta) {
+      var pz = nr(d.peZiBT);
+      $('peZiBT').innerHTML = pz === null ? '–' : esc(lei(Math.max(0, pz), 0)) + '<small>lei</small>';
+      $('peZiBT').style.color = (pz !== null && pz <= 0) ? 'var(--over)' : '';
+      $('subPeZi').textContent = 'de cheltuit azi din BT';
+      $('ramasLinie').textContent = buget > 0 ? 'Mai ai ' + lei(d.ramasBT, 0) + ' lei din ' + lei(buget, 0) + ', ' + (d.zile || 0) + (d.zile == 1 ? ' zi' : ' zile') : 'Setează bugetele din ⚙︎ Setări';
+      $('ritm').innerHTML = !(buget > 0) ? '' : Math.abs(dif) < buget * 0.03 ? 'Ești exact în ritm.'
+        : dif < 0 ? 'Ești sub ritm cu <b class="num">' + lei(-dif, 0) + ' lei</b>. Bine.'
+        : 'Ești peste ritm cu <b class="num" style="color:' + (fChelt > 1 ? 'var(--over)' : 'var(--warn)') + '">' + lei(dif, 0) + ' lei</b>.';
+    } else {
+      $('peZiBT').innerHTML = esc(lei(chelt, 0)) + '<small>lei</small>';
+      $('peZiBT').style.color = '';
+      $('subPeZi').textContent = 'cheltuit variabil din BT';
+      $('ramasLinie').textContent = buget > 0 ? (chelt <= buget ? 'Ai economisit ' + lei(buget - chelt, 0) + ' lei din bugetul de ' + lei(buget, 0) : 'Ai depășit bugetul de ' + lei(buget, 0) + ' cu ' + lei(chelt - buget, 0) + ' lei') : '';
+      $('ritm').textContent = '';
+    }
+
+    $('soldBT').textContent = lei(d.soldBT, 0) + ' lei';
+    $('cheltLuna').textContent = 'Cheltuit în lună: ' + lei(d.cheltuitLuna, 0) + ' lei';
+    $('soldT').textContent = lei(d.soldTichete, 0) + ' lei';
+    $('peZiT').textContent = curenta && nr(d.peZiTichete) !== null ? lei(d.peZiTichete, 0) + ' lei pe zi' : (d.up || []).map(function (u) { return u.cont + ': ' + lei(u.sold, 0); }).join(', ');
+
+    if (!contConstruit && d.eu) {
+      contConstruit = true;
+      $('segCont').innerHTML = [['Up ' + d.eu, 'Up-ul meu'], ['Numerar ' + d.eu, 'Numerar'], ['BT', 'Card BT']].map(function (c, i) {
+        return '<button data-v="' + esc(c[0]) + '"' + (i === 0 ? ' class="on"' : '') + '>' + esc(c[1]) + '</button>'; }).join('');
+      seg('segCont');
+      $('segFiltru').innerHTML = [''].concat(d.persoane || []).map(function (p) {
+        return '<button data-v="' + esc(p) + '"' + (p === filtru ? ' class="on"' : '') + '>' + (p ? (p === d.eu ? 'Eu' : esc(p)) : 'Toți') + '</button>'; }).join('');
+      seg('segFiltru', function (v) { filtru = v; extins = false; txExtins = false; arata(D); });
+      $('segCine').innerHTML = (d.persoane || []).concat(['Comun']).map(function (p) { return '<button data-v="' + esc(p) + '">' + esc(p) + '</button>'; }).join('');
+      seg('segCine');
+    }
+
+    randeazaEconomii(d.economii, curenta);
+    randeazaDatoriiCard(d.datorii);
+
+    var sel = $('cat'), cur = sel.value;
+    sel.innerHTML = '<option value="">Categorie automată</option>' + (d.categorii || []).map(function (c) { return '<option>' + esc(c) + '</option>'; }).join('');
+    sel.value = cur;
+
+    var numeL = (LUNI[ln - 1] || '').toLowerCase();
+    $('titluCat').textContent = filtru ? 'Ce a cheltuit ' + (filtru === d.eu ? 'tu' : filtru) + (curenta ? ' luna asta' : ' în ' + numeL) : (curenta ? 'Unde s-au dus banii luna asta' : 'Unde s-au dus banii în ' + numeL);
+    if (filtru) {
+      var bugete = {}; (d.tabel || []).forEach(function (r) { bugete[r.categorie] = { b: nr(r.buget) || 0, fix: r.tip === 'Fix' }; });
+      var sume = {};
+      (d.tranzactii || []).forEach(function (t) {
+        if (t.cine !== filtru || ['Cheltuiala', 'Pre-auth', 'Retur'].indexOf(t.tip) < 0) return;
+        sume[t.categorie] = (sume[t.categorie] || 0) - (nr(t.suma) || 0);
+      });
+      toateCat = Object.keys(sume).filter(function (k) { return Math.abs(sume[k]) > 0.005; }).map(function (k) {
+        var b = bugete[k] ? bugete[k].b : 0; return { n: k, b: b, c: sume[k], f: b ? sume[k] / b : 0, fix: bugete[k] ? bugete[k].fix : false, partial: true };
+      }).sort(function (x, y) { return y.c - x.c; });
+    } else toateCat = (d.tabel || []).filter(function (r) { return nr(r.cheltuit) || nr(r.buget); })
+      .map(function (r) { var b = nr(r.buget) || 0, c = nr(r.cheltuit) || 0; return { n: r.categorie, b: b, c: c, f: b ? c / b : (c > 0 ? 9 : 0), fix: r.tip === 'Fix' }; })
+      .sort(function (x, y) { return (y.c > 0) - (x.c > 0) || y.f - x.f || y.c - x.c; });
+    randeazaCategorii(fTimp);
+    randeazaTranzactii();
+  }
+
+  function randeazaEconomii(e, curenta) {
+    var el = $('econ');
+    if (!e || !e.conturi || !e.conturi.length) { el.hidden = true; return; }
+    el.hidden = false;
+    var delta = e.totalStart === null ? null : e.total - e.totalStart;
+    var linii = [];
+    if (delta !== null && Math.abs(delta) >= 1) linii.push((delta > 0 ? '+' : '−') + lei(Math.abs(delta), 0) + ' lei față de începutul lunii');
+    if (e.pusDeoparte > 0) linii.push('pus deoparte ' + (curenta ? 'luna asta' : 'în luna aceea') + ': ' + lei(e.pusDeoparte, 0) + ' lei');
+    else if (e.pusDeoparte < 0) linii.push('retras din economii ' + (curenta ? 'luna asta' : 'în luna aceea') + ': ' + lei(-e.pusDeoparte, 0) + ' lei');
+    var celMaiVechi = e.conturi.reduce(function (m, c) { var t = c.data ? new Date(c.data).getTime() : 0; return Math.min(m, t || 0); }, Infinity);
+    var zile = celMaiVechi && celMaiVechi !== Infinity ? Math.floor((Date.now() - celMaiVechi) / 864e5) : null;
+    el.innerHTML = '<div class="cap"><span class="nume">Economii și investiții</span><span class="val num">' + lei(e.total, 0) + ' lei</span></div>' +
+      (linii.length ? '<div class="delta">' + esc(linii.join('; ')) + '</div>' : '') +
+      '<div class="conturiEc">' + e.conturi.map(function (c) { return '<span>' + esc(c.cont) + ': <b class="num">' + lei(c.valoare, 0) + '</b></span>'; }).join('') + '</div>' +
+      (zile === null || zile >= 30 ? '<div class="vechi">' + (zile === null ? 'Atinge ca să pui valorile.' : 'Unele valori au peste o lună. Atinge ca să le actualizezi.') + '</div>' : '');
+  }
+
+  function zileRamase(iso) { if (!iso) return null; var a = new Date(); a.setHours(0, 0, 0, 0); var b = new Date(iso); b.setHours(0, 0, 0, 0); return Math.round((b - a) / 864e5); }
+  function textScadenta(iso) {
+    var z = zileRamase(iso); if (z === null) return '';
+    var dt = new Date(iso).toLocaleDateString('ro-RO', { day: 'numeric', month: 'short' });
+    return z < 0 ? 'întârziată din ' + dt : z === 0 ? 'azi' : z === 1 ? 'mâine' : 'până pe ' + dt + ' (' + z + ' zile)';
+  }
+
+  function randeazaDatoriiCard(dt) {
+    var el = $('dat');
+    if (!dt || (!dt.active.length)) { el.innerHTML = '<div class="r"><span class="et">Datorii</span><span class="et">Nicio datorie. Atinge ca să adaugi.</span></div>'; return; }
+    var h = '';
+    if (dt.datorez > 0) h += '<div class="r"><span class="et">Ai de dat înapoi</span><span class="v num" style="color:var(--over)">' + lei(dt.datorez, 0) + ' lei</span></div>';
+    if (dt.imiDatoreaza > 0) h += '<div class="r"><span class="et">Ai de primit</span><span class="v num" style="color:var(--bt)">' + lei(dt.imiDatoreaza, 0) + ' lei</span></div>';
+    var urm = dt.active.filter(function (d) { return d.scadenta; }).sort(function (a, b) { return a.scadenta.localeCompare(b.scadenta); })[0];
+    if (urm) h += '<div class="urm">Următoarea: ' + esc(urm.persoana) + ', ' + lei(urm.rest, 0) + ' lei, ' + esc(textScadenta(urm.scadenta)) + '</div>';
+    el.innerHTML = h;
+  }
+
+  function randeazaCategorii(fTimp) {
+    var lista = extins ? toateCat : toateCat.slice(0, 6);
+    var h = lista.map(function (r) {
+      var col = r.f > 1 ? 'var(--over)' : (!r.fix && r.f > fTimp + 0.1 ? 'var(--warn)' : 'var(--bt)');
+      var rest = r.partial ? (r.b ? Math.round(100 * r.f) + '% din bugetul familiei pentru categoria asta' : 'Categorie fără buget')
+        : r.b ? (r.b - r.c >= 0 ? 'Mai ai ' + lei(r.b - r.c, 0) + ' lei' : 'Depășit cu ' + lei(r.c - r.b, 0) + ' lei') : 'Fără buget';
+      return '<div class="cat"><div class="r1"><span>' + esc(r.n) + '</span><span class="num">' + lei(r.c, 0) +
+        (r.b ? ' <span style="color:var(--mute)">/ ' + lei(r.b, 0) + '</span>' : '') + '</span></div>' +
+        '<div class="bara"><i style="width:' + Math.min(100, r.b ? r.f * 100 : (r.c ? 100 : 0)).toFixed(1) + '%;background:' + col + '"></i>' +
+        (r.b && !r.fix && !r.partial && fTimp < 1 ? '<span class="azi" style="left:' + (fTimp * 100).toFixed(1) + '%"></span>' : '') + '</div>' +
+        '<div class="r2">' + rest + '</div></div>';
+    }).join('');
+    if (toateCat.length > 6) h += '<button class="maiMult" onclick="extins=!extins;randeazaCategorii(' + fTimp + ')">' + (extins ? 'Arată mai puține' : 'Toate categoriile (' + toateCat.length + ')') + '</button>';
+    $('tabel').innerHTML = h || '<div class="gol">' + (filtru ? 'Nicio cheltuială atribuită lui ' + esc(filtru === (D && D.eu) ? 'tine' : filtru) + ' în luna asta. Plățile cu cardul BT apar la „Comun” până le atribui cuiva.' : 'Nimic cheltuit în luna asta.') + '</div>';
+  }
+
+  function randeazaTranzactii() {
+    var toate = (D.tranzactii || []).filter(function (t) { return !filtru || t.cine === filtru; }), lista = txExtins ? toate : toate.slice(0, 25);
+    var html = '', ziCur = '';
+    lista.forEach(function (t, i) {
+      var z = numeZi(t.iso);
+      if (z !== ziCur) { if (html) html += '</div>'; html += '<div class="zi">' + esc(z) + '</div><div>'; ziCur = z; }
+      var s = nr(t.suma) || 0, cont = String(t.cont || '');
+      html += '<button class="tx' + (t.tip === 'Respinsa' ? ' respins' : '') + '" onclick="deschideTx(' + (D.tranzactii || []).indexOf(t) + ')"><span class="punct ' + (cont.indexOf('Up') === 0 ? 'Up' : esc(cont)) + '"></span>' +
+        '<div class="txt"><div class="com">' + esc(t.comerciant || t.categorie) + (t.cine && t.cine !== 'Comun' ? '<span class="ini ' + esc(t.cine.charAt(0)) + '" title="' + esc(t.cine) + '">' + esc(t.cine.charAt(0)) + '</span>' : '') + '</div><div class="cat2">' + esc(t.categorie) + (t.tip === 'Respinsa' ? ', respinsă' : '') + ', ' + esc(t.ora) + '</div></div>' +
+        '<div class="suma num' + (s > 0 ? ' in' : '') + '">' + (s > 0 ? '+' : '') + esc(lei(s)) + '</div></button>';
+    });
+    if (html) html += '</div>';
+    if (toate.length > 25) html += '<button class="maiMult" onclick="txExtins=!txExtins;randeazaTranzactii()">' + (txExtins ? 'Arată mai puține' : 'Toate tranzacțiile din lună (' + toate.length + ')') + '</button>';
+    $('ultimele').innerHTML = html || '<div class="gol">Nicio tranzacție în luna asta. Plătește cu cardul BT sau apasă „Adaugă”.</div>';
+  }
+
+  function numeZi(iso) {
+    if (!iso) return '';
+    var d = new Date(iso), azi = new Date(); azi.setHours(0, 0, 0, 0);
+    var z = new Date(d); z.setHours(0, 0, 0, 0);
+    var dif = Math.round((azi - z) / 864e5);
+    if (dif === 0) return 'Azi';
+    if (dif === 1) return 'Ieri';
+    return d.toLocaleDateString('ro-RO', { weekday: 'long', day: 'numeric', month: 'long' }).replace(/^./, function (c) { return c.toUpperCase(); });
+  }
+
+  // ── Încărcare & luni ──
+  function incarca() {
+    if (!CHEIE) { $('login').style.display = 'block'; return; }
+    if (seIncarca) return;
+    seIncarca = true; $('btnRef').classList.add('spin');
+    run('getSumar', CHEIE, lunaSel || '').then(function (d) {
+      seIncarca = false; $('btnRef').classList.remove('spin');
+      arata(d);
+      var o = new Date();
+      $('actualizat').textContent = 'Actualizat la ' + String(o.getHours()).padStart(2, '0') + ':' + String(o.getMinutes()).padStart(2, '0');
+    }, function (e) {
+      seIncarca = false; $('btnRef').classList.remove('spin');
+      if (/cheie/i.test(e.message)) { $('login').style.display = 'block'; $('app').hidden = true; $('fab').hidden = true; $('loginMsg').textContent = 'Cheia nu e corectă. Verifică foaia Config.'; }
+      else { $('actualizat').textContent = 'Nu s-a putut actualiza. Verifică internetul și apasă ↻.'; }
+    });
+  }
+  function schimbaLuna(delta) {
+    if (!D) return;
+    var p = D.luna.split('-'), d = new Date(+p[0], +p[1] - 1 + delta, 1);
+    var l = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+    if (l > D.lunaCurenta) return;
+    lunaSel = (l === D.lunaCurenta) ? null : l;
+    extins = false; txExtins = false;
+    $('luna').textContent = LUNI[d.getMonth()];
+    incarca();
+  }
+  setInterval(function () { if (!document.hidden && !lunaSel && !esteDeschis()) incarca(); }, 30000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && !esteDeschis()) incarca(); });
+
+  function salveazaCheia() {
+    CHEIE = $('cheie').value.trim();
+    try { localStorage.setItem('bugetCheie', CHEIE); } catch (e) {}
+    $('loginMsg').textContent = 'Se încarcă…';
+    incarca();
+  }
+
+  // ── Foi de jos ──
+  function seg(id, laSchimb) {
+    var bs = $(id).querySelectorAll('button');
+    bs.forEach(function (b) { b.onclick = function () { bs.forEach(function (o) { o.classList.remove('on'); }); b.classList.add('on'); if (laSchimb) laSchimb(b.getAttribute('data-v')); }; });
+  }
+  function valSeg(id) { return $(id).querySelector('button.on').getAttribute('data-v'); }
+  seg('segCont'); seg('segTip', function () { if (!$('boxEcon').hidden) arataEcon(); });
+
+  var foaieDeschisa = null;
+  function esteDeschis() { return !!foaieDeschisa || $('setari').classList.contains('on') || $('datorii').classList.contains('on'); }
+  function deschide(id) {
+    foaieDeschisa = id; $(id).classList.add('on'); $('fundal').classList.add('on');
+    if (id === 'foaieAdd') { $('addMsg').textContent = ''; setTimeout(function () { $('suma').focus(); }, 250); }
+  }
+  function inchide() {
+    if (foaieDeschisa) $(foaieDeschisa).classList.remove('on');
+    $('fundal').classList.remove('on'); foaieDeschisa = null;
+    if (document.activeElement) document.activeElement.blur();
+  }
+
+  function arataEcon() {
+    var e = $('cat').value === 'Economii';
+    $('boxEcon').hidden = !e;
+    if (!e) return;
+    var conturi = (D && D.economii && D.economii.conturi) || [];
+    var cur = $('contEc').value;
+    $('contEc').innerHTML = conturi.map(function (c) { return '<option>' + esc(c.cont) + '</option>'; }).join('') + '<option value="">Nu actualiza niciun cont</option>';
+    if (cur) $('contEc').value = cur;
+    var retragere = valSeg('segTip') === 'Venit';
+    $('hintEcon').textContent = retragere
+      ? 'Retragere: banii ies din contul de economii ales și intră în contul de mai sus. Nu se numără ca venit.'
+      : 'Depunere: banii ies din contul de mai sus și se adaugă la contul de economii ales. Nu se numără ca cheltuială.';
+  }
+
+  function adauga() {
+    var o = { cont: valSeg('segCont'), tip: valSeg('segTip'), suma: $('suma').value, comerciant: $('com').value, categorie: $('cat').value,
+      contEconomii: $('cat').value === 'Economii' ? $('contEc').value : '' };
+    if (!o.suma) { $('addMsg').textContent = 'Scrie suma.'; return; }
+    $('btnAdd').disabled = true; $('addMsg').textContent = 'Se salvează…';
+    run('adaugaManual', CHEIE, o).then(function (d) {
+      $('btnAdd').disabled = false; $('addMsg').textContent = 'Salvat: ' + o.suma + ' lei, ' + o.cont;
+      $('suma').value = ''; $('com').value = ''; $('cat').value = ''; $('boxEcon').hidden = true;
+      lunaSel = null; arata(d);
+      setTimeout(inchide, 700);
+    }, function (e) { $('btnAdd').disabled = false; $('addMsg').textContent = 'Nu s-a salvat: ' + e.message; });
+  }
+
+  // ── Editare tranzacție ──
+  function deschideTx(i) {
+    var t = (D.tranzactii || [])[i]; if (!t) return;
+    txSel = t;
+    $('txCom').textContent = t.comerciant || '(fără nume)';
+    $('txSuma').textContent = lei(t.suma) + ' lei';
+    $('txDet').textContent = numeZi(t.iso) + ', ' + t.ora + ', ' + t.cont + (t.tip === 'Respinsa' ? ', respinsă' : '');
+    $('txCat').innerHTML = (D.categorii || []).map(function (c) { return '<option' + (c === t.categorie ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('');
+    if ((D.categorii || []).indexOf(t.categorie) < 0) $('txCat').insertAdjacentHTML('afterbegin', '<option selected>' + esc(t.categorie) + '</option>');
+    [].forEach.call($('segCine').querySelectorAll('button'), function (b) { b.classList.toggle('on', b.getAttribute('data-v') === (t.cine || 'Comun')); });
+    $('txReg').checked = false;
+    $('txReg').parentNode.style.display = t.comerciant ? '' : 'none';
+    $('txRegTxt').textContent = 'Pune mereu „' + (t.comerciant || '') + '” în categoria asta';
+    $('btnDel').classList.remove('confirma'); $('btnDel').textContent = 'Șterge tranzacția';
+    $('txMsg').textContent = '';
+    deschide('foaieTx');
+  }
+  function salveazaTx() {
+    var o = { rand: txSel.rand, suma: txSel.suma, comerciant: txSel.comerciant || '', categorie: $('txCat').value, cine: $('segCine').querySelector('.on') ? $('segCine').querySelector('.on').getAttribute('data-v') : '', regula: $('txReg').checked, luna: lunaSel || '' };
+    $('btnTx').disabled = true; $('txMsg').textContent = 'Se salvează…';
+    run('editeazaTranzactie', CHEIE, o).then(function (d) {
+      $('btnTx').disabled = false; arata(d); $('txMsg').textContent = o.regula ? 'Salvat. De acum se aplică regula nouă.' : 'Salvat.';
+      setTimeout(inchide, 600);
+    }, function (e) { $('btnTx').disabled = false; $('txMsg').textContent = 'Nu s-a salvat: ' + e.message; });
+  }
+  function stergeTx() {
+    var b = $('btnDel');
+    if (!b.classList.contains('confirma')) { b.classList.add('confirma'); b.textContent = 'Apasă din nou ca să ștergi definitiv'; return; }
+    b.disabled = true; $('txMsg').textContent = 'Se șterge…';
+    run('stergeTranzactie', CHEIE, { rand: txSel.rand, suma: txSel.suma, comerciant: txSel.comerciant || '', luna: lunaSel || '' }).then(function (d) {
+      b.disabled = false; arata(d); $('txMsg').textContent = 'Șters.'; setTimeout(inchide, 500);
+    }, function (e) { b.disabled = false; $('txMsg').textContent = 'Nu s-a șters: ' + e.message; });
+  }
+
+  // ── Datorii ──
+  var DAT = null, formNouDeschis = false, platesteId = null, stergeId = null;
+  function deschideDatorii() {
+    $('datorii').classList.add('on');
+    if (DAT) randeazaDatorii(); else $('datCont').innerHTML = '<div class="gol">Se încarcă…</div>';
+    run('getDatorii', CHEIE).then(function (l) { DAT = l; randeazaDatorii(); }, function (e) { $('datCont').innerHTML = '<div class="gol">Nu s-a putut încărca: ' + esc(e.message) + '</div>'; });
+  }
+  function inchideDatorii() { $('datorii').classList.remove('on'); formNouDeschis = false; platesteId = null; incarca(); }
+  function optConturi(sel) {
+    return ((D && D.conturi) || []).map(function (c) { return '<option' + (c === sel ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('') + '<option value="">Nu înregistra în niciun cont</option>';
+  }
+  function randeazaDatorii() {
+    var active = DAT.filter(function (d) { return d.status !== 'Achitată'; }), gata = DAT.filter(function (d) { return d.status === 'Achitată'; });
+    var datorez = 0, primesc = 0;
+    active.forEach(function (d) { if (d.directie === 'Datorez') datorez += d.rest; else primesc += d.rest; });
+    var eu = (D && D.eu) || '';
+    var h = '<div class="bilant"><div><span>Ai de dat înapoi</span><span class="num" style="color:var(--over)">' + lei(datorez, 0) + ' lei</span></div>' +
+      '<div><span>Ai de primit</span><span class="num" style="color:var(--bt)">' + lei(primesc, 0) + ' lei</span></div></div>';
+    if (!formNouDeschis) h += '<button class="adaugaRand" onclick="formNouDeschis=true;randeazaDatorii()">+ Datorie nouă</button>';
+    else h += '<div class="datorie"><div class="seg" id="segDir"><button data-v="Datorez" class="on">Am împrumutat</button><button data-v="Îmi datorează">Am dat cu împrumut</button></div>' +
+      '<input id="dPers" class="camp" type="text" placeholder="De la cine?" aria-label="Persoana">' +
+      '<input id="dSuma" class="camp" type="text" inputmode="decimal" placeholder="Suma (lei)" aria-label="Suma">' +
+      '<label class="lblCine" for="dScad">Când trebuie dați înapoi (opțional)</label><input id="dScad" class="camp" type="date" style="margin-top:0">' +
+      '<input id="dNota" class="camp" type="text" placeholder="Notă (opțional), ex. până la salariu" aria-label="Notă">' +
+      '<label class="lblCine" for="dCont" id="dContLbl">În ce cont au intrat banii</label><select id="dCont" class="camp" style="margin-top:0">' + optConturi('BT') + '</select>' +
+      '<div class="msg" style="text-align:left">Împrumutul și returnarea nu se numără ca venit sau cheltuială; doar mută banii.</div>' +
+      '<div style="display:flex;gap:8px;margin-top:8px"><button class="sterge" style="margin:0;color:var(--mute)" onclick="formNouDeschis=false;randeazaDatorii()">Renunță</button>' +
+      '<button class="salveaza" style="margin:0" id="btnDat" onclick="salveazaDatorie()">Salvează</button></div><div class="msg" id="datMsg"></div></div>';
+    active.forEach(function (d) { h += cardDatorie(d); });
+    if (!active.length && !formNouDeschis) h += '<div class="gol">Nicio datorie activă.</div>';
+    if (gata.length) h += '<h2>Achitate</h2>' + gata.map(function (d) { return '<div class="datorie" style="opacity:.6"><div class="sus"><span class="pers">' + esc(d.persoana) + '</span><span class="num">' + lei(d.suma, 0) + ' lei</span></div><div class="info">' + (d.directie === 'Datorez' ? 'Ai împrumutat' : 'Ai dat cu împrumut') + ', achitată</div></div>'; }).join('');
+    $('datCont').innerHTML = h;
+    if (formNouDeschis) seg('segDir', function (v) {
+      $('dPers').placeholder = v === 'Datorez' ? 'De la cine?' : 'Cui?';
+      $('dContLbl').textContent = v === 'Datorez' ? 'În ce cont au intrat banii' : 'Din ce cont au ieșit banii';
+    });
+  }
+  function cardDatorie(d) {
+    var out = d.directie === 'Datorez', z = zileRamase(d.scadenta);
+    var p = d.suma ? Math.min(100, 100 * d.platit / d.suma) : 0;
+    var h = '<div class="datorie dir ' + (out ? 'out' : 'in') + '"><div class="sus"><span class="pers">' + esc(d.persoana) + '</span><span class="rest num">' + lei(d.rest, 0) + ' lei</span></div>' +
+      '<div class="info">' + (out ? 'Ai împrumutat ' : 'Ai dat cu împrumut ') + lei(d.suma, 0) + ' lei' + (d.platit ? ', returnat ' + lei(d.platit, 0) : '') + (d.cine ? ', ' + esc(d.cine) : '') + '</div>' +
+      (d.scadenta ? '<div class="info scad' + (z < 0 ? ' tarziu' : '') + '">' + esc(textScadenta(d.scadenta)) + '</div>' : '') +
+      (d.nota ? '<div class="info">' + esc(d.nota) + '</div>' : '') +
+      (d.platit ? '<div class="bara" style="margin-top:8px"><i style="width:' + p.toFixed(1) + '%;background:var(--bt)"></i></div>' : '');
+    if (platesteId === d.id) {
+      h += '<div class="formMic"><input id="pSuma" class="camp" type="text" inputmode="decimal" value="' + lei(d.rest, d.rest % 1 ? 2 : 0).replace(/\./g, '') + '" aria-label="Suma">' +
+        '<select id="pCont" class="camp" aria-label="Contul">' + optConturi('BT') + '</select>' +
+        '<div class="act"><button onclick="platesteId=null;randeazaDatorii()">Renunță</button><button class="prim" id="btnPl" onclick="platesteDatoria(\'' + d.id + '\')">Confirmă</button></div><div class="msg" id="plMsg"></div></div>';
+    } else {
+      h += '<div class="act"><button class="prim" onclick="platesteId=\'' + d.id + '\';stergeId=null;randeazaDatorii()">' + (out ? 'Am dat înapoi' : 'Am primit înapoi') + '</button>' +
+        '<button class="sec' + (stergeId === d.id ? ' confirma' : '') + '" onclick="stergeDatoria(\'' + d.id + '\')">' + (stergeId === d.id ? 'Sigur ștergi?' : 'Șterge') + '</button></div>';
+    }
+    return h + '</div>';
+  }
+  function salveazaDatorie() {
+    var o = { directie: valSeg('segDir'), persoana: $('dPers').value, suma: $('dSuma').value, scadenta: $('dScad').value, nota: $('dNota').value, cont: $('dCont').value };
+    $('btnDat').disabled = true; $('datMsg').textContent = 'Se salvează…';
+    run('adaugaDatorie', CHEIE, o).then(function (l) { DAT = l; formNouDeschis = false; randeazaDatorii(); },
+      function (e) { $('btnDat').disabled = false; $('datMsg').textContent = 'Nu s-a salvat: ' + e.message; });
+  }
+  function platesteDatoria(id) {
+    $('btnPl').disabled = true; $('plMsg').textContent = 'Se salvează…';
+    run('platesteDatorie', CHEIE, { id: id, suma: $('pSuma').value, cont: $('pCont').value }).then(function (l) { DAT = l; platesteId = null; randeazaDatorii(); },
+      function (e) { $('btnPl').disabled = false; $('plMsg').textContent = 'Nu s-a salvat: ' + e.message; });
+  }
+  function stergeDatoria(id) {
+    if (stergeId !== id) { stergeId = id; randeazaDatorii(); return; }
+    run('stergeDatorie', CHEIE, id).then(function (l) { DAT = l; stergeId = null; randeazaDatorii(); }, function () { stergeId = null; randeazaDatorii(); });
+  }
+
+  // ── Setări ──
+  function deschideSetari(tab) {
+    if (tab) {
+      tabSet = tab;
+      [].forEach.call($('segSet').querySelectorAll('button'), function (b) { b.classList.toggle('on', b.getAttribute('data-v') === tab); });
+    }
+    $('setari').classList.add('on');
+    // reîncarcă de fiecare dată, ca soldurile să includă ultimele tranzacții
+    if (SET) randeazaSetari(); else $('setCont').innerHTML = '<div class="gol">Se încarcă…</div>';
+    run('getSetari', CHEIE).then(function (s) { SET = s; randeazaSetari(); }, eroareSet);
+  }
+  function inchideSetari() { $('setari').classList.remove('on'); incarca(); }
+  function eroareSet(e) { $('setCont').insertAdjacentHTML('afterbegin', '<div class="explic" style="color:var(--over)">Eroare: ' + esc(e.message) + '</div>'); }
+  seg('segSet', function (v) { citesteFormular(); tabSet = v; randeazaSetari(); });
+
+  function optiuni(lista, val) { return lista.map(function (x) { return '<option' + (x === val ? ' selected' : '') + '>' + esc(x) + '</option>'; }).join(''); }
+  function segMic(nume, opt, val, i) {
+    return '<div class="seg" data-nume="' + nume + '" data-i="' + i + '">' + opt.map(function (o) { return '<button type="button" data-v="' + o + '" class="' + (o === val ? 'on' : '') + '" onclick="alegeMic(this)">' + o + '</button>'; }).join('') + '</div>';
+  }
+  function alegeMic(b) { var bs = b.parentNode.querySelectorAll('button'); bs.forEach(function (o) { o.classList.remove('on'); }); b.classList.add('on'); if (tabSet === 'buget') { citesteFormular(); bilantBuget(); } }
+
+  function randeazaSetari() {
+    var h = '';
+    if (tabSet === 'buget') {
+      h += '<p class="explic">Suma pe lună pentru fiecare categorie. „Fix” = facturi și abonamente; „Variabil” intră în „pe zi”. Tichete = categoria se plătește de obicei cu tichetele.</p><div class="bilant" id="bilant"></div>';
+      SET.buget.forEach(function (r, i) {
+        var nec = r.categorie === 'Necategorizat';
+        h += '<div class="rand" data-i="' + i + '"><div class="l1"><input type="text" class="nume" value="' + esc(r.categorie) + '"' + (nec ? ' readonly' : '') + ' aria-label="Categorie">' +
+          '<input type="text" class="sumaMica" inputmode="decimal" value="' + (r.buget || '') + '" placeholder="0" aria-label="Buget lunar" oninput="citesteFormular();bilantBuget()">' +
+          (nec ? '' : '<button class="x" onclick="stergeRand(' + i + ')" aria-label="Șterge categoria">✕</button>') + '</div>' +
+          (nec ? '' : '<div class="l2">' + segMic('tip', ['Fix', 'Variabil'], r.tip, i) + segMic('din', ['BT', 'Tichete'], r.din, i) + '</div>') + '</div>';
+      });
+      h += '<button class="adaugaRand" onclick="adaugaRand()">+ Categorie nouă</button>';
+    } else if (tabSet === 'venituri') {
+      h += '<p class="explic">Ce intră lunar, cu contul în care intră. Tichetele de masă le pui pe Up 1 / Up 2.</p>';
+      SET.venituri.forEach(function (r, i) {
+        h += '<div class="rand" data-i="' + i + '"><div class="l1"><input type="text" class="nume" value="' + esc(r.nume) + '" aria-label="Venit">' +
+          '<input type="text" class="sumaMica" inputmode="decimal" value="' + (r.suma || '') + '" placeholder="0" aria-label="Suma">' +
+          '<button class="x" onclick="stergeRand(' + i + ')" aria-label="Șterge">✕</button></div>' +
+          '<div class="l2"><select class="cont" aria-label="Cont">' + optiuni(SET.conturi, r.cont) + '</select></div></div>';
+      });
+      h += '<button class="adaugaRand" onclick="adaugaRand()">+ Venit nou</button>';
+    } else if (tabSet === 'reguli') {
+      h += '<p class="explic">Dacă numele comerciantului din SMS conține textul din stânga, tranzacția primește categoria din dreapta. Prima regulă găsită câștigă. Poți crea reguli și direct dintr-o tranzacție.</p>' +
+        '<input class="cauta" type="search" placeholder="Caută o regulă" oninput="filtreazaReguli(this.value)"><button class="adaugaRand" onclick="adaugaRand()">+ Regulă nouă</button>';
+      var cats = SET.buget.map(function (b) { return b.categorie; }).concat(SET.categoriiVenit);
+      SET.reguli.forEach(function (r, i) {
+        h += '<div class="rand regula" data-i="' + i + '" data-txt="' + esc((r.cheie + ' ' + r.categorie).toLowerCase()) + '"><div class="l1"><input type="text" class="nume" value="' + esc(r.cheie) + '" placeholder="ex. LIDL" aria-label="Textul căutat">' +
+          '<select class="catR" aria-label="Categorie">' + optiuni(cats.indexOf(r.categorie) < 0 ? [r.categorie].concat(cats) : cats, r.categorie) + '</select>' +
+          '<button class="x" onclick="stergeRand(' + i + ')" aria-label="Șterge">✕</button></div></div>';
+      });
+    } else if (tabSet === 'economii') {
+      h += '<p class="explic">Banii puși deoparte: XTB, cash acasă, depozite. Nu intră în bugetul zilnic. Actualizează valorile când vrei, de exemplu o dată pe lună; aplicația ține minte istoricul. Transferurile spre economii le marchezi cu categoria „Economii”, ca să nu fie numărate drept cheltuieli.</p>';
+      var tot = 0;
+      SET.economii.forEach(function (c, i) {
+        tot += nr(c.valoare) || 0;
+        var d = c.data ? new Date(c.data) : null;
+        h += '<div class="rand" data-i="' + i + '"><div class="l1"><input type="text" class="nume" value="' + esc(c.cont) + '" placeholder="ex. XTB" aria-label="Cont">' +
+          '<input type="text" class="sumaMica" inputmode="decimal" value="' + (c.valoare ? lei(c.valoare, c.valoare % 1 ? 2 : 0).replace(/\./g, '') : '') + '" placeholder="0" aria-label="Valoare">' +
+          '<button class="x" onclick="stergeRand(' + i + ')" aria-label="Șterge">✕</button></div>' +
+          (d ? '<div class="vechi">Actualizat pe ' + d.toLocaleDateString('ro-RO', { day: 'numeric', month: 'long', year: 'numeric' }) + '</div>' : '') + '</div>';
+      });
+      h += '<button class="adaugaRand" onclick="adaugaRand()">+ Cont de economii</button>';
+      h += '<div class="bilant"><div class="tot"><span>Total</span><span class="num">' + lei(tot, 0) + ' lei</span></div></div>';
+    } else {
+      h += '<p class="explic">Scrie soldul de acum, cel din Up Mobil sau din portofel. Aplicația îl folosește ca punct de plecare și îl actualizează singură cu fiecare tranzacție.</p>';
+      SET.solduri.forEach(function (s, i) {
+        h += '<div class="rand" data-i="' + i + '"><div class="l1"><span style="flex:1;font-weight:500">' + esc(s.cont) + '</span>' +
+          '<input type="text" class="sumaMica" inputmode="decimal" value="' + lei(s.sold, 2).replace(/\./g, '') + '" aria-label="Sold ' + esc(s.cont) + '"><span style="color:var(--mute)">lei</span></div></div>';
+      });
+    }
+    h += '<button class="salveaza salveazaFix" id="btnSet" onclick="salveazaSetari()">Salvează</button><div class="msg" id="setMsg"></div>';
+    $('setCont').innerHTML = h;
+    if (tabSet === 'buget') bilantBuget();
+  }
+
+  function citesteFormular() {
+    if (!SET) return;
+    var rows = [].slice.call($('setCont').querySelectorAll('.rand'));
+    if (tabSet === 'buget') {
+      SET.buget = rows.map(function (el, i) {
+        var o = SET.buget[+el.getAttribute('data-i')] || {};
+        var tip = el.querySelector('[data-nume=tip] .on'), din = el.querySelector('[data-nume=din] .on');
+        return { categorie: el.querySelector('.nume').value.trim(), buget: parseLei(el.querySelector('.sumaMica').value), tip: tip ? tip.getAttribute('data-v') : (o.tip || 'Variabil'), din: din ? din.getAttribute('data-v') : (o.din || 'BT'), orig: o.orig !== undefined ? o.orig : o.categorie };
+      });
+      rows.forEach(function (el, i) { el.setAttribute('data-i', i); });
+    } else if (tabSet === 'venituri') {
+      SET.venituri = rows.map(function (el) { return { nume: el.querySelector('.nume').value.trim(), suma: parseLei(el.querySelector('.sumaMica').value), cont: el.querySelector('.cont').value }; });
+    } else if (tabSet === 'reguli') {
+      SET.reguli = rows.map(function (el) { return { cheie: el.querySelector('.nume').value.trim(), categorie: el.querySelector('.catR').value }; });
+    } else if (tabSet === 'economii') {
+      SET.economii = rows.map(function (el, i) { return { cont: el.querySelector('.nume').value.trim(), valoare: parseLei(el.querySelector('.sumaMica').value), data: (SET.economii[+el.getAttribute('data-i')] || {}).data }; });
+    } else {
+      SET.solduri = rows.map(function (el, i) { return { cont: SET.solduri[i].cont, sold: parseLei(el.querySelector('.sumaMica').value) }; });
+    }
+  }
+
+  function bilantBuget() {
+    var el = $('bilant'); if (!el || !SET) return;
+    var venit = SET.venituri.reduce(function (s, v) { return s + (nr(v.suma) || 0); }, 0);
+    var fix = 0, varb = 0;
+    SET.buget.forEach(function (b) { if (b.tip === 'Fix') fix += b.buget || 0; else varb += b.buget || 0; });
+    var rest = venit - fix - varb;
+    el.innerHTML = '<div><span>Venituri pe lună</span><span class="num">' + lei(venit, 0) + ' lei</span></div>' +
+      '<div><span>Cheltuieli fixe</span><span class="num">−' + lei(fix, 0) + ' lei</span></div>' +
+      '<div><span>Cheltuieli variabile</span><span class="num">−' + lei(varb, 0) + ' lei</span></div>' +
+      '<div class="tot"><span>Rămâne de economisit</span><span class="num" style="color:' + (rest < 0 ? 'var(--over)' : 'var(--bt)') + '">' + lei(rest, 0) + ' lei</span></div>';
+  }
+
+  function adaugaRand() {
+    citesteFormular();
+    if (tabSet === 'buget') { var n = SET.buget.length; SET.buget.splice(Math.max(0, n - 1), 0, { categorie: '', buget: 0, tip: 'Variabil', din: 'BT', orig: '' }); }
+    else if (tabSet === 'venituri') SET.venituri.push({ nume: '', suma: 0, cont: 'BT' });
+    else if (tabSet === 'economii') SET.economii.push({ cont: '', valoare: 0 });
+    else if (tabSet === 'reguli') SET.reguli.unshift({ cheie: '', categorie: SET.buget[0] ? SET.buget[0].categorie : 'Necategorizat' });
+    randeazaSetari();
+    var goale = [].slice.call($('setCont').querySelectorAll('.rand .nume')).filter(function (x) { return !x.value; });
+    if (goale[0]) goale[0].focus();
+  }
+  function stergeRand(i) {
+    citesteFormular();
+    var lista = tabSet === 'buget' ? SET.buget : tabSet === 'venituri' ? SET.venituri : tabSet === 'economii' ? SET.economii : SET.reguli;
+    lista.splice(i, 1);
+    randeazaSetari();
+  }
+  function filtreazaReguli(q) {
+    q = q.toLowerCase();
+    [].forEach.call($('setCont').querySelectorAll('.regula'), function (el) { el.style.display = el.getAttribute('data-txt').indexOf(q) > -1 ? '' : 'none'; });
+  }
+
+  function salveazaSetari() {
+    citesteFormular();
+    var fn = { buget: 'salveazaBuget', venituri: 'salveazaVenituri', reguli: 'salveazaReguli', solduri: 'salveazaSolduri', economii: 'salveazaEconomii' }[tabSet];
+    var date = SET[tabSet];
+    if (tabSet === 'buget') {
+      if (date.some(function (b) { return !b.categorie; })) { $('setMsg').textContent = 'Fiecare categorie are nevoie de un nume.'; return; }
+    }
+    $('btnSet').disabled = true; $('setMsg').textContent = 'Se salvează…';
+    run(fn, CHEIE, date).then(function (s) {
+      SET = s; randeazaSetari(); $('setMsg').textContent = 'Salvat.';
+    }, function (e) { $('btnSet').disabled = false; $('setMsg').textContent = 'Nu s-a salvat: ' + e.message; });
+  }
+
+  incarca();
+</script>
+</body>
+</html>
