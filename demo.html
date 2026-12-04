@@ -140,7 +140,7 @@
   .tx { display:flex; align-items:center; gap:12px; padding:9px 0; border-bottom:1px solid var(--line); }
   .tx:last-child { border-bottom:0; }
   .punct { width:9px; height:9px; border-radius:50%; flex:none; background:var(--mute); }
-  .punct.BT { background:var(--bt); } .punct.Up { background:var(--tichete); } .punct.BCR { background:#4F7BD9; }
+  .punct.BT { background:var(--bt); } .punct.Up { background:var(--tichete); } .punct.cumpărături { background:#4F7BD9; }
   .progres { height:6px; background:var(--track); border-radius:3px; margin:6px 0 4px; overflow:hidden; } .progres i { display:block; height:100%; background:var(--bt); border-radius:3px; }
   .plan { padding:10px 0; border-top:1px solid var(--line); cursor:pointer; } .plan .r { display:flex; justify-content:space-between; gap:10px; }
   .plan .m, .rateR .m { font-size:12.5px; color:var(--mute); } .plan .m.w, .rateR .m.w { color:var(--warn); }
@@ -561,7 +561,7 @@
         <div class="luna">Import extras</div>
         <button class="ref" onclick="inchideImport()" aria-label="Închide importul">✕</button>
       </div>
-      <p class="explic" style="margin-top:12px">Alege extrasul PDF de la BT (din BT Pay sau BT24) sau de la Up (din Up Mobil+), ori capturi de ecran cu lista de tranzacții a cardului BCR din George (poți alege mai multe deodată). Aplicația le citește pe telefon, le compară cu ce ai deja și îți arată doar tranzacțiile care lipsesc.</p>
+      <p class="explic" style="margin-top:12px">Alege extrasul PDF de la BT (din BT Pay sau BT24) sau de la Up (din Up Mobil+), ori capturi de ecran cu lista de tranzacții a cardului de cumpărături din aplicația băncii (poți alege mai multe deodată). Aplicația le citește pe telefon, le compară cu ce ai deja și îți arată doar tranzacțiile care lipsesc.</p>
       <input type="file" id="fisierExtras" class="fisier" accept="application/pdf,.pdf,image/*" multiple onchange="citesteFisiere(this.files)">
       <div id="impCont" style="margin-top:12px"></div>
     </div>
@@ -678,10 +678,10 @@ const TRANZ_HEADERS = ['Data', 'Cont', 'Tip', 'Suma', 'Moneda', 'Suma RON', 'Com
 
 const PERSOANE = ['Andrei', 'Maria'];
 const CINE_VAL = PERSOANE.concat(['Comun']);
-const CARD_CR = 'Card BCR';   // cardul de cumpărături (de credit): soldul lui negativ = cât datorați băncii
+const CARD_CR = 'Card cumpărături';   // cardul de cumpărături (de credit): soldul lui negativ = cât datorați băncii
 const CONTURI = ['BT', 'Up Andrei', 'Up Maria', 'Numerar Andrei', 'Numerar Maria', CARD_CR];
 // rândul din Config cu soldul inițial al fiecărui cont (BT nu are: soldul vine din SMS)
-const SOLD_RAND_ = { 'Up Andrei': 4, 'Up Maria': 5, 'Numerar Andrei': 6, 'Numerar Maria': 7, 'Card BCR': 10 };
+const SOLD_RAND_ = { 'Up Andrei': 4, 'Up Maria': 5, 'Numerar Andrei': 6, 'Numerar Maria': 7, 'Card cumpărături': 10 };
 const CARD_ZI_RAND_ = 11;   // Config: ziua din lună până la care se plătește cardul
 function esteUp_(cont) { return String(cont || '').indexOf('Up') === 0; }
 /** Cine e implicit pentru un cont: „Up Maria” → Maria; BT → Comun */
@@ -1155,7 +1155,7 @@ function calculeazaSumar_(ss, luna) {
     const c = peCat[t.categorie] || peCat['Necategorizat'];
     if (!c) return;
     c.total -= t.ef;
-    if (t.cont === 'BT' || t.cont === CARD_CR) c.bt -= t.ef;   // cardul BCR se plătește tot din BT
+    if (t.cont === 'BT' || t.cont === CARD_CR) c.bt -= t.ef;   // cardul de cumpărături se plătește tot din BT
     if (t.tip !== 'Retur' && t.ef < 0) c.plati++;
   });
   const tabel = B.buget.map(function (b) {
@@ -1206,7 +1206,7 @@ function calculeazaSumar_(ss, luna) {
     zile: zile, peZiBT: zile > 0 ? rot_((bugetBT - cheltuitBT) / zile) : '–',
     soldTichete: rot_(soldTichete), peZiTichete: zile > 0 ? rot_(soldTichete / zile) : '–',
     up: up,
-    // soldul fiecărui cont acum (BT: ultimul sold din SMS; cardul BCR: negativ = datorie)
+    // soldul fiecărui cont acum (BT: ultimul sold din SMS; cardul de cumpărături: negativ = datorie)
     solduri: CONTURI.map(function (k) { return { cont: k, sold: k === 'BT' ? soldBTacum : soldCont(k) }; }),
     cheltuitLuna: rot_(-conteaza.reduce(function (s, t) { return s + t.ef; }, 0) + CR.lunaRate.platit),
     incasatLuna: rot_(dinLuna.filter(function (t) { return t.tip === 'Venit'; }).reduce(function (s, t) { return s + t.ef; }, 0)),
@@ -1352,7 +1352,7 @@ function getIstoric(cheie, n) {
 
 // ───────────────────────────── CARD DE CUMPĂRĂTURI, RATE, PLANURI ─────────────────────────────
 //
-// Cardul BCR e un cont ca oricare altul („Card BCR”): cumpărăturile de pe el sunt cheltuieli obișnuite,
+// Cardul BCR e un cont ca oricare altul („Card cumpărături”): cumpărăturile de pe el sunt cheltuieli obișnuite,
 // iar soldul lui negativ e datoria la bancă. Plata cardului din BT e un transfer între conturi (nu cheltuială).
 // O cumpărare transformată în rate nu se mai numără întreagă în luna ei: în fiecare lună apare doar rata,
 // ca o factură fixă („Rate”). O rată e plătită dacă în luna ei au intrat pe card plăți din BT cel puțin cât ratele lunii.
@@ -1722,7 +1722,7 @@ function verificaSistem_(ss) {
   const auto = triggere.indexOf('backupSaptamanal') > -1 && triggere.indexOf('raportLunar') > -1;
   adauga(auto, auto ? 'Backup-ul săptămânal și raportul lunar sunt pornite.' : 'Backup-ul și raportul lunar nu sunt pornite: în Google Sheets, meniul 💰 Buget → „Pornește backup + raport lunar”.');
   const cfCard = numar_(ss.getSheetByName(SH.CONFIG).getRange('B' + SOLD_RAND_[CARD_CR]).getValue());
-  if (cfCard > 0) adauga(false, 'Card BCR: soldul de pornire e pozitiv (' + cfCard + ' lei), deci datoria cardului apare mai mică decât e. Pune în Setări → Solduri cât datorați acum, conform George.');
+  if (cfCard > 0) adauga(false, 'Card cumpărături: soldul de pornire e pozitiv (' + cfCard + ' lei), deci datoria cardului apare mai mică decât e. Pune în Setări → Solduri cât datorați acum, conform George.');
   adauga(true, 'Versiunea scriptului: ' + VERSIUNE + '.');
   return r;
 }
@@ -1783,7 +1783,7 @@ function categorieDinExtras_(r, tip, reg, bugetCat, cont) {
     const alege = function (dorita) { return bugetCat.indexOf(dorita) > -1 ? dorita : c; };
     if (/credit|polita|Direct debit/i.test(r.tipBanca)) c = alege('Asigurări & credite');
     else if (/Comision|Taxa/i.test(r.tipBanca)) c = alege('Diverse');
-    else if (cont === CARD_CR) {   // eticheta pusă de George (BCR) pe tranzacție
+    else if (cont === CARD_CR) {   // eticheta pusă de aplicația băncii pe tranzacție
       const g = String(r.descriere || '');
       const m = [[/Alimenta/i, 'Mâncare – supermarket'], [/Restaurant|Cafenea|Fast.?food/i, 'Mâncare – în oraș & livrări'], [/Combustibil|Benzin/i, 'Mașină – combustibil'],
         [/Transport|Taxi/i, 'Transport'], [/S[aă]n[aă]tate|Farmac/i, 'Sănătate & farmacie'], [/Divertisment|Timp liber|Cinema/i, 'Distracție & ieșiri'],
@@ -1834,7 +1834,7 @@ function previzualizeazaImport(cheie, rows, cont) {
       : (suma < 0 ? 'Cheltuiala' : 'Venit');
     let status = 'nou';
     if (best) { best.folosit = true; status = 'existent'; }
-    else if (startZi !== null && t < startZi && cont !== CARD_CR) status = 'inainte';   // cardul BCR: totul e de propus (se trece rar și din capturi)
+    else if (startZi !== null && t < startZi && cont !== CARD_CR) status = 'inainte';   // cardul de cumpărături: totul e de propus (se trece rar și din capturi)
     return { data: r.data, suma: suma, comerciant: String(r.comerciant || '').slice(0, 60), tipBanca: String(r.tipBanca || '').slice(0, 60),
       descriere: String(r.descriere || '').slice(0, 220), blocata: !!r.blocata, tip: tip, categorie: categorieDinExtras_({ comerciant: r.comerciant, tipBanca: r.tipBanca, descriere: r.descriere }, tip, reg, bugetCat, cont), status: status };
   });
@@ -2960,12 +2960,12 @@ function construiesteRezumat_(ss) {
   tx(zc(0.9, 20, 5), 'BT', 'Cheltuiala', -76, 'CINEMA CITY', 'Distracție & ieșiri');
   tx(zc(0.95, 9, 10), 'BT', 'Cheltuiala', -11, 'VENDING ZONE SRL', 'Necategorizat');
 
-  // ── Card BCR: cumpărături mici, o canapea în 10 rate, plăți din BT ──
-  function txc(d, tip, suma, com, cat, nota, sursa) { T.push([d, 'Card BCR', tip, suma, 'RON', suma, com, cat, '', sursa || 'Extras', nota || '', 'Comun']); }
+  // ── Card cumpărături: cumpărături mici, o canapea în 10 rate, plăți din BT ──
+  function txc(d, tip, suma, com, cat, nota, sursa) { T.push([d, 'Card cumpărături', tip, suma, 'RON', suma, com, cat, '', sursa || 'Extras', nota || '', 'Comun']); }
   txc(zl(1, 14, 18), 'Cheltuiala', -3600, 'MOBEXPERT', 'Casă & bricolaj', '[rate:canap01]');
   txc(zl(1, 22, 13), 'Cheltuiala', -86.5, 'LIBRARIA CARTURESTI', 'Cumpărături');
   txc(zl(1, 27, 9), 'Transfer', 446.5, 'Plată din BT', 'Transfer intern', 'Legat: plată card', 'Manual');
-  tx(zl(1, 27, 9), 'BT', 'Transfer', -446.5, 'Plata card BCR', 'Transfer intern', 'Andrei', 'Legat: plată Card BCR');
+  tx(zl(1, 27, 9), 'BT', 'Transfer', -446.5, 'Plata card cumpărături', 'Transfer intern', 'Andrei', 'Legat: plată Card cumpărături');
   txc(zc(0.2, 19), 'Cheltuiala', -113.9, 'MPY*librex', 'Cumpărături');
   txc(zc(0.5, 13), 'Cheltuiala', -54.4, 'KFC KIOSK UNIREA', 'Mâncare – în oraș & livrări');
 
@@ -2981,8 +2981,8 @@ function construiesteRezumat_(ss) {
   var lunaTxt = function (k) { var d = new Date(Y, M0 - k, 1); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); };
   set('Rate', [['ID', 'Creată', 'Descriere', 'Categorie', 'Total', 'Nr. rate', 'Prima rată (luna)', 'Cine', 'Status'],
     ['canap01', zl(1, 14, 18), 'Canapea extensibilă', 'Casă & bricolaj', 3600, 10, lunaTxt(1), 'Andrei', 'Activă']]);
-  SS.getSheetByName('Config').set(10, 1, 'Sold inițial Card BCR (cu minus = datorie)'); SS.getSheetByName('Config').set(10, 2, 0);
-  SS.getSheetByName('Config').set(11, 1, 'Card BCR: ziua de plată'); SS.getSheetByName('Config').set(11, 2, 25);
+  SS.getSheetByName('Config').set(10, 1, 'Sold inițial Card cumpărături (cu minus = datorie)'); SS.getSheetByName('Config').set(10, 2, 0);
+  SS.getSheetByName('Config').set(11, 1, 'Card cumpărături: ziua de plată'); SS.getSheetByName('Config').set(11, 2, 25);
   set('Planuri', [['ID', 'Creat', 'Ce', 'Cost estimat', 'Până la (luna)', 'Pe lună', 'Status', 'Nota'],
     ['pl1', zl(3, 1, 10), 'Mașină de spălat', 2400, lunaTxt(-4), 300, 'Activ', ''],
     ['pl2', zl(3, 1, 10), 'Vacanță în Grecia', 7000, lunaTxt(-7), 600, 'Activ', ''],
@@ -3005,7 +3005,7 @@ function construiesteRezumat_(ss) {
   set('Economii istoric', ist);
 
   set('Datorii', [['ID', 'Creată', 'Direcție', 'Persoana', 'Suma', 'Scadența', 'Nota', 'Cine', 'Status'],
-    ['d1', zl(2, 10, 10), 'Datorez', 'Mama', 1500, new Date(Y, M0, Math.min(28, azi + 6), 12), 'Pentru mașina de spălat', 'Andrei', 'Activă'],
+    ['d1', zl(2, 10, 10), 'Datorez', 'Radu', 1500, new Date(Y, M0, Math.min(28, azi + 6), 12), 'Pentru mașina de spălat', 'Andrei', 'Activă'],
     ['d2', zl(1, 15, 10), 'Îmi datorează', 'Vlad', 300, '', 'Bilete concert', 'Maria', 'Activă']]);
   set('Datorii plati', [['Data', 'ID', 'Suma', 'Cont', 'Cine'], [zl(1, 20, 10), 'd1', 500, 'BT', 'Andrei']]);
 })();
@@ -3126,7 +3126,7 @@ window.google = { script: { run: (function mk(ok, err) {
 
     if (!contConstruit && d.eu) {
       contConstruit = true;
-      $('segCont').innerHTML = [['Up ' + d.eu, 'Up'], ['Numerar ' + d.eu, 'Numerar'], ['BT', 'BT'], ['Card BCR', 'Card BCR']].map(function (c, i) {
+      $('segCont').innerHTML = [['Up ' + d.eu, 'Up'], ['Numerar ' + d.eu, 'Numerar'], ['BT', 'BT'], ['Card cumpărături', 'Card cumpărături']].map(function (c, i) {
         return '<button data-v="' + esc(c[0]) + '"' + (i === 0 ? ' class="on"' : '') + '>' + esc(c[1]) + '</button>'; }).join('');
       seg('segCont');
       $('segFiltru').innerHTML = [''].concat(d.persoane || []).map(function (p) {
@@ -3239,7 +3239,7 @@ window.google = { script: { run: (function mk(ok, err) {
       if (x.cont === 'BT') { if (v === null) faraBT = true; else grup.BT += v; }
       else if (x.cont.indexOf('Up') === 0) grup.Tichete += v || 0;
       else if (x.cont.indexOf('Numerar') === 0) grup.Numerar += v || 0;
-      else if (x.cont === 'Card BCR') card += v || 0;
+      else if (x.cont === 'Card cumpărături') card += v || 0;
     });
     var disponibil = grup.BT + grup.Tichete + grup.Numerar + Math.min(0, card);
     var ec = (d.economii && nr(d.economii.total)) || 0, dt = d.datorii || {}, deDat = nr(dt.datorez) || 0, dePrimit = nr(dt.imiDatoreaza) || 0;
@@ -3248,7 +3248,7 @@ window.google = { script: { run: (function mk(ok, err) {
     var ch = nr(d.cheltuitLuna) || 0, inc = nr(d.incasatLuna) || 0, ramas = bugetTot - ch;
     var rand = function (et, v, stil, sub) { return '<div class="factura"><span>' + et + (sub ? '<br><span style="font-size:12.5px;color:var(--mute)">' + sub + '</span>' : '') + '</span><span class="num" style="font-weight:600;white-space:nowrap;' + (stil || '') + '">' + v + '</span></div>'; };
     var det = [['BT', grup.BT], ['Tichete', grup.Tichete], ['Numerar', grup.Numerar]].filter(function (x) { return x[1] || x[0] === 'BT'; }).map(function (x) { return x[0] + ' ' + lei(x[1], 0); });
-    if (card < 0) det.push('card BCR −' + lei(-card, 0));
+    if (card < 0) det.push('card cumpărături −' + lei(-card, 0));
     var notaBT = d.soldBTmanualNr ? 'Soldul BT include ' + (d.soldBTmanual >= 0 ? '+' : '−') + lei(Math.abs(d.soldBTmanual), 0) + ' lei din ' + d.soldBTmanualNr + (d.soldBTmanualNr === 1 ? ' tranzacție adăugată' : ' tranzacții adăugate') + ' de mână după ultimul SMS de la BT (' + lei(d.soldBTsms, 0) + ' lei).' : '';
     var h = '<div class="cap" onclick="situatieDeschisa=!situatieDeschisa;randeazaSituatie(D,' + curenta + ')"><span class="et">Toți banii voștri acum</span><span class="v num" style="font-size:24px">' + lei(disponibil, 0) + ' lei</span></div>' +
       '<div style="font-size:13px;color:var(--mute);margin-top:2px">' + esc(det.join(' · ')) + (faraBT ? ' (soldul BT apare după primul SMS)' : '') + '</div>';
@@ -3261,7 +3261,7 @@ window.google = { script: { run: (function mk(ok, err) {
       h += rand('Economii și investiții', lei(ec, 0) + ' lei');
       if (dePrimit) h += rand('De primit de la alții', '+' + lei(dePrimit, 0) + ' lei', 'color:var(--bt)');
       if (deDat) h += rand('De dat înapoi', '−' + lei(deDat, 0) + ' lei', 'color:var(--over)');
-      if (card < 0) h += rand('Datorie card BCR', '−' + lei(-card, 0) + ' lei', 'color:var(--over)', 'deja scăzută din „toți banii”');
+      if (card < 0) h += rand('Datorie card cumpărături', '−' + lei(-card, 0) + ' lei', 'color:var(--over)', 'deja scăzută din „toți banii”');
       h += rand('<b>Avere netă</b>', lei(net, 0) + ' lei', 'font-size:17px', 'toți banii (minus cardul) + economii + de primit − datorii');
       h += '<button class="linkBtn" onclick="situatieDeschisa=false;randeazaSituatie(D,' + curenta + ')">Mai puțin</button>';
     } else h += '<button class="linkBtn" onclick="situatieDeschisa=true;randeazaSituatie(D,' + curenta + ')">Economii, datorii și avere netă</button>';
@@ -3319,10 +3319,10 @@ window.google = { script: { run: (function mk(ok, err) {
     if (c) {
       (c.rate || []).filter(function (r) { return r.intarziate; }).forEach(function (r) {
         it.push('<div class="it"><div class="l1" onclick="arataTab(\'avere\')"><span class="c">Rată neplătită: ' + esc(r.descriere) + '</span><span class="num">' + lei(r.rata, 0) + ' lei</span></div>' +
-          '<div class="m w">' + r.intarziate + (r.intarziate === 1 ? ' rată din lunile trecute nu apare plătită. Verifică în aplicația BCR.' : ' rate din lunile trecute nu apar plătite. Verifică în aplicația BCR.') + '</div></div>');
+          '<div class="m w">' + r.intarziate + (r.intarziate === 1 ? ' rată din lunile trecute nu apare plătită. Verifică în aplicația băncii.' : ' rate din lunile trecute nu apar plătite. Verifică în aplicația băncii.') + '</div></div>');
       });
       var zc = zilePanaLaZi(c.zi);
-      if (c.dePlatit > 0 && zc !== null && zc <= 7) it.push('<div class="it"><div class="l1" onclick="arataTab(\'avere\')"><span class="c">De plătit cardul BCR</span><span class="num">~' + lei(c.dePlatit, 0) + ' lei</span></div>' +
+      if (c.dePlatit > 0 && zc !== null && zc <= 7) it.push('<div class="it"><div class="l1" onclick="arataTab(\'avere\')"><span class="c">De plătit cardul de cumpărături</span><span class="num">~' + lei(c.dePlatit, 0) + ' lei</span></div>' +
         '<div class="m' + (zc <= 2 ? ' w' : '') + '">' + (zc === 0 ? 'azi' : zc === 1 ? 'până mâine' : 'până pe ' + c.zi + ' (' + zc + ' zile)') + '. Ratele la timp nu au dobândă.</div></div>');
     }
     var pl = d.planuri;
@@ -3338,7 +3338,7 @@ window.google = { script: { run: (function mk(ok, err) {
   }
 
 
-  // ── Card BCR, rate ──
+  // ── Card cumpărături, rate ──
   function lunaNume(l, scurt) { if (!l) return ''; var n = LUNI[+l.slice(5, 7) - 1]; return (scurt ? n.slice(0, 3) : n) + ' ' + l.slice(0, 4); }
   function lunaUrm(k) { var d = new Date(); d.setDate(1); d.setMonth(d.getMonth() + (k || 0)); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); }
   function zilePanaLaZi(zi) {
@@ -3350,10 +3350,10 @@ window.google = { script: { run: (function mk(ok, err) {
   }
   function randeazaCard(c) {
     var el = $('cardBox');
-    if (!c) { el.innerHTML = '<div class="card2"><div class="cap"><span class="et">Card de cumpărături BCR</span><span class="et">nefolosit încă</span></div>' +
-      '<div class="msg" style="text-align:left">Când plătești cu el, adaugă cheltuiala cu contul „Card BCR” (sau schimbă contul unei tranzacții). Plata cardului din BT o legi din tranzacția BT: Mai multe opțiuni → Plată card BCR.</div></div>'; return; }
+    if (!c) { el.innerHTML = '<div class="card2"><div class="cap"><span class="et">Card de cumpărături</span><span class="et">nefolosit încă</span></div>' +
+      '<div class="msg" style="text-align:left">Când plătești cu el, adaugă cheltuiala cu contul „Card cumpărături” (sau schimbă contul unei tranzacții). Plata cardului din BT o legi din tranzacția BT: Mai multe opțiuni → Plată card cumpărături.</div></div>'; return; }
     var zile = []; for (var z = 1; z <= 31; z++) zile.push('<option value="' + z + '"' + (z === c.zi ? ' selected' : '') + '>' + z + '</option>');
-    var h = '<div class="card2"><div class="cap"><span class="et">Card BCR: datorezi</span><span class="v num" style="font-size:24px;color:' + (c.datorie > 0 ? 'var(--over)' : 'var(--bt)') + '">' + lei(c.datorie, 0) + ' lei</span></div>';
+    var h = '<div class="card2"><div class="cap"><span class="et">Card cumpărături: datorezi</span><span class="v num" style="font-size:24px;color:' + (c.datorie > 0 ? 'var(--over)' : 'var(--bt)') + '">' + lei(c.datorie, 0) + ' lei</span></div>';
     if (c.datorie > 0) h += '<div class="m" style="font-size:13.5px;margin-top:2px">' + (c.dePlatit > 0 ? 'De plătit acum: <b class="num">' + lei(c.dePlatit, 0) + ' lei</b>' : 'Nimic scadent acum') +
       (c.rateViitoare > 0 ? '; în rate pentru lunile următoare: ' + lei(c.rateViitoare, 0) + ' lei' : '') + '.</div>';
     (c.rate || []).forEach(function (r) {
@@ -3364,12 +3364,12 @@ window.google = { script: { run: (function mk(ok, err) {
     });
     h += '<div class="rateR" style="display:flex;align-items:center;gap:10px;font-size:14px"><span style="flex:1;color:var(--mute)">Ziua până la care plătești cardul</span>' +
       '<select class="chip" onchange="run(\'seteazaZiCard\', CHEIE, this.value).then(arata, function (e) { alertaScurta(e.message); })"><option value="">nu știu</option>' + zile.join('') + '</select></div>' +
-      '<div class="msg" style="text-align:left">Cumpărare în rate: deschide tranzacția de pe card → Mai multe opțiuni → Plătesc în rate. Plata din BT: tranzacția BT → Mai multe opțiuni → Plată card BCR.</div></div>';
+      '<div class="msg" style="text-align:left">Cumpărare în rate: deschide tranzacția de pe card → Mai multe opțiuni → Plătesc în rate. Plata din BT: tranzacția BT → Mai multe opțiuni → Plată card cumpărături.</div></div>';
     el.innerHTML = h;
   }
   function randeazaRateTx(t) {
     var el = $('rateBox'), id = idRate(t.nota);
-    if (t.cont !== 'Card BCR' || !((nr(t.suma) || 0) < 0)) { el.innerHTML = ''; return; }
+    if (t.cont !== 'Card cumpărături' || !((nr(t.suma) || 0) < 0)) { el.innerHTML = ''; return; }
     if (id) {
       var r = ((D.card && D.card.rate) || []).filter(function (x) { return x.id === id; })[0];
       el.innerHTML = '<div class="lblCine">În rate</div><div class="msg" style="text-align:left">' + (r ? esc(r.nr + ' rate de ' + lei(r.rata) + ' lei, din ' + lunaNume(r.prima).toLowerCase() + ' până în ' + lunaNume(r.ultima).toLowerCase() + '. În buget se numără doar ratele, lunar.') : 'Toate ratele sunt plătite.') + '</div>' +
@@ -3490,7 +3490,7 @@ window.google = { script: { run: (function mk(ok, err) {
   // ── Filtrele din Tranzacții ──
   function randeazaChipsTx() {
     if (!D) return;
-    var cont = [['', 'Toate conturile'], ['BT', 'BT'], ['Up', 'Tichete'], ['Numerar', 'Numerar'], ['Card BCR', 'Card BCR']];
+    var cont = [['', 'Toate conturile'], ['BT', 'BT'], ['Up', 'Tichete'], ['Numerar', 'Numerar'], ['Card cumpărături', 'Card cumpărături']];
     var h = cont.map(function (c) { return '<button class="chip' + (txF.cont === c[0] ? ' on' : '') + '" onclick="txF.cont=\'' + c[0] + '\';txExtins=false;randeazaChipsTx();randeazaTranzactii()">' + c[1] + '</button>'; }).join('');
     h += '<select class="chip" style="padding:0 8px;max-width:180px" onchange="txF.cat=this.value;txExtins=false;randeazaChipsTx();randeazaTranzactii()" aria-label="Categorie">' +
       '<option value="">Toate categoriile</option>' + (D.categorii || []).map(function (c) { return '<option' + (c === txF.cat ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('') + '</select>';
@@ -3687,7 +3687,7 @@ window.google = { script: { run: (function mk(ok, err) {
 
   function randeazaDatoriiCard(dt) {
     var el = $('dat');
-    var cardD = D && D.card && D.card.datorie > 0 ? '<div class="r"><span class="et">Card BCR (detalii mai jos)</span><span class="v num" style="color:var(--over)">' + lei(D.card.datorie, 0) + ' lei</span></div>' : '';
+    var cardD = D && D.card && D.card.datorie > 0 ? '<div class="r"><span class="et">Card cumpărături (detalii mai jos)</span><span class="v num" style="color:var(--over)">' + lei(D.card.datorie, 0) + ' lei</span></div>' : '';
     if (!dt || (!dt.active.length)) { el.innerHTML = cardD + '<div class="r"><span class="et">Datorii la persoane</span><span class="et">Nicio datorie. Atinge ca să adaugi.</span></div>'; return; }
     var h = cardD;
     if (dt.datorez > 0) h += '<div class="r"><span class="et">Ai de dat înapoi</span><span class="v num" style="color:var(--over)">' + lei(dt.datorez, 0) + ' lei</span></div>';
@@ -3925,7 +3925,7 @@ window.google = { script: { run: (function mk(ok, err) {
     $('txLeg').hidden = legat;
     $('txLeg').innerHTML = '<option value="">O cheltuială / un venit obișnuit</option>' + (intra
       ? '<option value="imprumutPrimit">Împrumut primit (o datorie de-a mea)</option><option value="primescInapoi">Bani dați înapoi de cineva care îmi datora</option><option value="economii">Retragere din economii</option>'
-      : (t.cont !== 'Card BCR' ? '<option value="cardBCR">Plată card BCR (din BT)</option>' : '') + '<option value="returnezEu">Returnez o datorie de-a mea</option><option value="imprumutDat">Împrumut dat cuiva</option><option value="economii">Depunere în economii</option>');
+      : (t.cont !== 'Card cumpărături' ? '<option value="cardBCR">Plată card cumpărături (din BT)</option>' : '') + '<option value="returnezEu">Returnez o datorie de-a mea</option><option value="imprumutDat">Împrumut dat cuiva</option><option value="economii">Depunere în economii</option>');
     $('legBox').innerHTML = legat ? '<div class="msg" style="text-align:left">✓ ' + esc(notaCurata(t.nota)) + '</div>' : '';
     randeazaRateTx(t);
     $('txReg').checked = false;
@@ -3970,7 +3970,7 @@ window.google = { script: { run: (function mk(ok, err) {
     $('txCat').disabled = !!v; $('txReg').parentNode.style.opacity = v ? .4 : 1;
     if (!v) { box.innerHTML = ''; return; }
     if (v === 'cardBCR') {
-      box.innerHTML = '<div class="msg" style="text-align:left">Banii trec din BT pe cardul BCR: datoria cardului scade cu ' + lei(Math.abs(nr(txSel.suma))) + ' lei. Nu se numără ca cheltuială (cumpărăturile s-au numărat deja când le-ai făcut).</div>';
+      box.innerHTML = '<div class="msg" style="text-align:left">Banii trec din BT pe cardul de cumpărături: datoria cardului scade cu ' + lei(Math.abs(nr(txSel.suma))) + ' lei. Nu se numără ca cheltuială (cumpărăturile s-au numărat deja când le-ai făcut).</div>';
       return;
     }
     if (v === 'economii') {
@@ -4231,7 +4231,7 @@ function parseExtras(items) {
       document.head.appendChild(sc);
     });
   }
-// ───────────── Citire capturi de ecran din George (BCR): linii OCR → tranzacții ─────────────
+// ───────────── Citire capturi de ecran din aplicația băncii: linii OCR → tranzacții ─────────────
 // lines: [{text, bbox:{x0,y0,x1,y1}}] (Tesseract), azi: Date (ziua în care s-a făcut captura)
 // Pornim de la sume (cele mai sigure): pentru fiecare sumă, numele e pe același rând în stânga,
 // iar dedesubt vin data („Ieri”, „Azi”, „02.12.2026”) și descrierea („Plata efectuata cu cardul pe 30...”).
@@ -4314,7 +4314,7 @@ function parseGeorge(lines, azi) {
       document.head.appendChild(sc);
     });
   }
-  // imagine → canvas alb-negru, cu textul închis pe fundal deschis (George are și mod întunecat)
+  // imagine → canvas alb-negru, cu textul închis pe fundal deschis (aplicația băncii are și mod întunecat)
   function pregatesteImagine(f) {
     return new Promise(function (ok, err) {
       var img = new Image(), url = URL.createObjectURL(f);
@@ -4364,10 +4364,10 @@ function parseGeorge(lines, azi) {
     }).then(function () {
       if (worker) worker.terminate();
       OCR_TEXT = textCitit.join('\n\n');
-      if (!toate.length) throw new Error('Nu am găsit tranzacții în capturi. Fă capturi cu lista de tranzacții a cardului din George, cu numele și sumele vizibile.');
+      if (!toate.length) throw new Error('Nu am găsit tranzacții în capturi. Fă capturi cu lista de tranzacții a cardului din aplicația băncii, cu numele și sumele vizibile.');
       var date = toate.map(function (r) { return r.data; }).sort();
       var fmt = function (s) { return new Date(s + 'T12:00:00').toLocaleDateString('ro-RO', { day: 'numeric', month: 'short' }); };
-      return previzualizeaza({ tip: 'george', rows: toate, perioada: fmt(date[0]) + ' – ' + fmt(date[date.length - 1]), soldInitial: null, soldFinal: null, ok: false }, 'Card BCR');
+      return previzualizeaza({ tip: 'george', rows: toate, perioada: fmt(date[0]) + ' – ' + fmt(date[date.length - 1]), soldInitial: null, soldFinal: null, ok: false }, 'Card cumpărături');
     }).catch(function (e) { if (worker) worker.terminate(); OCR_TEXT = OCR_TEXT || textCitit.join('\n\n'); box.innerHTML = '<div class="gol" style="color:var(--over)">' + esc(e.message || e) + '</div>' + detaliiOcr(); });
   }
   var OCR_TEXT = '';
@@ -4633,8 +4633,8 @@ function parseGeorge(lines, azi) {
       h += '<p class="explic">Scrie soldul de acum, cel din Up Mobil sau din portofel. Aplicația îl folosește ca punct de plecare și îl actualizează singură cu fiecare tranzacție.</p>';
       SET.solduri.forEach(function (s, i) {
         h += '<div class="rand" data-i="' + i + '"><div class="l1"><span style="flex:1;font-weight:500">' + esc(s.cont) + '</span>' +
-          '<input type="text" class="sumaMica" inputmode="decimal" value="' + lei(s.cont === 'Card BCR' ? -s.sold : s.sold, 2).replace(/\./g, '') + '" aria-label="' + (s.cont === 'Card BCR' ? 'Cât datorați pe cardul BCR' : 'Sold ' + esc(s.cont)) + '"><span style="color:var(--mute)">lei</span></div>' +
-          (s.cont === 'Card BCR' ? '<div class="vechi">Card BCR: cât datorați acum pe card (cât arată George de rambursat), fără minus. Se calculează singur din tranzacții; schimbă doar dacă nu se potrivește cu George.</div>' : '') + '</div>';
+          '<input type="text" class="sumaMica" inputmode="decimal" value="' + lei(s.cont === 'Card cumpărături' ? -s.sold : s.sold, 2).replace(/\./g, '') + '" aria-label="' + (s.cont === 'Card cumpărături' ? 'Cât datorați pe cardul de cumpărături' : 'Sold ' + esc(s.cont)) + '"><span style="color:var(--mute)">lei</span></div>' +
+          (s.cont === 'Card cumpărături' ? '<div class="vechi">Card cumpărături: cât datorați acum pe card (cât arată aplicația băncii de rambursat), fără minus. Se calculează singur din tranzacții; schimbă doar dacă nu se potrivește cu aplicația băncii.</div>' : '') + '</div>';
       });
     }
     h += '<button class="salveaza salveazaFix" id="btnSet" onclick="salveazaSetari()">Salvează</button><div class="msg" id="setMsg"></div>';
@@ -4659,7 +4659,7 @@ function parseGeorge(lines, azi) {
     } else if (tabSet === 'economii') {
       SET.economii = rows.map(function (el, i) { return { cont: el.querySelector('.nume').value.trim(), valoare: parseLei(el.querySelector('.sumaMica').value), data: (SET.economii[+el.getAttribute('data-i')] || {}).data }; });
     } else {
-      SET.solduri = rows.map(function (el, i) { var c = SET.solduri[i].cont, v = parseLei(el.querySelector('.sumaMica').value); return { cont: c, sold: c === 'Card BCR' ? -Math.abs(v) : v }; });
+      SET.solduri = rows.map(function (el, i) { var c = SET.solduri[i].cont, v = parseLei(el.querySelector('.sumaMica').value); return { cont: c, sold: c === 'Card cumpărături' ? -Math.abs(v) : v }; });
     }
   }
 
