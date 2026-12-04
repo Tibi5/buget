@@ -43,5 +43,14 @@
     document.body.appendChild(f);
   }
 </script>
+<script>
+  // Păstrează ultimele date ale aplicației aici, ca să pornească instant data viitoare
+  addEventListener('message', function (e) {
+    var h = ''; try { h = new URL(e.origin).hostname; } catch (x) {}
+    if (!/\.googleusercontent\.com$/.test(h) || !e.data) return;
+    if (e.data.buget === 'salveaza') { try { localStorage.setItem('bugetCache', JSON.stringify(e.data.d)); } catch (x) {} }
+    if (e.data.buget === 'cere') { var d = null; try { d = JSON.parse(localStorage.getItem('bugetCache')); } catch (x) {} if (d) e.source.postMessage({ buget: 'cache', d: d }, e.origin); }
+  });
+</script>
 </body>
 </html>
