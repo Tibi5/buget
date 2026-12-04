@@ -4,10 +4,6 @@
 <base target="_top">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#EEF1F4">
-<title>Buget – demo</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -185,11 +181,55 @@
   .formMic { margin-top:10px; padding-top:10px; border-top:1px solid var(--line); }
   .formMic .camp { margin-top:6px; }
   .dir.out .rest { color:var(--over); } .dir.in .rest { color:var(--bt); }
+  .verif { background:var(--surface); border-radius:var(--r-lg); padding:12px 16px; margin-top:12px; font-size:14px; }
+  .verif.ok { color:var(--mute); }
+  .verif.alert { border:1.5px solid var(--warn); }
+  .verif .gol1 { padding:8px 0; border-top:1px solid var(--line); }
+  .verif .gol1:first-of-type { border-top:0; }
+  .verif .gol1 b { font-weight:600; }
+  .verif button { margin-top:6px; height:36px; padding:0 14px; border-radius:10px; border:1px solid var(--line); background:var(--paper); font-weight:600; font-size:14px; }
+  .lblData { font-size:13px; color:var(--mute); margin:10px 2px 0; display:block; }
+  .impRand { display:flex; gap:10px; align-items:flex-start; padding:9px 0; border-bottom:1px solid var(--line); font-size:14px; }
+  .impRand:last-child { border-bottom:0; }
+  .impRand input { width:20px; height:20px; margin:2px 0 0; flex:none; accent-color:var(--bt); }
+  .impRand .t { flex:1; min-width:0; }
+  .impRand .t .c1 { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .impRand .t .c2 { font-size:12px; color:var(--mute); }
+  .impRand .s { font-weight:600; white-space:nowrap; }
+  .fisier { width:100%; padding:14px; border:1.5px dashed var(--line); border-radius:14px; background:var(--surface); font-size:15px; }
+  .avert { background:var(--surface); border:1.5px solid var(--warn); border-radius:14px; padding:10px 14px; font-size:14px; margin:0 0 12px; }
+  .avert b { font-weight:600; }
+  .card2 { margin-top:12px; background:var(--surface); border-radius:var(--r-lg); padding:12px 16px; }
+  .card2 .cap { display:flex; justify-content:space-between; align-items:baseline; cursor:pointer; }
+  .card2 .cap .et { font-size:13px; color:var(--mute); }
+  .card2 .cap .v { font-size:17px; font-weight:600; }
+  .factura { display:flex; justify-content:space-between; gap:10px; padding:7px 0; border-top:1px solid var(--line); font-size:14px; }
+  .factura .st { white-space:nowrap; font-weight:600; }
+  .st.ok { color:var(--bt); } .st.part { color:var(--warn); } .st.nu { color:var(--mute); }
+  .rev { display:flex; gap:10px; align-items:flex-start; padding:10px 0; border-bottom:1px solid var(--line); }
+  .rev:last-child { border-bottom:0; }
+  .rev .t { flex:1; min-width:0; cursor:pointer; }
+  .rev .m { font-size:12.5px; color:var(--warn); margin-top:2px; }
+  .rev button { flex:none; height:34px; padding:0 10px; border-radius:10px; border:1px solid var(--line); background:var(--paper); font-size:13px; font-weight:600; }
+  .toast { position:fixed; left:50%; transform:translateX(-50%); bottom:calc(86px + env(safe-area-inset-bottom)); background:var(--ink); color:var(--paper);
+           border-radius:14px; padding:10px 14px; font-size:14px; display:flex; gap:14px; align-items:center; box-shadow:0 6px 20px rgba(0,0,0,.25); z-index:4; max-width:92%; }
+  .toast[hidden] { display:none; }
+  .toast button { border:0; background:none; color:var(--tichete); font-weight:700; font-size:14px; }
+  .linkBtn { border:0; background:none; color:var(--bt); font-weight:600; font-size:14px; padding:6px 0; }
+  .grupEd { border-top:1px solid var(--line); margin-top:12px; padding-top:4px; }
+  .partSplit { display:flex; gap:8px; margin-top:8px; }
+  .partSplit input { flex:0 0 96px; font-size:16px; padding:9px 10px; border-radius:var(--r-sm); border:1px solid var(--line); background:var(--paper); color:var(--ink); text-align:right; }
+  .partSplit select { flex:1; min-width:0; font-size:15px; padding:9px 8px; border-radius:var(--r-sm); border:1px solid var(--line); background:var(--paper); color:var(--ink); }
+  .grafic { width:100%; height:auto; display:block; }
+  .tabEvo { width:100%; border-collapse:collapse; font-size:14px; }
+  .tabEvo td, .tabEvo th { padding:6px 4px; border-bottom:1px solid var(--line); text-align:right; }
+  .tabEvo td:first-child, .tabEvo th:first-child { text-align:left; }
+  .tabEvo th { font-weight:500; color:var(--mute); font-size:12.5px; }
   .cauta { width:100%; font-size:16px; padding:10px 12px; border-radius:var(--r-sm); border:1px solid var(--line); background:var(--surface); color:var(--ink); margin-bottom:10px; }
-  .demoBar { background:var(--surface); border:1.5px dashed var(--tichete); border-radius:16px; padding:12px 14px; margin-bottom:14px; font-size:14px; color:var(--mute); }
+  .demoBar { background:var(--surface); border:1.5px dashed var(--tichete); border-radius:16px; padding:12px 14px; margin:12px 16px 0; font-size:14px; color:var(--mute); }
   .demoBar b { color:var(--ink); }
   .demoBar button { margin-top:10px; width:100%; height:42px; border-radius:12px; border:0; background:var(--tichete); color:#1C2430; font-weight:600; font-size:15px; }
-  .demoMsg { margin-top:8px; font-size:13px; color:var(--bt); }
+  .demoMsg { margin-top:8px; font-size:13.5px; color:var(--ink); }
   .demoMsg:empty { display:none; }
 </style>
 </head>
@@ -208,6 +248,7 @@
   </div>
 
   <main id="app" hidden>
+    <div id="avert"></div>
     <div class="top">
       <div>
         <div class="lunaNav">
@@ -254,15 +295,21 @@
 
     <div class="dat" id="dat" onclick="deschideDatorii()" role="button" aria-label="Datorii"></div>
 
+    <div class="card2" id="facturi" hidden></div>
+
     <div class="seg filtru" id="segFiltru" role="tablist" aria-label="Arată cheltuielile pentru"></div>
 
     <h2 id="titluCat">Unde s-au dus banii luna asta</h2>
     <div class="lista" id="tabel"></div>
+    <button class="linkBtn" onclick="deschideEvolutie()">Evoluție pe luni →</button>
 
+    <div class="verif" id="verif" hidden></div>
+    <div class="card2" id="revCard" hidden></div>
     <h2>Tranzacții</h2>
     <div class="lista" id="ultimele"></div>
   </main>
 
+  <div class="toast" id="toast" hidden></div>
   <button class="fab" id="fab" onclick="deschide('foaieAdd')" hidden>+ Adaugă</button>
   <div class="fundal" id="fundal" onclick="inchide()"></div>
 
@@ -277,6 +324,8 @@
     </div>
     <div class="sumaIn"><input id="suma" type="text" inputmode="decimal" placeholder="0" aria-label="Suma în lei"><span>lei</span></div>
     <input id="com" class="camp" type="text" placeholder="Unde? ex. Lidl" aria-label="Unde">
+    <label class="lblData" for="dataTx">Când (lasă gol pentru acum)</label>
+    <input id="dataTx" class="camp" type="datetime-local" style="margin-top:4px" aria-label="Data și ora">
     <select id="cat" class="camp" aria-label="Categorie" onchange="arataEcon()"><option value="">Categorie automată</option></select>
     <div id="boxEcon" hidden>
       <select id="contEc" class="camp" aria-label="Contul de economii"></select>
@@ -295,9 +344,28 @@
       <div class="det" id="txDet"></div>
     </div>
     <select id="txCat" class="camp" aria-label="Categorie"></select>
+    <label class="lblCine" for="txNota">Notă</label>
+    <textarea id="txNota" class="camp" rows="2" style="margin-top:0;resize:vertical;font-family:inherit" placeholder="Adaugă o notă (opțional)"></textarea>
     <div class="lblCine">Cine a cheltuit</div>
     <div class="seg" id="segCine"></div>
+    <div class="lblCine">Ce reprezintă? (opțional)</div>
+    <select id="txLeg" class="camp" style="margin-top:0" onchange="arataLeg()" aria-label="Ce reprezintă tranzacția"></select>
+    <div id="legBox"></div>
     <label class="bif"><input type="checkbox" id="txReg"><span id="txRegTxt">Pune mereu acest comerciant în categoria asta</span></label>
+    <div style="display:flex;gap:16px"><button class="linkBtn" onclick="comutaEd()">Modifică suma, data, locul…</button><button class="linkBtn" onclick="comutaSplit()">Împarte pe categorii</button></div>
+    <div id="edBox" class="grupEd" hidden>
+      <label class="lblCine" for="edCom">Comerciant</label><input id="edCom" class="camp" type="text" style="margin-top:0">
+      <label class="lblCine" for="edSuma">Suma (lei)</label><input id="edSuma" class="camp" type="text" inputmode="decimal" style="margin-top:0">
+      <label class="lblCine" for="edData">Data și ora</label><input id="edData" class="camp" type="datetime-local" style="margin-top:0">
+      <label class="lblCine" for="edCont">Cont</label><select id="edCont" class="camp" style="margin-top:0"></select>
+    </div>
+    <div id="splitBox" class="grupEd" hidden>
+      <div class="lblCine">Împarte suma pe categorii (ex. o parte mâncare, o parte casă)</div>
+      <div id="splitParti"></div>
+      <button class="linkBtn" onclick="adaugaParte()">+ Încă o parte</button>
+      <div class="msg" id="splitRest" style="text-align:left"></div>
+      <button class="salveaza" id="btnSplit" onclick="salveazaSplit()" style="margin-top:6px">Salvează împărțirea</button>
+    </div>
     <button class="salveaza" id="btnTx" onclick="salveazaTx()">Salvează</button>
     <button class="sterge" id="btnDel" onclick="stergeTx()">Șterge tranzacția</button>
     <div class="msg" id="txMsg"></div>
@@ -314,12 +382,49 @@
     </div>
   </div>
 
+  <!-- Import extras -->
+  <div class="setari" id="importPanel" role="dialog" aria-label="Import extras">
+    <div class="in">
+      <div class="top">
+        <div class="luna">Import extras</div>
+        <button class="ref" onclick="inchideImport()" aria-label="Închide importul">✕</button>
+      </div>
+      <p class="explic" style="margin-top:12px">Alege extrasul PDF: de la BT (din BT Pay sau BT24) sau de la Up (din Up Mobil+). Aplicația îl citește pe telefon, îl compară cu ce ai deja și îți arată doar tranzacțiile care lipsesc.</p>
+      <input type="file" id="fisierExtras" class="fisier" accept="application/pdf,.pdf" onchange="citesteExtras(this.files[0])">
+      <div id="impCont" style="margin-top:12px"></div>
+    </div>
+  </div>
+
+  <!-- De revizuit -->
+  <div class="setari" id="revPanel" role="dialog" aria-label="De revizuit">
+    <div class="in">
+      <div class="top">
+        <div class="luna">De revizuit</div>
+        <button class="ref" onclick="inchidePanou('revPanel')" aria-label="Închide">✕</button>
+      </div>
+      <p class="explic" style="margin-top:12px">Tranzacții care merită o privire. Atinge una ca s-o corectezi, sau „E în regulă” ca s-o scoți de pe listă.</p>
+      <div class="lista" id="revLista"></div>
+    </div>
+  </div>
+
+  <!-- Evoluție -->
+  <div class="setari" id="evoPanel" role="dialog" aria-label="Evoluție pe luni">
+    <div class="in">
+      <div class="top">
+        <div class="luna">Evoluție pe luni</div>
+        <button class="ref" onclick="inchidePanou('evoPanel')" aria-label="Închide">✕</button>
+      </div>
+      <div id="evoCont" style="margin-top:12px"><div class="gol">Se încarcă…</div></div>
+    </div>
+  </div>
+
   <!-- Setări -->
   <div class="setari" id="setari" role="dialog" aria-label="Setări">
     <div class="in">
       <div class="top">
         <div class="luna">Setări</div>
-        <button class="ref" onclick="inchideSetari()" aria-label="Închide setările">✕</button>
+        <div class="actiuni"><button class="ref" style="width:auto;padding:0 14px;font-size:14px;font-weight:600" onclick="verificaSistemUI()">Verifică</button>
+        <button class="ref" onclick="inchideSetari()" aria-label="Închide setările">✕</button></div>
       </div>
       <div class="seg" id="segSet">
         <button data-v="buget" class="on">Buget</button><button data-v="venituri">Venituri</button><button data-v="reguli">Reguli</button><button data-v="solduri">Solduri</button><button data-v="economii">Economii</button>
@@ -329,240 +434,2088 @@
   </div>
 
 <script>
-// ───────────── DEMO: înlocuiește serverul Google cu date fictive, în memorie ─────────────
-(function () {
-  var EU = 'Andrei', PERS = ['Andrei', 'Maria'];
-  var CONTURI = ['BT', 'Up Andrei', 'Up Maria', 'Numerar Andrei', 'Numerar Maria'];
-  var CAT_VENIT = ['Salariu', 'Tichete de masă', 'Alte venituri', 'Transfer intern', 'Economii', 'Datorii'];
-  var TRANSFER_CAT = ['Economii', 'Datorii'];
-  var CONTEAZA = ['Cheltuiala', 'Pre-auth', 'Retur'];
+// Rulează Code.gs real în browser, peste un „Google Sheets” simulat în memorie
+(function(){
+function colN(s){let n=0;for(const ch of s)n=n*26+ch.charCodeAt(0)-64;return n;}
+class Sheet{constructor(name){this.name=name;this.d=[];}
+ cell(r,c){return (this.d[r-1]||[])[c-1]??'';}
+ set(r,c,v){while(this.d.length<r)this.d.push([]);const row=this.d[r-1];while(row.length<c)row.push('');row[c-1]=v;}
+ getLastRow(){for(let i=this.d.length;i>0;i--)if((this.d[i-1]||[]).some(v=>v!==''&&v!=null))return i;return 0;}
+ getName(){return this.name} getParent(){return SS} setFrozenRows(){} setColumnWidth(){} hideSheet(){}
+ getRange(a,b,c,d){let r0,c0,nr,nc;
+  if(typeof a==='string'){const m=a.match(/^([A-Z]+)(\d+)?(?::([A-Z]+)(\d+)?)?$/);c0=colN(m[1]);r0=+m[2];const c1=m[3]?colN(m[3]):c0;const r1=m[4]?+m[4]:(m[3]?Math.max(this.getLastRow(),r0):r0);nr=r1-r0+1;nc=c1-c0+1;}
+  else{r0=a;c0=b;nr=c||1;nc=d||1;}
+  const sh=this,R={getValues(){return Array.from({length:nr},(_,i)=>Array.from({length:nc},(_,j)=>sh.cell(r0+i,c0+j)))},
+   getValue(){return sh.cell(r0,c0)},setValue(v){sh.set(r0,c0,v);return R},
+   setValues(v){v.forEach((row,i)=>row.forEach((x,j)=>sh.set(r0+i,c0+j,x)));return R},
+   clearContent(){for(let i=0;i<nr;i++)for(let j=0;j<nc;j++)if(sh.d[r0+i-1])sh.set(r0+i,c0+j,'');return R},
+   setFontWeight(){return R},setBackground(){return R},setFontColor(){return R},setNumberFormat(){return R},setDataValidation(){return R},setFormula(){return R}};return R}
+ insertRowBefore(r){this.d.splice(r-1,0,[])} deleteRow(r){this.d.splice(r-1,1)}
+ appendRow(v){const r=this.getLastRow()+1;v.forEach((x,j)=>this.set(r,j+1,x))}}
+const SS={sheets:{},getSheetByName(n){return this.sheets[n]||null},insertSheet(n){return this.sheets[n]=new Sheet(n)},getSpreadsheetTimeZone(){return 'Europe/Bucharest'},getId(){return 'x'},getSpreadsheetLocale(){return 'en_US'},getName(){return 'Buget demo'},getUrl(){return '#'},deleteSheet(){}};
+window.__SS=SS;
+const cache={};let uu=0;
+Object.assign(window,{
+ SpreadsheetApp:{openById:()=>SS,getActiveSpreadsheet:()=>SS,flush(){}},
+ PropertiesService:{getScriptProperties:()=>({getProperty:k=>k==='SS_ID'?'x':(k.startsWith('FSEP')?',':null),setProperty(){}})},
+ LockService:{getScriptLock:()=>({waitLock(){},releaseLock(){}})},
+ CacheService:{getScriptCache:()=>({put:(k,v)=>{cache[k]=v},get:k=>cache[k]||null,remove:k=>{delete cache[k]}})},
+ Utilities:{formatDate(d,tz,f){d=new Date(d);const p=n=>String(n).padStart(2,'0');return f.replace('yyyy',d.getFullYear()).replace('MM',p(d.getMonth()+1)).replace('dd',p(d.getDate())).replace('HH',p(d.getHours())).replace('mm',p(d.getMinutes()))},
+   parseDate(s){const x=s.match(/(\d+)-(\d+)-(\d+) (\d+):(\d+)/);return new Date(+x[1],+x[2]-1,+x[3],+x[4],+x[5])},getUuid:()=>('id'+(++uu)).padEnd(32,'0')},
+ Session:{getScriptTimeZone:()=>'Europe/Bucharest',getEffectiveUser:()=>({getEmail:()=>'eu@x.ro'})},
+ ScriptApp:{getProjectTriggers:()=>['backupSaptamanal','raportLunar'].map(n=>({getHandlerFunction:()=>n}))},
+ MailApp:{sendEmail(){throw new Error('În demo nu se trimit emailuri.')}},
+ DriveApp:{}
+});
+})();
 
-  var buget = [
-    { categorie: 'Locuință (chirie/rată)', tip: 'Fix', buget: 2400, din: 'BT' },
-    { categorie: 'Utilități', tip: 'Fix', buget: 450, din: 'BT' },
-    { categorie: 'Internet & telefon', tip: 'Fix', buget: 120, din: 'BT' },
-    { categorie: 'Abonamente', tip: 'Fix', buget: 90, din: 'BT' },
-    { categorie: 'Mâncare – supermarket', tip: 'Variabil', buget: 1400, din: 'Tichete' },
-    { categorie: 'Mâncare – în oraș & livrări', tip: 'Variabil', buget: 500, din: 'BT' },
-    { categorie: 'Cafea & gustări', tip: 'Variabil', buget: 150, din: 'BT' },
-    { categorie: 'Mașină – combustibil', tip: 'Variabil', buget: 600, din: 'BT' },
-    { categorie: 'Copil', tip: 'Variabil', buget: 400, din: 'BT' },
-    { categorie: 'Casă & bricolaj', tip: 'Variabil', buget: 250, din: 'BT' },
-    { categorie: 'Sănătate & farmacie', tip: 'Variabil', buget: 200, din: 'BT' },
-    { categorie: 'Distracție & ieșiri', tip: 'Variabil', buget: 300, din: 'BT' },
-    { categorie: 'Diverse', tip: 'Variabil', buget: 200, din: 'BT' },
-    { categorie: 'Necategorizat', tip: 'Variabil', buget: 0, din: 'BT' }
-  ];
-  var venituri = [
-    { nume: 'Salariu Andrei', suma: 7200, cont: 'BT' }, { nume: 'Salariu Maria', suma: 6100, cont: 'BT' },
-    { nume: 'Tichete Andrei', suma: 800, cont: 'Up Andrei' }, { nume: 'Tichete Maria', suma: 800, cont: 'Up Maria' }
-  ];
-  var reguli = [['LIDL', 'Mâncare – supermarket'], ['KAUFLAND', 'Mâncare – supermarket'], ['MEGA IMAGE', 'Mâncare – supermarket'],
-    ['GLOVO', 'Mâncare – în oraș & livrări'], ['1MINUTE', 'Cafea & gustări'], ['STARBUCKS', 'Cafea & gustări'], ['OMV', 'Mașină – combustibil'],
-    ['PETROM', 'Mașină – combustibil'], ['NETFLIX', 'Abonamente'], ['SPOTIFY', 'Abonamente'], ['ENEL', 'Utilități'], ['DIGI', 'Internet & telefon'],
-    ['DEDEMAN', 'Casă & bricolaj'], ['CATENA', 'Sănătate & farmacie'], ['CINEMA', 'Distracție & ieșiri']].map(function (r) { return { cheie: r[0], categorie: r[1] }; });
-  var soldInit = { 'Up Andrei': 140, 'Up Maria': 95, 'Numerar Andrei': 230, 'Numerar Maria': 120 };
-  var soldBTInit = 9850;
-  var economii = [{ cont: 'Investiții (ETF)', valoare: 18400 }, { cont: 'Cash acasă', valoare: 4000 }];
-  var datorii = [
-    { id: 'd1', directie: 'Datorez', persoana: 'Vlad', suma: 1200, plati: [300], scadenta: 9, nota: 'până la salariu', cine: 'Andrei' },
-    { id: 'd2', directie: 'Îmi datorează', persoana: 'Ioana', suma: 250, plati: [], scadenta: null, nota: 'bilete concert', cine: 'Maria' }
-  ];
+</script>
+<script>
+/**
+ * BUGET PERSONAL – Google Sheets + iPhone Shortcuts + SMS Banca Transilvania
+ *
+ * Ce face:
+ *  - setup()        creează toate foile (Tranzactii, Buget, Venituri, Reguli, Rezumat, Config, Jurnal)
+ *  - doPost()       primește textul SMS-ului de la iPhone (Shortcuts) și îl transformă în tranzacție
+ *  - doGet()        servește mini-aplicația de telefon (sumar + adăugare rapidă)
+ *  - onEdit()       completează automat rândurile introduse de mână
+ *
+ * Instalare: vezi ghidul din chat. Pe scurt: Extensions → Apps Script → lipești acest fișier
+ * și App.html → rulezi setup → Deploy → Web app (Execute as: Me, Who has access: Anyone).
+ */
 
-  // ── tranzacții fictive în luna curentă (și luna trecută) ──
-  var acum = new Date(), zi = acum.getDate();
-  var tx = [], idx = 0;
-  function add(zileInUrma, ora, cont, tip, suma, com, cat, cine) {
-    // tranzacțiile din „ultimele ~26 de zile” se comprimă în luna curentă, ca demo-ul să arate plin oricând
-    var z = zileInUrma <= 26 ? Math.round(zileInUrma * (zi - 1) / 26) : zileInUrma;
-    var d = new Date(acum); d.setDate(d.getDate() - z); d.setHours(ora, (idx * 17) % 60, 0, 0);
-    if (d > acum) d = new Date(acum.getTime() - (idx % 5 + 1) * 37 * 60000);
-    tx.push({ rand: ++idx, iso: d.toISOString(), t: d.getTime(), ora: String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'),
-      cont: cont, tip: tip, suma: suma, comerciant: com, categorie: cat, cine: cine || (cont === 'BT' ? 'Comun' : cont.split(' ')[1]) });
-  }
-  var sablon = [
-    [0, 8, 'BT', 'Cheltuiala', -16.5, '1MINUTE VICTORIEI', 'Cafea & gustări', 'Comun'],
-    [0, 13, 'Up Maria', 'Cheltuiala', -84.3, 'Lidl', 'Mâncare – supermarket'],
-    [1, 19, 'BT', 'Cheltuiala', -92, 'GLOVO', 'Mâncare – în oraș & livrări', 'Andrei'],
-    [1, 9, 'BT', 'Cheltuiala', -260, 'OMV 0123', 'Mașină – combustibil', 'Comun'],
-    [2, 18, 'Up Andrei', 'Cheltuiala', -142.7, 'Kaufland', 'Mâncare – supermarket'],
-    [2, 21, 'BT', 'Respinsa', -59.99, 'NETFLIX.COM', 'Abonamente', 'Comun'],
-    [3, 11, 'BT', 'Cheltuiala', -48.9, 'CATENA 112', 'Sănătate & farmacie', 'Maria'],
-    [3, 16, 'Numerar Andrei', 'Cheltuiala', -35, 'Piață', 'Mâncare – supermarket'],
-    [4, 10, 'BT', 'Cheltuiala', -186.4, 'DEDEMAN', 'Casă & bricolaj', 'Andrei'],
-    [5, 20, 'BT', 'Cheltuiala', -120, 'CINEMA CITY', 'Distracție & ieșiri', 'Comun'],
-    [6, 12, 'Up Maria', 'Cheltuiala', -96.2, 'Mega Image', 'Mâncare – supermarket'],
-    [7, 8, 'BT', 'Cheltuiala', -14, '1MINUTE VICTORIEI', 'Cafea & gustări', 'Andrei'],
-    [8, 10, 'BT', 'Cheltuiala', -389, 'ENEL ENERGIE', 'Utilități', 'Comun'],
-    [9, 9, 'BT', 'Cheltuiala', -60, 'DIGI', 'Internet & telefon', 'Comun'],
-    [10, 15, 'BT', 'Cheltuiala', -2400, 'Chirie', 'Locuință (chirie/rată)', 'Comun'],
-    [11, 17, 'BT', 'Cheltuiala', -75, 'Grădiniță – activități', 'Copil', 'Maria'],
-    [12, 9, 'BT', 'Venit', 6100, 'Salariu Maria', 'Salariu', 'Maria'],
-    [13, 9, 'Up Maria', 'Venit', 800, 'Alimentare tichete', 'Tichete de masă', 'Maria'],
-    [14, 19, 'BT', 'Transfer', -1000, 'Depunere investiții', 'Economii', 'Andrei'],
-    [15, 13, 'BT', 'Cheltuiala', -44.5, 'Spotify', 'Abonamente', 'Comun'],
-    [17, 18, 'BT', 'Cheltuiala', -212, 'PETROM', 'Mașină – combustibil', 'Comun'],
-    [20, 12, 'Up Andrei', 'Cheltuiala', -118, 'Lidl', 'Mâncare – supermarket'],
-    [22, 9, 'BT', 'Venit', 7200, 'Salariu Andrei', 'Salariu', 'Andrei'],
-    [23, 9, 'Up Andrei', 'Venit', 800, 'Alimentare tichete', 'Tichete de masă', 'Andrei'],
-    [26, 14, 'BT', 'Cheltuiala', -67, 'GLOVO', 'Mâncare – în oraș & livrări', 'Maria'],
-    [33, 13, 'BT', 'Cheltuiala', -150, 'Kaufland', 'Mâncare – supermarket', 'Comun'],
-    [38, 20, 'BT', 'Cheltuiala', -340, 'Restaurant', 'Distracție & ieșiri', 'Comun']
-  ];
-  sablon.forEach(function (s) { add.apply(null, s); });
+// ───────────────────────────── CONSTANTE ─────────────────────────────
 
-  // ── utilitare ──
-  function luna(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); }
-  function lunaCur() { return luna(new Date()); }
-  function nr(x) { var s = String(x == null ? '' : x).replace(/\s/g, ''); if (/^-?\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, ''); s = s.replace(',', '.'); var n = parseFloat(s); return isNaN(n) ? 0 : n; }
-  function efectiv(t) { return (t.tip === 'Respinsa') ? 0 : t.suma; }
-  function categorizeaza(com, tip, cont) {
-    var u = ' ' + String(com || '').toUpperCase() + ' ';
-    for (var i = 0; i < reguli.length; i++) if (reguli[i].cheie && u.indexOf(reguli[i].cheie.toUpperCase()) > -1) return reguli[i].categorie;
-    if (tip === 'Venit') return cont.indexOf('Up') === 0 ? 'Tichete de masă' : 'Alte venituri';
-    return cont.indexOf('Up') === 0 ? 'Mâncare – supermarket' : 'Necategorizat';
-  }
-  function soldCont(c) { return (soldInit[c] || 0) + tx.reduce(function (s, t) { return s + (t.cont === c ? efectiv(t) : 0); }, 0); }
-  function datoriiCalc() {
-    return datorii.map(function (d) {
-      var p = d.plati.reduce(function (s, x) { return s + x; }, 0), sc = null;
-      if (d.scadenta) { sc = new Date(acum.getFullYear(), acum.getMonth(), d.scadenta, 12); if (sc < acum && d.scadenta < 28) sc.setMonth(sc.getMonth() + 1); }
-      return { id: d.id, directie: d.directie, persoana: d.persoana, suma: d.suma, platit: p, rest: Math.round((d.suma - p) * 100) / 100,
-        scadenta: sc ? sc.toISOString() : '', nota: d.nota, cine: d.cine, status: d.suma - p < 0.005 ? 'Achitată' : 'Activă', plati: [] };
-    });
+// ID-ul imaginii Buget-icon.png din Google Drive (partajată „Oricine are linkul”). Lasă gol dacă nu vrei iconiță.
+const ICON_DRIVE_ID = '';
+
+const VERSIUNE = '2026-12-04.3';   // trebuie să fie identică în Code.gs și App.html
+
+const SH = {
+  TRANZ: 'Tranzactii',
+  BUGET: 'Buget',
+  VENIT: 'Venituri',
+  REGULI: 'Reguli',
+  REZUMAT: 'Rezumat',
+  CONFIG: 'Config',
+  JURNAL: 'Jurnal',
+  ECON: 'Economii',
+  ECON_IST: 'Economii istoric',
+  DAT: 'Datorii',
+  DAT_PL: 'Datorii plati',
+  LISTE: 'Liste'
+};
+
+// Coloanele foii Tranzactii (1-indexat)
+const C = { DATA: 1, CONT: 2, TIP: 3, SUMA: 4, MONEDA: 5, RON: 6, COMERCIANT: 7, CATEGORIE: 8, SOLD: 9, SURSA: 10, NOTA: 11, CINE: 12 };
+const NCOL = 12;
+const TRANZ_HEADERS = ['Data', 'Cont', 'Tip', 'Suma', 'Moneda', 'Suma RON', 'Comerciant', 'Categorie', 'Sold disponibil', 'Sursa', 'Nota', 'Cine'];
+
+const PERSOANE = ['Andrei', 'Maria'];
+const CINE_VAL = PERSOANE.concat(['Comun']);
+const CONTURI = ['BT', 'Up Andrei', 'Up Maria', 'Numerar Andrei', 'Numerar Maria'];
+// rândul din Config cu soldul inițial al fiecărui cont (BT nu are: soldul vine din SMS)
+const SOLD_RAND_ = { 'Up Andrei': 4, 'Up Maria': 5, 'Numerar Andrei': 6, 'Numerar Maria': 7 };
+function esteUp_(cont) { return String(cont || '').indexOf('Up') === 0; }
+/** Cine e implicit pentru un cont: „Up Maria” → Maria; BT → Comun */
+function cineDinCont_(cont) {
+  for (let i = 0; i < PERSOANE.length; i++) if (String(cont).indexOf(PERSOANE[i]) > -1) return PERSOANE[i];
+  return 'Comun';
+}
+const TIPURI = ['Cheltuiala', 'Venit', 'Transfer', 'Retur', 'Pre-auth', 'Respinsa'];
+const CAT_ECON = 'Economii';   // bani puși deoparte (XTB, cash acasă): nu sunt cheltuială
+const CAT_DAT = 'Datorii';     // bani împrumutați / dați înapoi: nici venit, nici cheltuială
+const CAT_TRANSFER = [CAT_ECON, CAT_DAT];
+const CAT_FARA_BUGET = [CAT_ECON, CAT_DAT, 'Transfer intern'];   // categorii care transformă tranzacția în Transfer
+const CATEGORII_VENIT = ['Salariu', 'Tichete de masă', 'Alte venituri', 'Transfer intern', CAT_ECON, CAT_DAT];
+
+const BUGET_DEFAULT = [
+  // Categorie, Tip, Buget lunar, Plătit din
+  ['Locuință (chirie/rată)', 'Fix', 0, 'BT'],
+  ['Utilități', 'Fix', 0, 'BT'],
+  ['Internet & telefon', 'Fix', 0, 'BT'],
+  ['Abonamente', 'Fix', 0, 'BT'],
+  ['Asigurări & credite', 'Fix', 0, 'BT'],
+  ['Mâncare – supermarket', 'Variabil', 0, 'Tichete'],
+  ['Mâncare – în oraș & livrări', 'Variabil', 0, 'BT'],
+  ['Cafea & gustări', 'Variabil', 0, 'BT'],
+  ['Mașină – combustibil', 'Variabil', 0, 'BT'],
+  ['Mașină – parcare & întreținere', 'Variabil', 0, 'BT'],
+  ['Transport', 'Variabil', 0, 'BT'],
+  ['Copil', 'Variabil', 0, 'BT'],
+  ['Casă & bricolaj', 'Variabil', 0, 'BT'],
+  ['Cumpărături', 'Variabil', 0, 'BT'],
+  ['Sănătate & farmacie', 'Variabil', 0, 'BT'],
+  ['Distracție & ieșiri', 'Variabil', 0, 'BT'],
+  ['Cadouri', 'Variabil', 0, 'BT'],
+  ['Diverse', 'Variabil', 0, 'BT'],
+  ['Necategorizat', 'Variabil', 0, 'BT']
+];
+
+const VENITURI_DEFAULT = [
+  ['Salariu net', 0, 'BT'],
+  ['Tichete de masă – Andrei', 0, 'Up Andrei'],
+  ['Tichete de masă – Maria', 0, 'Up Maria']
+];
+
+// Primul cuvânt-cheie găsit în numele comerciantului câștigă (ordinea contează: BOLT FOOD înainte de BOLT)
+const REGULI_DEFAULT = [
+  ['BOLT FOOD', 'Mâncare – în oraș & livrări'], ['GLOVO', 'Mâncare – în oraș & livrări'], ['TAZZ', 'Mâncare – în oraș & livrări'],
+  ['WOLT', 'Mâncare – în oraș & livrări'], ['FOODPANDA', 'Mâncare – în oraș & livrări'], ['MCDONALD', 'Mâncare – în oraș & livrări'],
+  ['KFC', 'Mâncare – în oraș & livrări'], ['MC DONALD', 'Mâncare – în oraș & livrări'],
+  ['LIDL', 'Mâncare – supermarket'], ['KAUFLAND', 'Mâncare – supermarket'], ['MEGA IMAGE', 'Mâncare – supermarket'],
+  ['MEGAIMAGE', 'Mâncare – supermarket'], ['CARREFOUR', 'Mâncare – supermarket'], ['AUCHAN', 'Mâncare – supermarket'],
+  ['PROFI', 'Mâncare – supermarket'], ['PENNY', 'Mâncare – supermarket'], ['FRESHFUL', 'Mâncare – supermarket'],
+  ['1MINUTE', 'Cafea & gustări'], ['STARBUCKS', 'Cafea & gustări'], ['5 TO GO', 'Cafea & gustări'], ['5TOGO', 'Cafea & gustări'],
+  ['TUCANO', 'Cafea & gustări'],
+  ['OMV', 'Mașină – combustibil'], ['PETROM', 'Mașină – combustibil'], ['ROMPETROL', 'Mașină – combustibil'],
+  ['LUKOIL', 'Mașină – combustibil'], ['SOCAR', 'Mașină – combustibil'], ['MOL ', 'Mașină – combustibil'],
+  ['AMPARCAT', 'Mașină – parcare & întreținere'], ['PARCARE', 'Mașină – parcare & întreținere'],
+  ['PARKING', 'Mașină – parcare & întreținere'], ['ROVINIETA', 'Mașină – parcare & întreținere'],
+  ['PEAJ', 'Mașină – parcare & întreținere'], ['VULCANIZARE', 'Mașină – parcare & întreținere'],
+  ['UBER', 'Transport'], ['BOLT', 'Transport'], ['METROREX', 'Transport'], ['STB', 'Transport'], ['CFR', 'Transport'],
+  ['HORNBACH', 'Casă & bricolaj'], ['DEDEMAN', 'Casă & bricolaj'], ['LEROY', 'Casă & bricolaj'],
+  ['BRICO', 'Casă & bricolaj'], ['IKEA', 'Casă & bricolaj'], ['JYSK', 'Casă & bricolaj'],
+  ['DISNEY', 'Abonamente'], ['NETFLIX', 'Abonamente'], ['SPOTIFY', 'Abonamente'], ['HBO', 'Abonamente'],
+  ['APPLE.COM', 'Abonamente'], ['YOUTUBE', 'Abonamente'], ['VOYO', 'Abonamente'], ['ANTHROPIC', 'Abonamente'],
+  ['CLAUDE', 'Abonamente'], ['OPENAI', 'Abonamente'],
+  ['ENEL', 'Utilități'], ['ENGIE', 'Utilități'], ['E.ON', 'Utilități'], ['EON ', 'Utilități'], ['APA NOVA', 'Utilități'],
+  ['ELECTRICA', 'Utilități'], ['PPC', 'Utilități'],
+  ['DIGI', 'Internet & telefon'], ['RCS', 'Internet & telefon'], ['ORANGE', 'Internet & telefon'],
+  ['VODAFONE', 'Internet & telefon'], ['TELEKOM', 'Internet & telefon'], ['VOXA', 'Internet & telefon'],
+  ['EMAG', 'Cumpărături'], ['ALTEX', 'Cumpărături'], ['FLANCO', 'Cumpărături'], ['DECATHLON', 'Cumpărături'],
+  ['PEPCO', 'Cumpărături'], ['ZARA', 'Cumpărături'], ['AMAZON', 'Cumpărături'], ['TEMU', 'Cumpărături'],
+  ['CATENA', 'Sănătate & farmacie'], ['HELP NET', 'Sănătate & farmacie'], ['SENSIBLU', 'Sănătate & farmacie'],
+  ['DR.MAX', 'Sănătate & farmacie'], ['DR MAX', 'Sănătate & farmacie'], ['FARMACIA', 'Sănătate & farmacie'],
+  ['DM DROGERIE', 'Sănătate & farmacie'], ['REGINA MARIA', 'Sănătate & farmacie'], ['MEDLIFE', 'Sănătate & farmacie'],
+  ['CINEMA', 'Distracție & ieșiri'], ['IABILET', 'Distracție & ieșiri'], ['ENTERTIX', 'Distracție & ieșiri']
+];
+
+// ───────────────────────────── PARSER SMS BT ─────────────────────────────
+
+/** "1,234.56" / "1234,56" / "49.50" → număr */
+function parseNumar_(s) {
+  s = String(s).trim();
+  if (/^-?\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, '');   // "6.500" = șase mii cinci sute
+  if (s.indexOf(',') > -1 && s.indexOf('.') > -1) s = s.replace(/,/g, '');
+  else if (s.indexOf(',') > -1) s = s.replace(',', '.');
+  return parseFloat(s);
+}
+
+/**
+ * Transformă un SMS BT într-un obiect tranzacție. Întoarce null dacă nu e un SMS recunoscut.
+ * numeProprii: listă de cuvinte (ex. ["POPESCU"]) – încasările de la tine însuți devin "Transfer".
+ */
+function parseBtSms(text, primitLa, numeProprii) {
+  const t = String(text || '').replace(/\s+/g, ' ').trim();
+  if (!t) return null;
+
+  const r = { cont: 'BT', data: primitLa || new Date(), suma: null, moneda: 'RON', comerciant: '', sold: null, tip: null, nota: '' };
+
+  const mSuma = t.match(/Suma:?\s+(-?[\d.,]+)\s*([A-Z]{3})/i);          // "Suma 49.50 RON" / "suma: 100.00 RON"
+  if (mSuma) { r.suma = parseNumar_(mSuma[1]); r.moneda = mSuma[2].toUpperCase(); }
+
+  const mSold = t.match(/Suma disponibila:?\s*(-?[\d.,]+)\s*([A-Z]{3})/i);
+  if (mSold) r.sold = parseNumar_(mSold[1]);
+
+  const mData = t.match(/(\d{2})\.(\d{2})\.(\d{2,4})\s+(\d{1,2}):(\d{2})/);
+  if (mData) {
+    let an = +mData[3]; if (an < 100) an += 2000;
+    r.data = dataLoc_(an, +mData[2], +mData[1], +mData[4], +mData[5]);
   }
 
-  function sumar(l) {
-    l = l || lunaCur();
-    var curenta = l === lunaCur();
-    var dinLuna = tx.filter(function (t) { return luna(new Date(t.iso)) === l; });
-    var ch = function (f) { return -dinLuna.filter(function (t) { return CONTEAZA.indexOf(t.tip) > -1 && f(t); }).reduce(function (s, t) { return s + efectiv(t); }, 0); };
-    var tabel = buget.map(function (b) {
-      var c = ch(function (t) { return t.categorie === b.categorie; });
-      return { categorie: b.categorie, tip: b.tip, buget: b.buget, cheltuit: c, cheltuitBT: ch(function (t) { return t.categorie === b.categorie && t.cont === 'BT'; }), ramas: b.buget - c };
-    });
-    var bugetBT = buget.filter(function (b) { return b.tip === 'Variabil' && b.din === 'BT'; }).reduce(function (s, b) { return s + b.buget; }, 0);
-    var cheltBT = tabel.filter(function (r) { return r.tip === 'Variabil'; }).reduce(function (s, r) { return s + r.cheltuitBT; }, 0);
-    var zileLuna = new Date(+l.slice(0, 4), +l.slice(5, 7), 0).getDate();
-    var zile = curenta ? zileLuna - acum.getDate() + 1 : 0;
-    var soldT = soldCont('Up Andrei') + soldCont('Up Maria');
-    var pus = -dinLuna.filter(function (t) { return t.categorie === 'Economii' && t.tip === 'Transfer'; }).reduce(function (s, t) { return s + t.suma; }, 0);
-    var dl = datoriiCalc(), act = dl.filter(function (d) { return d.status !== 'Achitată'; });
-    return {
-      luna: l, lunaCurenta: lunaCur(), eu: EU, persoane: PERS, conturi: CONTURI,
-      soldBT: soldBTInit + tx.filter(function (t) { return t.cont === 'BT'; }).reduce(function (s, t) { return s + efectiv(t); }, 0),
-      bugetBT: bugetBT, cheltuitBT: cheltBT, ramasBT: bugetBT - cheltBT, zile: zile, peZiBT: zile ? (bugetBT - cheltBT) / zile : '–',
-      soldTichete: soldT, peZiTichete: zile ? soldT / zile : '–',
-      up: [{ cont: 'Up Andrei', sold: soldCont('Up Andrei') }, { cont: 'Up Maria', sold: soldCont('Up Maria') }],
-      cheltuitLuna: ch(function () { return true; }),
-      incasatLuna: dinLuna.filter(function (t) { return t.tip === 'Venit'; }).reduce(function (s, t) { return s + t.suma; }, 0),
-      tabel: tabel,
-      tranzactii: dinLuna.slice().sort(function (a, b) { return b.t - a.t; }),
-      categorii: buget.map(function (b) { return b.categorie; }).concat(CAT_VENIT),
-      economii: { conturi: economii.map(function (e) { return { cont: e.cont, valoare: e.valoare, data: new Date(acum.getTime() - 3 * 864e5).toISOString() }; }),
-        total: economii.reduce(function (s, e) { return s + e.valoare; }, 0), totalStart: 21600, pusDeoparte: pus },
-      datorii: { active: act, datorez: act.filter(function (d) { return d.directie === 'Datorez'; }).reduce(function (s, d) { return s + d.rest; }, 0),
-        imiDatoreaza: act.filter(function (d) { return d.directie !== 'Datorez'; }).reduce(function (s, d) { return s + d.rest; }, 0) }
-    };
-  }
-  function setari() {
-    return { buget: buget.map(function (b) { return Object.assign({}, b); }), venituri: venituri.map(function (v) { return Object.assign({}, v); }),
-      reguli: reguli.map(function (r) { return Object.assign({}, r); }), solduri: Object.keys(soldInit).map(function (c) { return { cont: c, sold: Math.round(soldCont(c) * 100) / 100 }; }),
-      economii: economii.map(function (e) { return Object.assign({ data: new Date().toISOString() }, e); }), categoriiVenit: CAT_VENIT, conturi: CONTURI, persoane: PERS };
-  }
-  function adaugaTx(o, cine) {
-    var d = new Date(), suma = Math.abs(nr(o.suma));
-    var tip = o.tip === 'Venit' ? 'Venit' : 'Cheltuiala';
-    var cat = o.categorie || categorizeaza(o.comerciant, tip, o.cont);
-    var semn = tip === 'Venit' ? suma : -suma;
-    if (TRANSFER_CAT.indexOf(cat) > -1) tip = 'Transfer';
-    tx.push({ rand: ++idx, iso: d.toISOString(), t: d.getTime(), ora: String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'),
-      cont: o.cont, tip: tip, suma: semn, comerciant: o.comerciant || '', categorie: cat, cine: cine || (o.cont === 'BT' ? 'Comun' : EU) });
-  }
-  function gasesteTx(o) { return tx.filter(function (t) { return t.rand === o.rand; })[0]; }
+  const mCom = t.match(/Comerciant:\s*([^,]+)/i);
+  if (mCom) r.comerciant = mCom[1].trim().replace(/[\s.]+$/, '');
 
-  var API = {
-    getSumar: function (k, l) { return sumar(l); },
-    adaugaManual: function (k, o) {
-      if (!nr(o.suma)) throw new Error('Sumă invalidă');
-      adaugaTx(o, EU);
-      if (o.categorie === 'Economii' && o.contEconomii) economii.forEach(function (e) { if (e.cont === o.contEconomii) e.valoare += (o.tip === 'Venit' ? -1 : 1) * Math.abs(nr(o.suma)); });
-      return sumar();
-    },
-    editeazaTranzactie: function (k, o) {
-      var t = gasesteTx(o); if (!t) throw new Error('Tranzacția nu mai există.');
-      if (o.categorie) {
-        t.categorie = o.categorie;
-        if (TRANSFER_CAT.indexOf(o.categorie) > -1 && ['Cheltuiala', 'Venit'].indexOf(t.tip) > -1) t.tip = 'Transfer';
-        else if (TRANSFER_CAT.indexOf(o.categorie) < 0 && t.tip === 'Transfer') t.tip = t.suma < 0 ? 'Cheltuiala' : 'Venit';
-      }
-      if (o.cine) t.cine = o.cine;
-      if (o.regula && o.comerciant && o.categorie) reguli.unshift({ cheie: String(o.comerciant).toUpperCase(), categorie: o.categorie });
-      return sumar(o.luna);
-    },
-    stergeTranzactie: function (k, o) { tx = tx.filter(function (t) { return t.rand !== o.rand; }); return sumar(o.luna); },
-    getSetari: function () { return setari(); },
-    salveazaBuget: function (k, rows) {
-      var nec = rows.filter(function (r) { return r.categorie === 'Necategorizat'; })[0];
-      buget = rows.filter(function (r) { return r.categorie && r.categorie !== 'Necategorizat'; })
-        .map(function (r) { return { categorie: r.categorie, tip: r.tip, buget: nr(r.buget), din: r.din }; })
-        .concat([{ categorie: 'Necategorizat', tip: 'Variabil', buget: nec ? nr(nec.buget) : 0, din: 'BT' }]);
-      rows.forEach(function (r) { if (r.orig && r.orig !== r.categorie) tx.forEach(function (t) { if (t.categorie === r.orig) t.categorie = r.categorie; }); });
-      return setari();
-    },
-    salveazaVenituri: function (k, rows) { venituri = rows.filter(function (r) { return r.nume; }); return setari(); },
-    salveazaReguli: function (k, rows) { reguli = rows.filter(function (r) { return r.cheie; }); return setari(); },
-    salveazaSolduri: function (k, rows) { rows.forEach(function (s) { soldInit[s.cont] = nr(s.sold) - (soldCont(s.cont) - (soldInit[s.cont] || 0)); }); return setari(); },
-    salveazaEconomii: function (k, rows) { economii = rows.filter(function (r) { return r.cont; }).map(function (r) { return { cont: r.cont, valoare: nr(r.valoare) }; }); return setari(); },
-    getDatorii: function () { return datoriiCalc(); },
-    adaugaDatorie: function (k, o) {
-      if (!nr(o.suma) || !o.persoana) throw new Error('Completează persoana și suma.');
-      var sc = o.scadenta ? new Date(o.scadenta + 'T12:00:00').getDate() : null;
-      datorii.push({ id: 'd' + Date.now(), directie: o.directie, persoana: o.persoana, suma: Math.abs(nr(o.suma)), plati: [], scadenta: sc, nota: o.nota, cine: EU });
-      if (o.cont) adaugaTx({ cont: o.cont, tip: o.directie === 'Datorez' ? 'Venit' : 'Cheltuiala', suma: o.suma, comerciant: (o.directie === 'Datorez' ? 'Împrumut de la ' : 'Împrumut către ') + o.persoana, categorie: 'Datorii' }, EU);
-      return datoriiCalc();
-    },
-    platesteDatorie: function (k, o) {
-      var d = datorii.filter(function (x) { return x.id === o.id; })[0]; if (!d) throw new Error('Datoria nu mai există.');
-      var rest = d.suma - d.plati.reduce(function (s, x) { return s + x; }, 0), s = Math.min(Math.abs(nr(o.suma)), rest);
-      d.plati.push(s);
-      if (o.cont) adaugaTx({ cont: o.cont, tip: d.directie === 'Datorez' ? 'Cheltuiala' : 'Venit', suma: s, comerciant: (d.directie === 'Datorez' ? 'Datorie returnată lui ' : 'Datorie primită de la ') + d.persoana, categorie: 'Datorii' }, EU);
-      return datoriiCalc();
-    },
-    stergeDatorie: function (k, id) { datorii = datorii.filter(function (d) { return d.id !== id; }); return datoriiCalc(); }
+  if (/respins/i.test(t)) {
+    r.tip = 'Respinsa';
+    const m = t.match(/respins[ae]?,?\s*([^.]*)/i);
+    r.nota = 'Respinsă' + (m && m[1] ? ': ' + m[1].trim() : '');
+  } else if (/VERIF/i.test(t) && r.suma === null) {
+    r.tip = 'Verificare'; r.suma = 0;            // verificare card, fără bani – merge doar în Jurnal
+  } else if (/Incasat/i.test(t)) {
+    r.tip = 'Venit';
+    const m = t.match(/DE LA\s+(.+?)\s+in cont/i);
+    r.comerciant = m ? m[1].trim() : '';
+    const info = t.match(/info:\s*(.*)$/i);
+    if (info && info[1].trim()) r.nota = info[1].trim();
+    if (!r.comerciant) {
+      if (/^EPOS/i.test(r.nota) && /BTRL/i.test(r.nota)) { r.comerciant = 'Alimentare card (transfer de pe alt card)'; r.tip = 'Transfer'; }
+      else r.comerciant = /^EPOS/i.test(r.nota) ? 'Încasare pe card (EPOS)' : (r.nota ? r.nota.slice(0, 40) : 'Încasare');
+    }
+    const sus = r.comerciant.toUpperCase();
+    if ((numeProprii || []).some(function (n) { return n && sus.indexOf(String(n).toUpperCase()) > -1; })) r.tip = 'Transfer';
+  } else if (/pre-?auth/i.test(t)) {
+    r.tip = 'Pre-auth';
+    r.nota = 'Pre-autorizare (suma finală poate diferi)';
+  } else if (/retur|refund|reversal|anulare/i.test(t)) {
+    r.tip = 'Retur';
+  } else if (/^Tranz|Tranz /i.test(t) && r.suma !== null) {
+    r.tip = 'Cheltuiala';
+  } else {
+    return null;
+  }
+  if (r.suma === null || isNaN(r.suma)) return null;
+  return r;
+}
+
+/** Semnul sumei în funcție de tip */
+function sumaCuSemn_(tip, suma) {
+  const a = Math.abs(suma);
+  return (tip === 'Venit' || tip === 'Transfer' || tip === 'Retur') ? a : -a;
+}
+
+/** Contează în totaluri? Respinsele și verificările nu. */
+function sumaEfectiva_(tip, sumaSemn) {
+  return (tip === 'Respinsa' || tip === 'Verificare') ? 0 : sumaSemn;
+}
+
+/** Categoria după reguli */
+function categorizeaza_(comerciant, tip, cont, reguli) {
+  if (tip === 'Transfer') return 'Transfer intern';
+  const sus = ' ' + String(comerciant || '').toUpperCase() + ' ';
+  for (let i = 0; i < reguli.length; i++) {
+    const cheie = String(reguli[i][0] || '').toUpperCase();
+    if (cheie && sus.indexOf(cheie) > -1 && reguli[i][1]) return reguli[i][1];
+  }
+  if (tip === 'Venit') return esteUp_(cont) ? 'Tichete de masă' : 'Alte venituri';
+  if (esteUp_(cont)) return 'Mâncare – supermarket';
+  return 'Necategorizat';
+}
+
+
+// ───────────────────────────── SEPARATOR FORMULE (setări regionale) ─────────────────────────────
+// În tabelele cu setări pentru România, formulele folosesc ";" între argumente și "\" între coloane în {…}.
+let SEP_CACHE_ = null;
+
+function sep_(ss) {
+  if (SEP_CACHE_) return SEP_CACHE_;
+  const props = PropertiesService.getScriptProperties();
+  const key = 'FSEP_' + ss.getSpreadsheetLocale();
+  let s = props.getProperty(key);
+  if (!s) {
+    const tmp = ss.insertSheet('_test_sep');
+    const c = tmp.getRange('A1');
+    c.setFormula('=SUM(1,2)');
+    SpreadsheetApp.flush();
+    s = (c.getValue() === 3) ? ',' : ';';
+    ss.deleteSheet(tmp);
+    props.setProperty(key, s);
+  }
+  SEP_CACHE_ = s;
+  return s;
+}
+
+/** Convertește o formulă scrisă cu virgule în sintaxa tabelului */
+function fx_(f, sep) {
+  if (sep === ',') return f;
+  let out = '', inQ = false;
+  const stiva = [];
+  for (let i = 0; i < f.length; i++) {
+    const ch = f[i];
+    if (ch === '"') { inQ = !inQ; out += ch; continue; }
+    if (inQ) { out += ch; continue; }
+    if (ch === '(' || ch === '{') stiva.push(ch);
+    else if (ch === ')' || ch === '}') stiva.pop();
+    if (ch === ',') { out += (stiva[stiva.length - 1] === '{') ? '\\' : ';'; continue; }
+    out += ch;
+  }
+  return out;
+}
+
+function setFx_(range, f) {
+  range.setFormula(fx_(f, sep_(range.getSheet().getParent())));
+}
+
+// ───────────────────────────── ACCES FOI ─────────────────────────────
+
+let TZ_ = null;   // fusul orar al tabelului; setat de ss_()
+
+function ss_() {
+  const id = PropertiesService.getScriptProperties().getProperty('SS_ID');
+  const ss = id ? SpreadsheetApp.openById(id) : SpreadsheetApp.getActiveSpreadsheet();
+  try { TZ_ = ss.getSpreadsheetTimeZone(); } catch (e) { /* rămâne fusul proiectului */ }
+  return ss;
+}
+
+/** Dată locală (în fusul orar al tabelului), indiferent de fusul orar setat în proiectul Apps Script */
+function dataLoc_(an, luna, zi, ora, min) {
+  const p = function (n) { return String(n).padStart(2, '0'); };
+  if (TZ_ && typeof Utilities !== 'undefined') {
+    return Utilities.parseDate(an + '-' + p(luna) + '-' + p(zi) + ' ' + p(ora || 0) + ':' + p(min || 0), TZ_, 'yyyy-MM-dd HH:mm');
+  }
+  return new Date(an, luna - 1, zi, ora || 0, min || 0);
+}
+
+function config_(ss) {
+  const vals = ss.getSheetByName(SH.CONFIG).getRange('A2:B12').getValues();
+  const o = {};
+  vals.forEach(function (r) { if (r[0]) o[r[0]] = r[1]; });
+  const chei = {};
+  Object.keys(o).forEach(function (et) {
+    const v = String(o[et] || '').trim();
+    if (!v) return;
+    if (et === 'Cheie secretă') chei[v] = PERSOANE[0];             // format vechi
+    else if (et.indexOf('Cheie ') === 0) chei[v] = et.slice(6).trim();
+  });
+  return {
+    chei: chei,
+    cheie: String(o['Cheie secretă'] || o['Cheie ' + PERSOANE[0]] || ''),
+    numeProprii: (function () {
+      let v = String(o['Numele tău (pt. transferuri proprii)'] || '').split(',').map(function (s) { return s.trim(); }).filter(String);
+      // „POPESCU” ar trata și banii primiți de la Maria ca transfer propriu → folosim prenumele
+      if (v.length === 1 && v[0].toUpperCase() === 'POPESCU') v = ['POPESCU-ANDREI', 'POPESCU ANDREI'];
+      return v;
+    })()
   };
+}
 
-  // google.script.run fals: răspunde asincron, ca serverul real
-  window.google = { script: { run: (function mk(ok, err) {
-    return new Proxy({}, { get: function (_, name) {
-      if (name === 'withSuccessHandler') return function (f) { return mk(f, err); };
-      if (name === 'withFailureHandler') return function (f) { return mk(ok, f); };
-      return function () {
-        var a = arguments;
-        setTimeout(function () {
-          try { var r = API[name].apply(null, a); if (ok) ok(JSON.parse(JSON.stringify(r))); }
-          catch (e) { if (err) err(e); }
-        }, 250);
-      };
-    } });
-  })(null, null) } };
+/** Persoana căreia îi aparține cheia, sau null */
+function persoana_(cfg, cheie) {
+  const k = String(cheie || '').trim();
+  return k && cfg.chei[k] ? cfg.chei[k] : null;
+}
 
-  // „SMS” simulat de la bancă, pentru demonstrație
-  var COM = [['LIDL', 34.9, 120], ['KAUFLAND', 40, 180], ['1MINUTE VICTORIEI', 9, 22], ['GLOVO', 45, 110], ['OMV 0123', 150, 280], ['CATENA 112', 15, 70], ['MAGAZIN NOU SRL', 20, 90]];
+function reguli_(ss) {
+  const sh = ss.getSheetByName(SH.REGULI);
+  const n = sh.getLastRow();
+  return n < 2 ? [] : sh.getRange(2, 1, n - 1, 2).getValues().filter(function (r) { return r[0]; });
+}
+
+function ultimulRand_(sh, col) {
+  const n = sh.getLastRow();
+  if (n < 2) return 1;
+  const v = sh.getRange(1, col, n, 1).getValues();
+  for (let i = v.length - 1; i >= 0; i--) if (v[i][0] !== '' && v[i][0] !== null) return i + 1;
+  return 1;
+}
+
+/** Scrie o tranzacție în foaia Tranzactii */
+function adaugaTranzactie_(ss, tx) {
+  const sh = ss.getSheetByName(SH.TRANZ);
+  const rand = ultimulRand_(sh, C.DATA) + 1;
+  const semn = sumaCuSemn_(tx.tip, tx.suma);
+  const efectiv = sumaEfectiva_(tx.tip, semn);
+  // Economii: depunere (bani ies) sau retragere (bani intră) → Transfer, nu cheltuială / venit
+  if (CAT_FARA_BUGET.indexOf(tx.categorie) > -1 && ['Cheltuiala', 'Pre-auth', 'Venit'].indexOf(tx.tip) > -1) tx.tip = 'Transfer';
+  let ron = efectiv;
+  if (tx.moneda !== 'RON' && efectiv !== 0) {
+    ron = fx_('=IFERROR(D' + rand + '*GOOGLEFINANCE("CURRENCY:' + tx.moneda + 'RON"),0)', sep_(ss));
+  }
+  sh.getRange(rand, 1, 1, NCOL).setValues([[
+    tx.data, tx.cont, tx.tip, semn, tx.moneda, ron, tx.comerciant,
+    tx.categorie, tx.sold === null ? '' : tx.sold, tx.sursa || 'SMS', tx.nota || '', tx.cine || cineDinCont_(tx.cont)
+  ]]);
+  return rand;
+}
+
+// ───────────────────────────── ENDPOINT-URI ─────────────────────────────
+
+/** Primește SMS-ul de la iPhone: JSON {"k":"<cheie>","sms":"<text>"} */
+function doPost(e) {
+  let body = {};
+  try { body = JSON.parse(e.postData.contents); } catch (err) { body = e.parameter || {}; }
+  const ss = ss_();
+  const cfg = config_(ss);
+  if (!persoana_(cfg, body.k)) return json_({ ok: false, eroare: 'cheie invalidă' });
+  const rezultat = proceseazaSms(String(body.sms || ''), ss, cfg);
+  return json_(rezultat);
+}
+
+/** Base64 de la Shortcuts → text. „+” poate ajunge ca spațiu, iar Shortcuts poate pune rânduri noi în textul codificat. */
+function decodeazaB64_(b) {
+  let x = String(b || '').replace(/ /g, '+').replace(/\s/g, '').replace(/-/g, '+').replace(/_/g, '/');
+  while (x.length % 4) x += '=';
+  return Utilities.newBlob(Utilities.base64Decode(x)).getDataAsString('UTF-8');
+}
+
+/** „11 lei la Vending Zone (Necategorizat). Mai ai 54 lei pe zi.” */
+function mesajSms_(ss, rez) {
+  try {
+    if (!rez || !rez.ok) return 'Buget: ' + ((rez && rez.eroare) || 'eroare');
+    if (rez.ignorat) return rez.ignorat === 'SMS nerecunoscut' ? 'Buget: SMS nerecunoscut (vezi foaia Jurnal)' : 'Buget: ' + rez.ignorat;
+    const lei = function (x) { return Number(x).toLocaleString('ro-RO', { minimumFractionDigits: 0, maximumFractionDigits: 2 }); };
+    let m;
+    if (rez.tip === 'Respinsa') m = 'Plată respinsă: ' + lei(rez.suma) + ' lei la ' + rez.comerciant + '.';
+    else if (rez.tip === 'Venit') m = 'Încasat ' + lei(rez.suma) + ' lei' + (rez.comerciant ? ' de la ' + rez.comerciant : '') + '.';
+    else if (rez.tip === 'Transfer') m = 'Transfer ' + lei(rez.suma) + ' lei (între conturile tale).';
+    else m = lei(rez.suma) + ' lei la ' + (rez.comerciant || '?') + ' (' + rez.categorie + ').';
+    const s = calculeazaSumar_(ss, lunaCurenta_(ss));
+    if (typeof s.peZiBT === 'number' && s.bugetBT > 0) m += ' Mai ai ' + lei(Math.max(0, Math.round(s.peZiBT))) + ' lei pe zi.';
+    return m;
+  } catch (e) { return 'Buget: înregistrat.'; }
+}
+
+function json_(o) {
+  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+}
+
+function proceseazaSms(text, ss, cfg) {
+  ss = ss || ss_();
+  cfg = cfg || config_(ss);
+  const lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    const jurnal = ss.getSheetByName(SH.JURNAL);
+    const curat = String(text).replace(/\s+/g, ' ').trim();
+
+    // anti-dublură: același text în ultimele 50 de mesaje
+    const nJ = jurnal.getLastRow();
+    if (nJ > 1) {
+      const start = Math.max(2, nJ - 49);
+      const recente = jurnal.getRange(start, 2, nJ - start + 1, 1).getValues();
+      if (recente.some(function (r) { return r[0] === curat; })) return { ok: true, ignorat: 'dublură' };
+    }
+
+    const tx = parseBtSms(curat, new Date(), cfg.numeProprii);
+    let rezultat;
+    if (!tx) {
+      rezultat = { ok: true, ignorat: 'SMS nerecunoscut' };
+    } else if (tx.tip === 'Verificare') {
+      rezultat = { ok: true, ignorat: 'verificare card' };
+    } else {
+      tx.categorie = categorizeaza_(tx.comerciant, tx.tip, tx.cont, reguli_(ss));
+      tx.sursa = 'SMS';
+      const rand = adaugaTranzactie_(ss, tx);
+      rezultat = { ok: true, rand: rand, tip: tx.tip, suma: tx.suma, comerciant: tx.comerciant, categorie: tx.categorie };
+    }
+    jurnal.appendRow([new Date(), curat, JSON.stringify(rezultat)]);
+    return rezultat;
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/** Mini-aplicația de telefon */
+function doGet(e) {
+  // SMS trimis de pe iPhone prin GET: …/exec?k=CHEIE&b64=TEXT_BASE64 (recomandat) sau …&sms=TEXT
+  if (e && e.parameter && (e.parameter.b64 !== undefined || e.parameter.sms !== undefined)) {
+    const ss = ss_();
+    const cfg = config_(ss);
+    if (!persoana_(cfg, e.parameter.k)) return json_({ ok: false, eroare: 'cheie invalidă' });
+    let text = '';
+    if (e.parameter.b64 !== undefined) {
+      try { text = decodeazaB64_(e.parameter.b64); }
+      catch (err) { return json_({ ok: false, eroare: 'text codificat invalid' }); }
+    } else text = String(e.parameter.sms);
+    const rez = proceseazaSms(text, ss, cfg);
+    // …&r=text → răspuns scurt, de afișat ca notificare pe iPhone
+    if (e.parameter.r === 'text') return ContentService.createTextOutput(mesajSms_(ss, rez)).setMimeType(ContentService.MimeType.TEXT);
+    return json_(rez);
+  }
+  const t = HtmlService.createTemplateFromFile('App');
+  t.cheieUrl = String((e && e.parameter && e.parameter.k) || '').replace(/[^A-Za-z0-9]/g, '');
+  const out = t.evaluate()
+    .setTitle('Buget')
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1, viewport-fit=cover')
+    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+  if (ICON_DRIVE_ID) {
+    try { out.setFaviconUrl('https://lh3.googleusercontent.com/d/' + ICON_DRIVE_ID + '=s180'); } catch (err) { /* fără iconiță */ }
+  }
+  return out;
+}
+
+/** Apelat din mini-aplicație: date pentru ecranul principal */
+function verificaCheia_(ss, cheie) {
+  const cfg = config_(ss);
+  const p = persoana_(cfg, cheie);
+  if (!p) throw new Error('Cheie invalidă');
+  cfg.persoana = p;
+  return cfg;
+}
+
+function lunaCurenta_(ss) { return Utilities.formatDate(new Date(), ss.getSpreadsheetTimeZone(), 'yyyy-MM'); }
+
+/**
+ * Datele pentru ecranul principal. luna = "yyyy-MM" (opțional; implicit luna curentă).
+ * Toate cifrele se calculează aici, din datele brute (o singură sursă de adevăr).
+ * Foaia Rezumat rămâne doar pentru cine se uită direct în Google Sheets.
+ */
+function getSumar(cheie, luna) {
+  const ss = ss_();
+  const eu = verificaCheia_(ss, cheie).persoana;
+  const lc = lunaCurenta_(ss);
+  const l = luna && /^\d{4}-\d{2}$/.test(luna) && luna <= lc ? luna : lc;
+  const d = calculeazaSumar_(ss, l);
+  d.eu = eu; d.persoane = PERSOANE; d.conturi = CONTURI; d.versiune = VERSIUNE;
+  return d;
+}
+
+const CONTEAZA_ = ['Cheltuiala', 'Pre-auth', 'Retur'];
+
+/** Citește o singură dată tot ce trebuie: buget, config, tranzacții */
+function dateBrute_(ss) {
+  const tz = ss.getSpreadsheetTimeZone();
+  const buget = ss.getSheetByName(SH.BUGET).getRange('A2:D41').getValues().filter(function (r) { return r[0] !== ''; })
+    .map(function (r) { return { categorie: String(r[0]), tip: r[1] === 'Fix' ? 'Fix' : 'Variabil', buget: numar_(r[2]), din: r[3] === 'Tichete' ? 'Tichete' : 'BT' }; });
+  const cf = ss.getSheetByName(SH.CONFIG);
+  const soldInit = {};
+  Object.keys(SOLD_RAND_).forEach(function (c) { soldInit[c] = numar_(cf.getRange('B' + SOLD_RAND_[c]).getValue()); });
+  const sh = ss.getSheetByName(SH.TRANZ);
+  const n = ultimulRand_(sh, C.DATA);
+  const tx = [];
+  if (n >= 2) sh.getRange(2, 1, n - 1, NCOL).getValues().forEach(function (x, i) {
+    if (!x[0]) return;
+    const dt = new Date(x[0]);
+    if (isNaN(dt)) return;
+    tx.push({ rand: i + 2, dt: dt, t: dt.getTime(), luna: Utilities.formatDate(dt, tz, 'yyyy-MM'), cont: String(x[C.CONT - 1]), tip: String(x[C.TIP - 1]),
+      suma: numar_(x[C.SUMA - 1]), ef: typeof x[C.RON - 1] === 'number' ? x[C.RON - 1] : 0, comerciant: String(x[C.COMERCIANT - 1] || ''),
+      categorie: String(x[C.CATEGORIE - 1] || ''), sold: x[C.SOLD - 1] === '' || x[C.SOLD - 1] === null ? null : numar_(x[C.SOLD - 1]),
+      sursa: String(x[C.SURSA - 1] || ''), nota: String(x[C.NOTA - 1] || ''), cine: String(x[C.CINE - 1] || '') || cineDinCont_(x[C.CONT - 1]) });
+  });
+  return { tz: tz, buget: buget, soldInit: soldInit, tx: tx };
+}
+
+function calculeazaSumar_(ss, luna) {
+  const B = dateBrute_(ss), tz = B.tz;
+  const lc = lunaCurenta_(ss);
+  const curenta = luna === lc;
+  const dinLuna = B.tx.filter(function (t) { return t.luna === luna; });
+  const conteaza = dinLuna.filter(function (t) { return CONTEAZA_.indexOf(t.tip) > -1; });
+
+  // pe categorii (doar categoriile din Buget; „Necategorizat” e și ea în Buget)
+  const peCat = {};
+  B.buget.forEach(function (b) { peCat[b.categorie] = { total: 0, bt: 0 }; });
+  conteaza.forEach(function (t) {
+    const c = peCat[t.categorie] || peCat['Necategorizat'];
+    if (!c) return;
+    c.total -= t.ef;
+    if (t.cont === 'BT') c.bt -= t.ef;
+  });
+  const tabel = B.buget.map(function (b) {
+    const c = peCat[b.categorie];
+    return { categorie: b.categorie, tip: b.tip, buget: b.buget, din: b.din, cheltuit: rot_(c.total), cheltuitBT: rot_(c.bt), ramas: rot_(b.buget - c.total) };
+  });
+
+  const bugetBT = B.buget.filter(function (b) { return b.tip === 'Variabil' && b.din === 'BT'; }).reduce(function (s, b) { return s + b.buget; }, 0);
+  const cheltuitBT = tabel.filter(function (r) { return r.tip === 'Variabil'; }).reduce(function (s, r) { return s + r.cheltuitBT; }, 0);
+  const azi = Utilities.formatDate(new Date(), tz, 'yyyy-MM-dd').split('-');
+  const zileLuna = new Date(+luna.slice(0, 4), +luna.slice(5, 7), 0).getDate();
+  const zile = curenta ? zileLuna - (+azi[2]) + 1 : 0;
+
+  const soldCont = function (c) { return rot_((B.soldInit[c] || 0) + B.tx.reduce(function (s, t) { return s + (t.cont === c ? t.ef : 0); }, 0)); };
+  const cuSold = B.tx.filter(function (t) { return t.cont === 'BT' && t.sold !== null; }).sort(function (a, b) { return b.t - a.t; })[0];
+  const up = CONTURI.filter(esteUp_).map(function (c) { return { cont: c, sold: soldCont(c) }; });
+  const soldTichete = up.reduce(function (s, u) { return s + u.sold; }, 0);
+
+  const tranzactii = dinLuna.slice().sort(function (a, b) { return b.t - a.t; }).slice(0, 300).map(function (t) {
+    return { rand: t.rand, iso: t.dt.toISOString(), t: t.t, ora: Utilities.formatDate(t.dt, tz, 'HH:mm'), cont: t.cont, tip: t.tip, suma: t.suma,
+      comerciant: t.comerciant, categorie: t.categorie, cine: t.cine, nota: t.nota };
+  });
+
+  let pusDeoparte = 0;
+  dinLuna.forEach(function (t) { if (t.categorie === CAT_ECON && t.tip === 'Transfer') pusDeoparte -= t.suma; });
+
+  const categorii = B.buget.map(function (b) { return b.categorie; }).concat(CATEGORII_VENIT.filter(function (c) {
+    return !B.buget.some(function (b) { return b.categorie === c; });
+  }));
+
+  return {
+    luna: luna, lunaCurenta: lc,
+    soldBT: cuSold ? cuSold.sold : '–',
+    bugetBT: rot_(bugetBT), cheltuitBT: rot_(cheltuitBT), ramasBT: rot_(bugetBT - cheltuitBT),
+    zile: zile, peZiBT: zile > 0 ? rot_((bugetBT - cheltuitBT) / zile) : '–',
+    soldTichete: rot_(soldTichete), peZiTichete: zile > 0 ? rot_(soldTichete / zile) : '–',
+    up: up,
+    cheltuitLuna: rot_(-conteaza.reduce(function (s, t) { return s + t.ef; }, 0)),
+    incasatLuna: rot_(dinLuna.filter(function (t) { return t.tip === 'Venit'; }).reduce(function (s, t) { return s + t.ef; }, 0)),
+    tabel: tabel,
+    tranzactii: tranzactii,
+    categorii: categorii,
+    economii: economii_(ss, luna, rot_(pusDeoparte)),
+    datorii: datorii_(ss),
+    verificare: verificaSoldBT_(B.tx, luna),
+    revizuit: deRevizuit_(B, tz),
+    ultimulSms: ultimulSms_(ss)
+  };
+}
+
+/** Ce merită verificat (ultimele 90 de zile): necategorizate, pre-autorizări vechi, posibile dubluri, plăți în curs vechi */
+function deRevizuit_(B, tz) {
+  const acum = Date.now(), lim = acum - 90 * 864e5;
+  const ok = function (t) { return t.t >= lim && t.nota.indexOf('[verificat]') < 0; };
+  const pub = function (t, motiv) {
+    return { rand: t.rand, iso: t.dt.toISOString(), ora: Utilities.formatDate(t.dt, tz, 'HH:mm'), cont: t.cont, tip: t.tip, suma: t.suma,
+      comerciant: t.comerciant, categorie: t.categorie, cine: t.cine, nota: t.nota, motiv: motiv };
+  };
+  const lista = [], vazut = {};
+  const adauga = function (t, motiv) { if (vazut[t.rand]) return; vazut[t.rand] = true; lista.push(pub(t, motiv)); };
+  const tx = B.tx.filter(ok);
+  tx.forEach(function (t) {
+    if (t.categorie === 'Necategorizat' && t.tip !== 'Respinsa') adauga(t, 'Fără categorie');
+    else if (t.tip === 'Pre-auth' && acum - t.t > 5 * 864e5) adauga(t, 'Pre-autorizare veche: suma finală poate fi alta sau poate apărea de două ori');
+    else if (/Plată în curs/.test(t.nota) && acum - t.t > 10 * 864e5) adauga(t, 'Plată „în curs” din extras: verifică dacă s-a decontat');
+  });
+  // posibile dubluri: același cont, aceeași sumă și același comerciant, la cel mult 2 zile
+  const ch = tx.filter(function (t) { return CONTEAZA_.indexOf(t.tip) > -1 && t.comerciant; }).sort(function (a, b) { return a.t - b.t; });
+  for (let i = 0; i < ch.length; i++) for (let j = i + 1; j < ch.length && ch[j].t - ch[i].t <= 2 * 864e5; j++) {
+    const a = ch[i], b = ch[j];
+    if (a.cont === b.cont && Math.abs(a.suma - b.suma) < 0.01 && a.comerciant.toUpperCase().slice(0, 10) === b.comerciant.toUpperCase().slice(0, 10)) {
+      adauga(b, 'Posibilă dublură: aceeași sumă la același comerciant pe ' + Utilities.formatDate(a.dt, tz, 'dd.MM HH:mm'));
+    }
+  }
+  return lista.sort(function (a, b) { return a.iso < b.iso ? 1 : -1; }).slice(0, 50);
+}
+
+/** Scoate o tranzacție din „De revizuit” (e în regulă așa cum e) */
+function marcheazaVerificat(cheie, o) {
+  const ss = ss_();
+  verificaCheia_(ss, cheie);
+  const lock = LockService.getScriptLock(); lock.waitLock(15000);
+  try {
+    const t = randTranzactie_(ss, o);
+    const nota = String(t.row[C.NOTA - 1] || '');
+    if (nota.indexOf('[verificat]') < 0) t.sh.getRange(t.rand, C.NOTA).setValue((nota ? nota + ' ' : '') + '[verificat]');
+  } finally { lock.releaseLock(); }
+  return getSumar(cheie, o.luna);
+}
+
+function rot_(x) { return Math.round((Number(x) || 0) * 100) / 100; }
+
+/** Data ultimului SMS primit (din Jurnal) – ca aplicația să poată avertiza dacă automatizarea s-a oprit */
+function ultimulSms_(ss) {
+  const j = ss.getSheetByName(SH.JURNAL);
+  const n = j.getLastRow();
+  if (n < 2) return '';
+  const v = j.getRange(n, 1).getValue();
+  return v ? new Date(v).toISOString() : '';
+}
+
+// ───────────────────────────── EVOLUȚIE PE LUNI ─────────────────────────────
+
+/** Ultimele n luni: venituri, cheltuieli (fixe / variabile), pe categorii, economii la final de lună */
+function istoric_(ss, n) {
+  const B = dateBrute_(ss);
+  const lc = lunaCurenta_(ss);
+  const luni = [];
+  let y = +lc.slice(0, 4), m = +lc.slice(5, 7);
+  for (let i = 0; i < n; i++) { luni.unshift(y + '-' + String(m).padStart(2, '0')); m--; if (!m) { m = 12; y--; } }
+  const fix = {};
+  B.buget.forEach(function (b) { fix[b.categorie] = b.tip === 'Fix'; });
+
+  // economii: ultima valoare a fiecărui cont până la finalul lunii
+  const f = foiEcon_(ss);
+  const k = f.ist.getLastRow();
+  const ist = k < 2 ? [] : f.ist.getRange(2, 1, k - 1, 3).getValues().map(function (r) { return { t: new Date(r[0]).getTime(), cont: r[1], v: numar_(r[2]) }; });
+
+  return luni.map(function (l) {
+    const tx = B.tx.filter(function (t) { return t.luna === l; });
+    const cat = {};
+    let ch = 0, fx = 0, venit = 0;
+    tx.forEach(function (t) {
+      if (CONTEAZA_.indexOf(t.tip) > -1) {
+        ch -= t.ef; cat[t.categorie] = (cat[t.categorie] || 0) - t.ef;
+        if (fix[t.categorie]) fx -= t.ef;
+      } else if (t.tip === 'Venit') venit += t.ef;
+    });
+    Object.keys(cat).forEach(function (c) { cat[c] = rot_(cat[c]); });
+    let ny = +l.slice(0, 4), nm = +l.slice(5, 7) + 1;
+    if (nm > 12) { nm = 1; ny++; }
+    const sf = dataLoc_(ny, nm, 1, 0, 0);
+    const ult = {};
+    ist.forEach(function (r) { if (r.t < sf.getTime() && (!ult[r.cont] || ult[r.cont].t < r.t)) ult[r.cont] = r; });
+    const conturiEc = Object.keys(ult);
+    return { luna: l, venit: rot_(venit), cheltuit: rot_(ch), fix: rot_(fx), variabil: rot_(ch - fx), categorii: cat,
+      economii: conturiEc.length ? rot_(conturiEc.reduce(function (s, c) { return s + ult[c].v; }, 0)) : null };
+  });
+}
+
+function getIstoric(cheie, n) {
+  const ss = ss_();
+  verificaCheia_(ss, cheie);
+  return istoric_(ss, Math.min(24, Math.max(3, parseInt(n, 10) || 12)));
+}
+
+// ───────────────────────────── BACKUP + RAPORT LUNAR ─────────────────────────────
+
+/** Copie a tabelului în folderul „Buget – backup” din Google Drive; păstrează ultimele 8 copii */
+function backupSaptamanal() {
+  const ss = ss_();
+  const nume = 'Buget – backup';
+  const it = DriveApp.getFoldersByName(nume);
+  const folder = it.hasNext() ? it.next() : DriveApp.createFolder(nume);
+  DriveApp.getFileById(ss.getId()).makeCopy('Buget backup ' + Utilities.formatDate(new Date(), ss.getSpreadsheetTimeZone(), 'yyyy-MM-dd HH-mm'), folder);
+  const copii = [];
+  const fi = folder.getFiles();
+  while (fi.hasNext()) copii.push(fi.next());
+  copii.sort(function (a, b) { return b.getDateCreated() - a.getDateCreated(); });
+  copii.slice(8).forEach(function (f) { f.setTrashed(true); });
+  return copii.length;
+}
+
+/** Email la începutul lunii cu rezumatul lunii trecute */
+function raportLunar() {
+  const ss = ss_();
+  const tz = ss.getSpreadsheetTimeZone();
+  const luni = istoric_(ss, 4);
+  const L = luni[luni.length - 2], A = luni[luni.length - 3];   // luna trecută și cea dinainte
+  const s = calculeazaSumar_(ss, L.luna);
+  const LUNI = ['ianuarie', 'februarie', 'martie', 'aprilie', 'mai', 'iunie', 'iulie', 'august', 'septembrie', 'octombrie', 'noiembrie', 'decembrie'];
+  const nl = LUNI[+L.luna.slice(5, 7) - 1] + ' ' + L.luna.slice(0, 4);
+  const lei = function (x) { return Number(x || 0).toLocaleString('ro-RO', { maximumFractionDigits: 0 }) + ' lei'; };
+  const dif = function (a, b) { if (!b) return ''; const p = Math.round(100 * (a - b) / b); return ' (' + (p > 0 ? '+' : '') + p + '% față de luna dinainte)'; };
+  const top = s.tabel.filter(function (r) { return r.cheltuit > 0; }).sort(function (a, b) { return b.cheltuit - a.cheltuit; }).slice(0, 8);
+  const depasite = s.tabel.filter(function (r) { return r.buget > 0 && r.cheltuit > r.buget; });
+  let h = '<div style="font-family:Arial,sans-serif;font-size:15px;color:#1C2430;max-width:560px">' +
+    '<h2 style="margin:0 0 12px">Bugetul pe ' + nl + '</h2>' +
+    '<p>Încasat: <b>' + lei(L.venit) + '</b><br>Cheltuit: <b>' + lei(L.cheltuit) + '</b>' + dif(L.cheltuit, A && A.cheltuit) +
+    '<br>Din care fixe: ' + lei(L.fix) + ', variabile: ' + lei(L.variabil) +
+    '<br>Diferență: <b style="color:' + (L.venit - L.cheltuit >= 0 ? '#0F8B8D' : '#D64545') + '">' + lei(L.venit - L.cheltuit) + '</b>' +
+    (s.economii && s.economii.pusDeoparte ? '<br>Pus deoparte: ' + lei(s.economii.pusDeoparte) : '') + '</p>' +
+    '<h3 style="margin:18px 0 6px">Unde s-au dus banii</h3><table style="border-collapse:collapse;width:100%">' +
+    top.map(function (r) {
+      return '<tr><td style="padding:4px 0;border-bottom:1px solid #eee">' + r.categorie + '</td><td style="text-align:right;border-bottom:1px solid #eee">' + lei(r.cheltuit) +
+        (r.buget ? ' <span style="color:#888">/ ' + lei(r.buget) + '</span>' : '') + '</td></tr>';
+    }).join('') + '</table>' +
+    (depasite.length ? '<p style="color:#D64545">Depășite: ' + depasite.map(function (r) { return r.categorie + ' (+' + lei(r.cheltuit - r.buget) + ')'; }).join(', ') + '</p>' : '<p style="color:#0F8B8D">Nicio categorie nu și-a depășit bugetul.</p>') +
+    (s.datorii && s.datorii.datorez > 0 ? '<p>Ai de dat înapoi: ' + lei(s.datorii.datorez) + '</p>' : '') +
+    (s.revizuit && s.revizuit.length ? '<p>În aplicație ai ' + s.revizuit.length + ' tranzacții de revizuit.</p>' : '') +
+    '<p style="color:#888;font-size:12px">Trimis automat de aplicația Buget, ' + Utilities.formatDate(new Date(), tz, 'dd.MM.yyyy') + '.</p></div>';
+  const cfg = ss.getSheetByName(SH.CONFIG).getRange('A2:B12').getValues();
+  let extra = '';
+  cfg.forEach(function (r) { if (String(r[0]).indexOf('Email raport') === 0) extra = String(r[1] || ''); });
+  const catre = [Session.getEffectiveUser().getEmail()].concat(extra.split(',').map(function (x) { return x.trim(); }).filter(String)).join(',');
+  MailApp.sendEmail({ to: catre, subject: 'Buget: rezumatul pe ' + nl, htmlBody: h });
+  return catre;
+}
+
+/** Din meniu, o singură dată: pornește backup-ul săptămânal (duminică noaptea) și raportul lunar (pe 1, dimineața) */
+function instaleazaAutomatizari() {
+  ScriptApp.getProjectTriggers().forEach(function (t) {
+    if (['backupSaptamanal', 'raportLunar'].indexOf(t.getHandlerFunction()) > -1) ScriptApp.deleteTrigger(t);
+  });
+  ScriptApp.newTrigger('backupSaptamanal').timeBased().onWeekDay(ScriptApp.WeekDay.SUNDAY).atHour(3).create();
+  ScriptApp.newTrigger('raportLunar').timeBased().onMonthDay(1).atHour(8).create();
+  const ss = ss_();
+  const cf = ss.getSheetByName(SH.CONFIG);
+  if (String(cf.getRange('A9').getValue()).indexOf('Email raport') !== 0) {
+    cf.getRange('A9:C9').setValues([['Email raport (opțional)', '', '← alte adrese care primesc raportul lunar, separate prin virgulă (ex. emailul Georgianei)']]);
+  }
+  const n = backupSaptamanal();
+  const msg = 'Gata!\n\n• Backup: în fiecare duminică noaptea, în folderul „Buget – backup” din Google Drive (se păstrează ultimele 8). Primul backup s-a făcut acum.\n' +
+    '• Raport lunar: pe 1 ale lunii, pe email la ' + Session.getEffectiveUser().getEmail() + '. Alte adrese: Config, celula B9.';
+  try { SpreadsheetApp.getUi().alert(msg); } catch (e) { Logger.log(msg); }
+  return n;
+}
+
+// ───────────────────────────── VERIFICARE SISTEM ─────────────────────────────
+
+function verificaSistem_(ss) {
+  const r = [];
+  const adauga = function (ok, text) { r.push({ ok: ok, text: text }); };
+  const foi = [SH.TRANZ, SH.BUGET, SH.VENIT, SH.REGULI, SH.CONFIG, SH.JURNAL];
+  const lipsa = foi.filter(function (n) { return !ss.getSheetByName(n); });
+  adauga(!lipsa.length, lipsa.length ? 'Lipsesc foile: ' + lipsa.join(', ') + '. Rulează „Configurare inițială”.' : 'Toate foile necesare există.');
+  if (lipsa.length) return r;
+  adauga(String(ss.getSheetByName(SH.TRANZ).getRange(1, C.CINE).getValue()) === 'Cine', 'Coloana „Cine” din Tranzactii' + (String(ss.getSheetByName(SH.TRANZ).getRange(1, C.CINE).getValue()) === 'Cine' ? ' există.' : ' lipsește: rulează „Trecere la doi utilizatori”.'));
+  const cfg = config_(ss);
+  const pers = PERSOANE.filter(function (p) { return !Object.keys(cfg.chei).some(function (k) { return cfg.chei[k] === p; }); });
+  adauga(!pers.length, pers.length ? 'Lipsește cheia pentru: ' + pers.join(', ') + '.' : 'Fiecare persoană are cheia ei.');
+  adauga(!!PropertiesService.getScriptProperties().getProperty('SS_ID'), PropertiesService.getScriptProperties().getProperty('SS_ID') ? 'Scriptul știe ce tabel folosește.' : 'Lipsește legătura cu tabelul: rulează „Configurare inițială”.');
+  const B = dateBrute_(ss);
+  const nec = B.buget.some(function (b) { return b.categorie === 'Necategorizat'; });
+  adauga(nec, nec ? 'Categoria „Necategorizat” există.' : 'Lipsește categoria „Necategorizat” din Buget.');
+  const totalBuget = B.buget.reduce(function (s, b) { return s + b.buget; }, 0);
+  adauga(totalBuget > 0, totalBuget > 0 ? 'Bugetele sunt completate (' + Math.round(totalBuget) + ' lei pe lună).' : 'Bugetele sunt toate 0: completează-le în Setări → Buget.');
+  const cunoscute = {};
+  B.buget.forEach(function (b) { cunoscute[b.categorie] = true; });
+  CATEGORII_VENIT.forEach(function (c) { cunoscute[c] = true; });
+  const necunoscute = {};
+  B.tx.forEach(function (t) { if (t.categorie && !cunoscute[t.categorie]) necunoscute[t.categorie] = (necunoscute[t.categorie] || 0) + 1; });
+  const nk = Object.keys(necunoscute);
+  adauga(!nk.length, nk.length ? 'Tranzacții cu categorii care nu mai există în Buget (se numără la „Necategorizat”): ' + nk.map(function (k) { return k + ' (' + necunoscute[k] + ')'; }).join(', ') : 'Toate tranzacțiile au categorii valide.');
+  const sh = ss.getSheetByName(SH.TRANZ), n = ultimulRand_(sh, C.DATA);
+  const invalide = n < 2 ? 0 : sh.getRange(2, 1, n - 1, C.SUMA).getValues().filter(function (x) { return x[0] !== '' && (isNaN(new Date(x[0])) || x[C.SUMA - 1] === '' || isNaN(numar_(x[C.SUMA - 1]))); }).length;
+  adauga(!invalide, invalide ? invalide + ' rânduri din Tranzactii au dată sau sumă invalidă.' : 'Toate tranzacțiile au dată și sumă valide.');
+  const u = ultimulSms_(ss);
+  const zile = u ? Math.floor((Date.now() - new Date(u).getTime()) / 864e5) : null;
+  adauga(zile !== null && zile < 3, zile === null ? 'N-a venit încă niciun SMS.' : zile < 3 ? 'Ultimul SMS a venit acum ' + (zile ? zile + ' zile' : 'mai puțin de o zi') + '.' : 'N-a mai venit niciun SMS de ' + zile + ' zile: verifică automatizarea de pe iPhone.');
+  const negative = CONTURI.filter(esteUp_).concat(['Numerar Andrei', 'Numerar Maria']).filter(function (c) {
+    return (B.soldInit[c] || 0) + B.tx.reduce(function (s, t) { return s + (t.cont === c ? t.ef : 0); }, 0) < -0.01;
+  });
+  adauga(!negative.length, negative.length ? 'Sold negativ la: ' + negative.join(', ') + '. Corectează în Setări → Solduri.' : 'Niciun sold Up / Numerar nu e negativ.');
+  let triggere = [];
+  try { triggere = ScriptApp.getProjectTriggers().map(function (t) { return t.getHandlerFunction(); }); } catch (e) { /* fără drept de citire */ }
+  const auto = triggere.indexOf('backupSaptamanal') > -1 && triggere.indexOf('raportLunar') > -1;
+  adauga(auto, auto ? 'Backup-ul săptămânal și raportul lunar sunt pornite.' : 'Backup-ul și raportul lunar nu sunt pornite: în Google Sheets, meniul 💰 Buget → „Pornește backup + raport lunar”.');
+  adauga(true, 'Versiunea scriptului: ' + VERSIUNE + '.');
+  return r;
+}
+
+function verificaSistem(cheie) {
+  const ss = ss_();
+  verificaCheia_(ss, cheie);
+  return verificaSistem_(ss);
+}
+
+function verificaSistemMeniu() {
+  const r = verificaSistem_(ss_());
+  SpreadsheetApp.getUi().alert('Verificare sistem\n\n' + r.map(function (x) { return (x.ok ? '✓ ' : '⚠ ') + x.text; }).join('\n'));
+}
+
+// ───────────────────────────── VERIFICARE SOLD BT ─────────────────────────────
+/**
+ * Fiecare SMS BT are soldul de după tranzacție. Pornind de la un sold, adunăm tranzacțiile BT din aplicație
+ * până la următorul SMS cu sold; dacă nu iese soldul din SMS, între cele două lipsește ceva (sau e o sumă greșită).
+ * Întoarce golurile din luna selectată: diferenta < 0 = au ieșit bani neînregistrați, > 0 = au intrat.
+ */
+function verificaSoldBT_(tx, luna) {
+  const bt = tx.filter(function (t) { return t.cont === 'BT'; }).map(function (t) { return { t: t.t, ef: t.ef, sold: t.sold, com: t.comerciant, luna: t.luna }; });
+  bt.sort(function (a, b) { return a.t - b.t; });
+  const goluri = [];
+  let ultim = null, acc = 0, verificate = 0;
+  bt.forEach(function (x) {
+    if (x.sold === null) { acc += x.ef; return; }
+    if (ultim) {
+      const dif = Math.round((x.sold - (ultim.sold + acc + x.ef)) * 100) / 100;
+      const inLuna = x.luna === luna;
+      if (inLuna) {
+        verificate++;
+        if (Math.abs(dif) >= 1) goluri.push({ dupa: new Date(ultim.t).toISOString(), dupaCom: ultim.com, inainte: new Date(x.t).toISOString(), inainteCom: x.com, diferenta: dif });
+      }
+    }
+    ultim = x; acc = 0;
+  });
+  return { goluri: goluri.slice(-10).reverse(), verificate: verificate };
+}
+
+// ───────────────────────────── IMPORT EXTRAS ─────────────────────────────
+// Extrasul PDF e citit în aplicație (pe telefon); aici primim rândurile și le comparăm cu ce există deja.
+
+function tipDinExtras_(r, cfg) {
+  const sus = String(r.comerciant || '').toUpperCase();
+  const propriu = (cfg.numeProprii || []).some(function (n) { return n && sus.indexOf(String(n).toUpperCase()) > -1; }) ||
+    /Depunere numerar/i.test(r.tipBanca);
+  if (propriu) return 'Transfer';
+  return r.suma < 0 ? 'Cheltuiala' : 'Venit';
+}
+
+function categorieDinExtras_(r, tip, reg, bugetCat, cont) {
+  if (esteUp_(cont) && tip === 'Venit') return 'Tichete de masă';
+  let c = categorizeaza_(r.comerciant, tip, cont || 'BT', reg);
+  if (tip === 'Venit' && /SALARIU/i.test(r.descriere || '')) return 'Salariu';
+  if (c === 'Necategorizat' || c === 'Alte venituri') {
+    const alege = function (dorita) { return bugetCat.indexOf(dorita) > -1 ? dorita : c; };
+    if (/credit|polita|Direct debit/i.test(r.tipBanca)) c = alege('Asigurări & credite');
+    else if (/Comision|Taxa/i.test(r.tipBanca)) c = alege('Diverse');
+  }
+  return c;
+}
+
+/** rows: [{data:'yyyy-mm-dd', suma, comerciant, tipBanca, descriere}] → aceleași rânduri cu status: nou / existent / inainte */
+function previzualizeazaImport(cheie, rows, cont) {
+  const ss = ss_();
+  const cfg = verificaCheia_(ss, cheie);
+  cont = CONTURI.indexOf(cont) > -1 ? cont : 'BT';
+  const reg = reguli_(ss);
+  const bugetCat = ss.getSheetByName(SH.BUGET).getRange('A2:A41').getValues().map(function (x) { return x[0]; }).filter(String);
+  const sh = ss.getSheetByName(SH.TRANZ);
+  const n = ultimulRand_(sh, C.DATA);
+  const existente = [];
+  let primaData = null;
+  if (n >= 2) sh.getRange(2, 1, n - 1, NCOL).getValues().forEach(function (x) {
+    if (!x[0] || x[C.CONT - 1] !== cont || x[C.TIP - 1] === 'Respinsa') return;
+    const t = new Date(x[0]).getTime();
+    if (isNaN(t)) return;
+    existente.push({ t: t, suma: numar_(x[C.SUMA - 1]), folosit: false });
+    if (primaData === null || t < primaData) primaData = t;
+  });
+  const startZi = primaData === null ? null : (function () {
+    const z = Utilities.formatDate(new Date(primaData), ss.getSpreadsheetTimeZone(), 'yyyy-MM-dd').split('-');
+    return dataLoc_(+z[0], +z[1], +z[2], 0, 0).getTime();
+  })();
+
+  const rez = (rows || []).map(function (r) {
+    const d = dataDinText_(r.data);
+    const t = d ? d.getTime() : Date.now();
+    const suma = Math.round(numar_(r.suma) * 100) / 100;
+    // aceeași sumă, la cel mult 4 zile distanță → e deja în aplicație
+    let best = null, bestDif = Infinity;
+    existente.forEach(function (e) {
+      if (e.folosit || Math.abs(e.suma - suma) > 0.01) return;
+      const dif = Math.abs(e.t - t);
+      if (dif <= 4 * 864e5 && dif < bestDif) { best = e; bestDif = dif; }
+    });
+    const tip = cont === 'BT' ? tipDinExtras_({ comerciant: r.comerciant, tipBanca: r.tipBanca, suma: suma }, cfg) : (suma < 0 ? 'Cheltuiala' : 'Venit');
+    let status = 'nou';
+    if (best) { best.folosit = true; status = 'existent'; }
+    else if (startZi !== null && t < startZi) status = 'inainte';
+    return { data: r.data, suma: suma, comerciant: String(r.comerciant || '').slice(0, 60), tipBanca: String(r.tipBanca || '').slice(0, 60),
+      descriere: String(r.descriere || '').slice(0, 220), blocata: !!r.blocata, tip: tip, categorie: categorieDinExtras_({ comerciant: r.comerciant, tipBanca: r.tipBanca, descriere: r.descriere }, tip, reg, bugetCat, cont), status: status };
+  });
+  return { rows: rez, cont: cont, startUrmarire: startZi ? new Date(startZi).toISOString() : '' };
+}
+
+/**
+ * rows: rândurile alese din previzualizare; cont: contul extrasului.
+ * sold (opțional, doar Up/Numerar): {final, sfarsit:'yyyy-mm-dd'} → soldul contului la finalul extrasului devine cel din extras.
+ */
+function importaTranzactii(cheie, rows, cont, sold) {
+  const ss = ss_();
+  verificaCheia_(ss, cheie);
+  cont = CONTURI.indexOf(cont) > -1 ? cont : 'BT';
+  const lock = LockService.getScriptLock(); lock.waitLock(30000);
+  let k = 0;
+  try {
+    (rows || []).forEach(function (r) {
+      const d = dataDinText_(r.data);
+      if (!d || !numar_(r.suma)) return;
+      const suma = numar_(r.suma);
+      const tip = r.tip === 'Transfer' ? 'Transfer' : (suma < 0 ? 'Cheltuiala' : 'Venit');
+      // adaugaTranzactie_ pune semnul după tip; la Transfer păstrăm semnul din extras
+      const tx = { data: d, cont: cont, tip: tip === 'Transfer' ? (suma < 0 ? 'Cheltuiala' : 'Venit') : tip, suma: Math.abs(suma), moneda: 'RON',
+        comerciant: r.comerciant, categorie: r.categorie || 'Necategorizat', sold: null, sursa: 'Extras', nota: r.blocata ? 'Plată în curs (sumă blocată la data extrasului)' : (r.tipBanca || ''), cine: cineDinCont_(cont) };
+      if (tip === 'Transfer') tx.categorie = r.categorie && CAT_FARA_BUGET.indexOf(r.categorie) > -1 ? r.categorie : 'Transfer intern';
+      const rand = adaugaTranzactie_(ss, tx);
+      if (tip === 'Transfer') ss.getSheetByName(SH.TRANZ).getRange(rand, C.TIP).setValue('Transfer');
+      k++;
+    });
+    // Up / Numerar: aliniem soldul calculat la soldul final din extras
+    if (sold && SOLD_RAND_[cont] && sold.final !== null && sold.final !== undefined && sold.final !== '') {
+      const m = String(sold.sfarsit || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      const sf = m ? dataLoc_(+m[1], +m[2], +m[3], 23, 59) : null;
+      if (sf) {
+        const sh = ss.getSheetByName(SH.TRANZ);
+        const n = ultimulRand_(sh, C.DATA);
+        const pana = n < 2 ? 0 : sh.getRange(2, 1, n - 1, C.RON).getValues().reduce(function (s, x) {
+          return s + (x[C.CONT - 1] === cont && typeof x[C.RON - 1] === 'number' && new Date(x[0]) <= sf ? x[C.RON - 1] : 0);
+        }, 0);
+        ss.getSheetByName(SH.CONFIG).getRange('B' + SOLD_RAND_[cont]).setValue(Math.round((numar_(sold.final) - pana) * 100) / 100);
+      }
+    }
+  } finally { lock.releaseLock(); }
+  const s = getSumar(cheie);
+  s.importate = k;
+  return s;
+}
+
+// ───────────────────────────── ECONOMII ─────────────────────────────
+
+function foiEcon_(ss) {
+  let a = ss.getSheetByName(SH.ECON), b = ss.getSheetByName(SH.ECON_IST);
+  if (!a) {
+    a = ss.insertSheet(SH.ECON);
+    a.getRange('A1:C1').setValues([['Cont', 'Valoare (RON)', 'Actualizat la']]).setFontWeight('bold').setBackground('#1f3b57').setFontColor('#ffffff');
+    a.getRange('A2:B3').setValues([['XTB', 0], ['Cash acasă', 0]]);
+    a.getRange('C2:C').setNumberFormat('dd.mm.yyyy'); a.getRange('B2:B').setNumberFormat('#,##0.00');
+    a.setColumnWidth(1, 200);
+  }
+  if (!b) {
+    b = ss.insertSheet(SH.ECON_IST);
+    b.getRange('A1:D1').setValues([['Data', 'Cont', 'Valoare (RON)', 'Cine']]).setFontWeight('bold').setBackground('#1f3b57').setFontColor('#ffffff');
+    b.getRange('A2:A').setNumberFormat('dd.mm.yyyy hh:mm'); b.getRange('C2:C').setNumberFormat('#,##0.00');
+  }
+  return { cur: a, ist: b };
+}
+
+/** Valorile curente + cât era totalul la începutul lunii selectate */
+function economii_(ss, luna, pusDeoparte) {
+  const f = foiEcon_(ss);
+  const n = f.cur.getLastRow();
+  const conturi = n < 2 ? [] : f.cur.getRange(2, 1, n - 1, 3).getValues().filter(function (r) { return r[0] !== ''; })
+    .map(function (r) { return { cont: r[0], valoare: numar_(r[1]), data: r[2] ? new Date(r[2]).toISOString() : '' }; });
+  const total = conturi.reduce(function (s, c) { return s + c.valoare; }, 0);
+
+  // total la începutul lunii: ultima valoare a fiecărui cont dinainte de ziua 1
+  const start = dataLoc_(+luna.slice(0, 4), +luna.slice(5, 7), 1, 0, 0).getTime();
+  const m = f.ist.getLastRow();
+  let totalStart = null;
+  if (m >= 2) {
+    const ult = {};
+    f.ist.getRange(2, 1, m - 1, 3).getValues().forEach(function (r) {
+      const t = new Date(r[0]).getTime();
+      if (t < start && (!ult[r[1]] || ult[r[1]].t < t)) ult[r[1]] = { t: t, v: numar_(r[2]) };
+    });
+    const k = Object.keys(ult);
+    if (k.length) totalStart = k.reduce(function (s, c) { return s + ult[c].v; }, 0);
+  }
+  return { conturi: conturi, total: total, totalStart: totalStart, pusDeoparte: pusDeoparte };
+}
+
+/** Adaugă delta la un cont de economii (depunere +, retragere −) și notează în istoric */
+function ajusteazaEconomie_(ss, cont, delta, cine) {
+  const f = foiEcon_(ss);
+  const n = f.cur.getLastRow();
+  if (n < 2) return;
+  const nume = f.cur.getRange(2, 1, n - 1, 1).getValues().map(function (x) { return String(x[0]); });
+  const i = nume.indexOf(String(cont));
+  if (i < 0) return;
+  const cel = f.cur.getRange(i + 2, 2);
+  const val = Math.round((numar_(cel.getValue()) + delta) * 100) / 100;
+  const acum = new Date();
+  f.cur.getRange(i + 2, 2, 1, 2).setValues([[val, acum]]);
+  f.ist.getRange(f.ist.getLastRow() + 1, 1, 1, 4).setValues([[acum, cont, val, cine]]);
+}
+
+/** rows: [{cont, valoare}]. Valorile schimbate primesc data de azi și intră în istoric. */
+function salveazaEconomii(cheie, rows) {
+  const ss = ss_();
+  const eu = verificaCheia_(ss, cheie).persoana;
+  const lock = LockService.getScriptLock(); lock.waitLock(15000);
+  try {
+    const f = foiEcon_(ss);
+    const n = f.cur.getLastRow();
+    const vechi = {};
+    if (n >= 2) f.cur.getRange(2, 1, n - 1, 3).getValues().forEach(function (r) { if (r[0] !== '') vechi[r[0]] = { v: numar_(r[1]), d: r[2] }; });
+    const acum = new Date();
+    const curate = [], istoric = [];
+    const vazute = {};
+    (rows || []).forEach(function (r) {
+      const nume = String(r.cont || '').trim();
+      if (!nume || vazute[nume]) return;
+      vazute[nume] = true;
+      const val = Math.round(numar_(r.valoare) * 100) / 100;
+      const schimbat = !vechi[nume] || Math.abs(vechi[nume].v - val) > 0.004;
+      curate.push([nume, val, schimbat ? acum : (vechi[nume].d || acum)]);
+      if (schimbat) istoric.push([acum, nume, val, eu]);
+    });
+    if (n >= 2) f.cur.getRange(2, 1, n - 1, 3).clearContent();
+    if (curate.length) f.cur.getRange(2, 1, curate.length, 3).setValues(curate);
+    if (istoric.length) f.ist.getRange(f.ist.getLastRow() + 1, 1, istoric.length, 4).setValues(istoric);
+  } finally { lock.releaseLock(); }
+  return getSetari(cheie);
+}
+
+// ───────────────────────────── DATORII ─────────────────────────────
+// Datorii: ID | Creată | Direcție (Datorez / Îmi datorează) | Persoana | Suma | Scadența | Nota | Cine | Status
+// Datorii plati: Data | ID | Suma | Cont | Cine
+
+function foiDatorii_(ss) {
+  let a = ss.getSheetByName(SH.DAT), b = ss.getSheetByName(SH.DAT_PL);
+  const cap = function (sh, h) {
+    sh.getRange(1, 1, 1, h.length).setValues([h]).setFontWeight('bold').setBackground('#1f3b57').setFontColor('#ffffff');
+    sh.setFrozenRows(1);
+  };
+  if (!a) {
+    a = ss.insertSheet(SH.DAT);
+    cap(a, ['ID', 'Creată', 'Direcție', 'Persoana', 'Suma', 'Scadența', 'Nota', 'Cine', 'Status']);
+    a.getRange('B2:B').setNumberFormat('dd.mm.yyyy'); a.getRange('F2:F').setNumberFormat('dd.mm.yyyy'); a.getRange('E2:E').setNumberFormat('#,##0.00');
+  }
+  if (!b) {
+    b = ss.insertSheet(SH.DAT_PL);
+    cap(b, ['Data', 'ID datorie', 'Suma', 'Cont', 'Cine']);
+    b.getRange('A2:A').setNumberFormat('dd.mm.yyyy hh:mm'); b.getRange('C2:C').setNumberFormat('#,##0.00');
+  }
+  return { dat: a, pl: b };
+}
+
+function citesteDatorii_(ss) {
+  const f = foiDatorii_(ss);
+  const n = f.dat.getLastRow(), m = f.pl.getLastRow();
+  const platit = {}, plati = {};
+  if (m >= 2) f.pl.getRange(2, 1, m - 1, 5).getValues().forEach(function (r) {
+    if (!r[1]) return;
+    platit[r[1]] = (platit[r[1]] || 0) + numar_(r[2]);
+    (plati[r[1]] = plati[r[1]] || []).push({ data: new Date(r[0]).toISOString(), suma: numar_(r[2]), cont: r[3], cine: r[4] });
+  });
+  const lista = n < 2 ? [] : f.dat.getRange(2, 1, n - 1, 9).getValues().map(function (r, i) {
+    if (!r[0]) return null;
+    const suma = numar_(r[4]), p = Math.round((platit[r[0]] || 0) * 100) / 100;
+    return { id: String(r[0]), rand: i + 2, creata: r[1] ? new Date(r[1]).toISOString() : '', directie: r[2], persoana: r[3], suma: suma,
+      platit: p, rest: Math.round((suma - p) * 100) / 100, scadenta: r[5] ? new Date(r[5]).toISOString() : '', nota: r[6], cine: r[7],
+      status: r[8] || 'Activă', plati: plati[r[0]] || [] };
+  }).filter(Boolean);
+  return { f: f, lista: lista };
+}
+
+/** Rezumat pentru ecranul principal */
+function datorii_(ss) {
+  const l = citesteDatorii_(ss).lista;
+  const active = l.filter(function (d) { return d.status !== 'Achitată'; });
+  const sum = function (dir) { return active.filter(function (d) { return d.directie === dir; }).reduce(function (s, d) { return s + d.rest; }, 0); };
+  return { active: active, datorez: sum('Datorez'), imiDatoreaza: sum('Îmi datorează'), achitate: l.length - active.length,
+    toate: l.map(function (d) { return { id: d.id, persoana: d.persoana, directie: d.directie, rest: d.rest, status: d.status }; }) };
+}
+
+function getDatorii(cheie) {
+  const ss = ss_();
+  verificaCheia_(ss, cheie);
+  return citesteDatorii_(ss).lista.sort(function (a, b) {
+    return (a.status === 'Achitată') - (b.status === 'Achitată') || String(a.scadenta || '9').localeCompare(String(b.scadenta || '9'));
+  });
+}
+
+/** "yyyy-mm-ddThh:mm" din formular → Date; gol sau invalid → acum (niciodată în viitor) */
+function dataManuala_(s) {
+  const m = String(s || '').match(/^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?/);
+  if (!m) return new Date();
+  const d = dataLoc_(+m[1], +m[2], +m[3], m[4] ? +m[4] : 12, m[5] ? +m[5] : 0);
+  return isNaN(d) || d > new Date() ? new Date() : d;
+}
+
+function dataDinText_(s) {
+  const m = String(s || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  return m ? dataLoc_(+m[1], +m[2], +m[3], 12, 0) : '';
+}
+
+/**
+ * o = {directie: 'Datorez' | 'Îmi datorează', persoana, suma, scadenta: 'yyyy-mm-dd', nota, cont}
+ * cont = contul în care au intrat (Datorez) / din care au ieșit (Îmi datorează) banii; gol = fără tranzacție.
+ */
+function adaugaDatorie(cheie, o) {
+  const ss = ss_();
+  const eu = verificaCheia_(ss, cheie).persoana;
+  const suma = Math.abs(numar_(o.suma));
+  const pers = String(o.persoana || '').trim();
+  if (!suma) throw new Error('Scrie suma.');
+  if (!pers) throw new Error('Scrie de la cine / cui.');
+  const dir = o.directie === 'Îmi datorează' ? 'Îmi datorează' : 'Datorez';
+  const lock = LockService.getScriptLock(); lock.waitLock(15000);
+  try {
+    const f = foiDatorii_(ss);
+    const id = cheieNoua_().slice(0, 8);
+    f.dat.getRange(f.dat.getLastRow() + 1, 1, 1, 9).setValues([[id, new Date(), dir, pers, suma, dataDinText_(o.scadenta), String(o.nota || ''), eu, 'Activă']]);
+    if (CONTURI.indexOf(o.cont) > -1) {
+      adaugaTranzactie_(ss, { data: new Date(), cont: o.cont, tip: dir === 'Datorez' ? 'Venit' : 'Cheltuiala', suma: suma, moneda: 'RON',
+        comerciant: (dir === 'Datorez' ? 'Împrumut de la ' : 'Împrumut către ') + pers, categorie: CAT_DAT, sold: null, sursa: 'Manual', nota: '', cine: eu });
+    }
+  } finally { lock.releaseLock(); }
+  return getDatorii(cheie);
+}
+
+/** o = {id, suma, cont}: o rată / returnarea (integrală sau parțială) */
+function platesteDatorie(cheie, o) {
+  const ss = ss_();
+  const eu = verificaCheia_(ss, cheie).persoana;
+  const lock = LockService.getScriptLock(); lock.waitLock(15000);
+  try {
+    const r = citesteDatorii_(ss);
+    const d = r.lista.filter(function (x) { return x.id === String(o.id); })[0];
+    if (!d) throw new Error('Datoria nu mai există. Apasă ↻.');
+    const suma = Math.min(Math.abs(numar_(o.suma)), d.rest);
+    if (!(suma > 0)) throw new Error('Scrie suma.');
+    r.f.pl.getRange(r.f.pl.getLastRow() + 1, 1, 1, 5).setValues([[new Date(), d.id, suma, CONTURI.indexOf(o.cont) > -1 ? o.cont : '', eu]]);
+    if (d.rest - suma < 0.005) r.f.dat.getRange(d.rand, 9).setValue('Achitată');
+    if (CONTURI.indexOf(o.cont) > -1) {
+      adaugaTranzactie_(ss, { data: new Date(), cont: o.cont, tip: d.directie === 'Datorez' ? 'Cheltuiala' : 'Venit', suma: suma, moneda: 'RON',
+        comerciant: (d.directie === 'Datorez' ? 'Datorie returnată lui ' : 'Datorie primită de la ') + d.persoana, categorie: CAT_DAT, sold: null, sursa: 'Manual', nota: '', cine: eu });
+    }
+  } finally { lock.releaseLock(); }
+  return getDatorii(cheie);
+}
+
+/**
+ * o = {id, suma, cont}: încă un împrumut la aceeași persoană → suma datoriei crește.
+ * cont = unde au intrat (Datorez) / din ce cont au ieșit (Îmi datorează) banii; gol = fără tranzacție (ex. a venit deja prin SMS).
+ */
+function maresteDatorie(cheie, o) {
+  const ss = ss_();
+  const eu = verificaCheia_(ss, cheie).persoana;
+  const lock = LockService.getScriptLock(); lock.waitLock(15000);
+  try {
+    const r = citesteDatorii_(ss);
+    const d = r.lista.filter(function (x) { return x.id === String(o.id); })[0];
+    if (!d) throw new Error('Datoria nu mai există. Apasă ↻.');
+    const plus = Math.abs(numar_(o.suma));
+    if (!(plus > 0)) throw new Error('Scrie suma.');
+    const azi = Utilities.formatDate(new Date(), ss.getSpreadsheetTimeZone(), 'dd.MM.yyyy');
+    const nota = String(d.nota || '');
+    r.f.dat.getRange(d.rand, 5).setValue(Math.round((d.suma + plus) * 100) / 100);
+    r.f.dat.getRange(d.rand, 7).setValue((nota ? nota + '; ' : '') + '+' + plus + ' lei pe ' + azi);
+    r.f.dat.getRange(d.rand, 9).setValue('Activă');
+    if (CONTURI.indexOf(o.cont) > -1) {
+      adaugaTranzactie_(ss, { data: new Date(), cont: o.cont, tip: d.directie === 'Datorez' ? 'Venit' : 'Cheltuiala', suma: plus, moneda: 'RON',
+        comerciant: (d.directie === 'Datorez' ? 'Împrumut de la ' : 'Împrumut către ') + d.persoana, categorie: CAT_DAT, sold: null, sursa: 'Manual', nota: '', cine: eu });
+    }
+  } finally { lock.releaseLock(); }
+  return getDatorii(cheie);
+}
+
+/**
+ * Leagă o tranzacție existentă (ex. venită prin SMS) de o datorie sau de economii, fără să creeze altă tranzacție.
+ * o = {rand, suma, comerciant, luna, cine,
+ *      ce: 'imprumutPrimit' | 'imprumutDat' | 'returnezEu' | 'primescInapoi' | 'economii',
+ *      idDatorie (sau persoana + scadenta pentru o datorie nouă), contEconomii}
+ */
+function alocaTranzactie(cheie, o) {
+  const ss = ss_();
+  const eu = verificaCheia_(ss, cheie).persoana;
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    const t = randTranzactie_(ss, o);
+    if (/^Legat:/.test(String(t.row[C.NOTA - 1] || ''))) throw new Error('Tranzacția e deja legată: ' + t.row[C.NOTA - 1]);
+    const suma = numar_(t.row[C.SUMA - 1]), abs = Math.abs(suma);
+    if (!abs) throw new Error('Tranzacția nu are sumă.');
+    const intra = suma > 0;
+    let categorie, nota;
+
+    if (o.ce === 'economii') {
+      if (!o.contEconomii) throw new Error('Alege contul de economii.');
+      ajusteazaEconomie_(ss, o.contEconomii, intra ? -abs : abs, eu);
+      categorie = CAT_ECON;
+      nota = 'Legat: economii ' + o.contEconomii + (intra ? ' (retragere)' : ' (depunere)');
+    } else {
+      const asteptat = { imprumutPrimit: true, primescInapoi: true, imprumutDat: false, returnezEu: false };
+      if (!(o.ce in asteptat)) throw new Error('Alege ce reprezintă tranzacția.');
+      if (asteptat[o.ce] !== intra) throw new Error(intra ? 'Banii au intrat în cont; alege o variantă pentru bani primiți.' : 'Banii au ieșit din cont; alege o variantă pentru bani dați.');
+      const dir = (o.ce === 'imprumutPrimit' || o.ce === 'returnezEu') ? 'Datorez' : 'Îmi datorează';
+      const r = citesteDatorii_(ss);
+      let d = o.idDatorie ? r.lista.filter(function (x) { return x.id === String(o.idDatorie); })[0] : null;
+      if (o.idDatorie && !d) throw new Error('Datoria nu mai există. Apasă ↻.');
+      if (d && d.directie !== dir) throw new Error('Datoria aleasă e în sensul opus.');
+      const azi = Utilities.formatDate(new Date(), ss.getSpreadsheetTimeZone(), 'dd.MM.yyyy');
+
+      if (o.ce === 'imprumutPrimit' || o.ce === 'imprumutDat') {
+        if (d) {   // încă un împrumut la aceeași persoană
+          r.f.dat.getRange(d.rand, 5).setValue(Math.round((d.suma + abs) * 100) / 100);
+          r.f.dat.getRange(d.rand, 7).setValue((d.nota ? d.nota + '; ' : '') + '+' + abs + ' lei pe ' + azi);
+          r.f.dat.getRange(d.rand, 9).setValue('Activă');
+        } else {   // datorie nouă
+          const pers = String(o.persoana || '').trim();
+          if (!pers) throw new Error('Scrie numele persoanei.');
+          d = { persoana: pers };
+          r.f.dat.getRange(r.f.dat.getLastRow() + 1, 1, 1, 9).setValues([[cheieNoua_().slice(0, 8), new Date(), dir, pers, abs, dataDinText_(o.scadenta), '', eu, 'Activă']]);
+        }
+      } else {     // returnare (a mea sau către mine)
+        if (!d) throw new Error('Alege datoria.');
+        const plata = Math.min(abs, d.rest);
+        if (!(plata > 0)) throw new Error('Datoria e deja achitată.');
+        r.f.pl.getRange(r.f.pl.getLastRow() + 1, 1, 1, 5).setValues([[new Date(), d.id, plata, t.row[C.CONT - 1], eu]]);
+        if (d.rest - plata < 0.005) r.f.dat.getRange(d.rand, 9).setValue('Achitată');
+      }
+      categorie = CAT_DAT;
+      nota = 'Legat: datorie ' + d.persoana;
+    }
+    t.sh.getRange(t.rand, C.CATEGORIE).setValue(categorie);
+    if (['Cheltuiala', 'Pre-auth', 'Venit'].indexOf(t.row[C.TIP - 1]) > -1) t.sh.getRange(t.rand, C.TIP).setValue('Transfer');
+    t.sh.getRange(t.rand, C.NOTA).setValue(nota);
+    if (CINE_VAL.indexOf(o.cine) > -1) t.sh.getRange(t.rand, C.CINE).setValue(o.cine);
+  } finally { lock.releaseLock(); }
+  return getSumar(cheie, o.luna);
+}
+
+/** Șterge o datorie trecută greșit (și plățile ei). Tranzacțiile din cont rămân; se șterg separat dacă e cazul. */
+function stergeDatorie(cheie, id) {
+  const ss = ss_();
+  verificaCheia_(ss, cheie);
+  const lock = LockService.getScriptLock(); lock.waitLock(15000);
+  try {
+    const r = citesteDatorii_(ss);
+    const d = r.lista.filter(function (x) { return x.id === String(id); })[0];
+    if (!d) throw new Error('Datoria nu mai există.');
+    const m = r.f.pl.getLastRow();
+    if (m >= 2) {
+      const ram = r.f.pl.getRange(2, 1, m - 1, 5).getValues().filter(function (x) { return String(x[1]) !== d.id; });
+      r.f.pl.getRange(2, 1, m - 1, 5).clearContent();
+      if (ram.length) r.f.pl.getRange(2, 1, ram.length, 5).setValues(ram);
+    }
+    r.f.dat.deleteRow(d.rand);
+  } finally { lock.releaseLock(); }
+  return getDatorii(cheie);
+}
+
+// ───────────────────────────── SETĂRI DIN APLICAȚIE ─────────────────────────────
+
+function numar_(x) {
+  if (typeof x === 'number') return x;
+  const n = parseNumar_(String(x || '0').replace(/\s/g, ''));
+  return isNaN(n) ? 0 : n;
+}
+
+/** Soldul calculat al unui cont = sold inițial (Config) + toate sumele efective din Tranzactii */
+function sumaCont_(ss, cont) {
+  const sh = ss.getSheetByName(SH.TRANZ);
+  const n = ultimulRand_(sh, C.DATA);
+  if (n < 2) return 0;
+  return sh.getRange(2, 1, n - 1, C.RON).getValues().reduce(function (s, x) {
+    return s + (x[C.CONT - 1] === cont && typeof x[C.RON - 1] === 'number' ? x[C.RON - 1] : 0);
+  }, 0);
+}
+
+
+function getSetari(cheie) {
+  const ss = ss_();
+  verificaCheia_(ss, cheie);
+  const bg = ss.getSheetByName(SH.BUGET).getRange('A2:D41').getValues().filter(function (r) { return r[0] !== ''; })
+    .map(function (r) { return { categorie: r[0], tip: r[1] || 'Variabil', buget: numar_(r[2]), din: r[3] || 'BT' }; });
+  const vn = ss.getSheetByName(SH.VENIT).getRange('A2:C20').getValues().filter(function (r) { return r[0] !== ''; })
+    .map(function (r) { return { nume: r[0], suma: numar_(r[1]), cont: r[2] || 'BT' }; });
+  const rg = reguli_(ss).map(function (r) { return { cheie: r[0], categorie: r[1] }; });
+  const cfgSh = ss.getSheetByName(SH.CONFIG);
+  const solduri = Object.keys(SOLD_RAND_).map(function (cont) {
+    const init = numar_(cfgSh.getRange('B' + SOLD_RAND_[cont]).getValue());
+    return { cont: cont, sold: Math.round((init + sumaCont_(ss, cont)) * 100) / 100 };
+  });
+  const ec = economii_(ss, lunaCurenta_(ss), 0).conturi.map(function (c) { return { cont: c.cont, valoare: c.valoare, data: c.data }; });
+  return { buget: bg, venituri: vn, reguli: rg, solduri: solduri, economii: ec, categoriiVenit: CATEGORII_VENIT, conturi: CONTURI, persoane: PERSOANE };
+}
+
+/**
+ * rows: [{categorie, tip, buget, din, orig}] – orig = numele vechi (pentru redenumire), gol pentru categorie nouă.
+ * Categoriile șterse își mută tranzacțiile în „Necategorizat”. Rândurile se scriu pe loc (fără insert/delete),
+ * ca formulele din Rezumat să rămână aliniate.
+ */
+function salveazaBuget(cheie, rows) {
+  const ss = ss_();
+  verificaCheia_(ss, cheie);
+  const lock = LockService.getScriptLock(); lock.waitLock(15000);
+  try {
+    const sh = ss.getSheetByName(SH.BUGET);
+    const vechi = sh.getRange('A2:A41').getValues().map(function (r) { return String(r[0]); }).filter(String);
+    const vazute = {};
+    let curate = [];
+    (rows || []).forEach(function (r) {
+      const nume = String(r.categorie || '').trim();
+      if (!nume || vazute[nume.toLowerCase()]) return;
+      vazute[nume.toLowerCase()] = true;
+      curate.push({ categorie: nume, tip: r.tip === 'Fix' ? 'Fix' : 'Variabil', buget: numar_(r.buget), din: r.din === 'Tichete' ? 'Tichete' : 'BT', orig: String(r.orig || '') });
+    });
+    curate = curate.filter(function (r) { return r.categorie !== 'Necategorizat'; });
+    if (curate.length > 39) throw new Error('Maximum 40 de categorii.');
+    const nec = (rows || []).filter(function (r) { return r.categorie === 'Necategorizat'; })[0];
+    curate.push({ categorie: 'Necategorizat', tip: 'Variabil', buget: nec ? numar_(nec.buget) : 0, din: 'BT', orig: 'Necategorizat' });
+
+    // ce s-a redenumit / șters
+    const mapare = {};
+    curate.forEach(function (r) { if (r.orig && r.orig !== r.categorie) mapare[r.orig] = r.categorie; });
+    const pastrate = {};
+    curate.forEach(function (r) { if (r.orig) pastrate[r.orig] = true; });
+    vechi.forEach(function (n) { if (!pastrate[n] && !mapare[n]) mapare[n] = 'Necategorizat'; });
+
+    sh.getRange('A2:D41').clearContent();
+    sh.getRange(2, 1, curate.length, 4).setValues(curate.map(function (r) { return [r.categorie, r.tip, r.buget, r.din]; }));
+
+    if (Object.keys(mapare).length) {
+      const tr = ss.getSheetByName(SH.TRANZ);
+      const n = ultimulRand_(tr, C.DATA);
+      if (n >= 2) {
+        const rng = tr.getRange(2, C.CATEGORIE, n - 1, 1);
+        rng.setValues(rng.getValues().map(function (x) { return [mapare[x[0]] || x[0]]; }));
+      }
+      // regulile: redenumite → noul nume; cele spre categorii șterse → eliminate
+      const rgSh = ss.getSheetByName(SH.REGULI);
+      const m = rgSh.getLastRow();
+      if (m >= 2) {
+        const toate = rgSh.getRange(2, 1, m - 1, 2).getValues();
+        const noi = toate.filter(function (x) { return x[0] && mapare[x[1]] !== 'Necategorizat'; })
+          .map(function (x) { return [x[0], mapare[x[1]] || x[1]]; });
+        rgSh.getRange(2, 1, m - 1, 2).clearContent();
+        if (noi.length) rgSh.getRange(2, 1, noi.length, 2).setValues(noi);
+      }
+    }
+  } finally { lock.releaseLock(); }
+  return getSetari(cheie);
+}
+
+function salveazaVenituri(cheie, rows) {
+  const ss = ss_();
+  verificaCheia_(ss, cheie);
+  const curate = (rows || []).filter(function (r) { return String(r.nume || '').trim(); }).slice(0, 19)
+    .map(function (r) { return [String(r.nume).trim(), numar_(r.suma), CONTURI.indexOf(r.cont) > -1 ? r.cont : 'BT']; });
+  const sh = ss.getSheetByName(SH.VENIT);
+  sh.getRange('A2:C20').clearContent();
+  if (curate.length) sh.getRange(2, 1, curate.length, 3).setValues(curate);
+  return getSetari(cheie);
+}
+
+function salveazaReguli(cheie, rows) {
+  const ss = ss_();
+  verificaCheia_(ss, cheie);
+  const curate = (rows || []).filter(function (r) { return String(r.cheie || '').trim() && r.categorie; })
+    .map(function (r) { return [String(r.cheie).trim().toUpperCase(), r.categorie]; });
+  const sh = ss.getSheetByName(SH.REGULI);
+  const m = sh.getLastRow();
+  if (m >= 2) sh.getRange(2, 1, m - 1, 2).clearContent();
+  if (curate.length) sh.getRange(2, 1, curate.length, 2).setValues(curate);
+  return getSetari(cheie);
+}
+
+/** solduri: [{cont, sold}] = soldul REAL de acum (din Up Mobil / din portofel). Se recalculează soldul inițial. */
+function salveazaSolduri(cheie, solduri) {
+  const ss = ss_();
+  verificaCheia_(ss, cheie);
+  const cfgSh = ss.getSheetByName(SH.CONFIG);
+  (solduri || []).forEach(function (s) {
+    if (!SOLD_RAND_[s.cont] || s.sold === '' || s.sold === null) return;
+    const init = numar_(s.sold) - sumaCont_(ss, s.cont);
+    cfgSh.getRange('B' + SOLD_RAND_[s.cont]).setValue(Math.round(init * 100) / 100);
+  });
+  return getSetari(cheie);
+}
+
+/** Verifică că rândul e încă tranzacția pe care o vede aplicația */
+function randTranzactie_(ss, t) {
+  const sh = ss.getSheetByName(SH.TRANZ);
+  const rand = parseInt(t.rand, 10);
+  if (!(rand >= 2) || rand > sh.getLastRow()) throw new Error('Tranzacția nu mai există. Apasă ↻.');
+  const x = sh.getRange(rand, 1, 1, NCOL).getValues()[0];
+  if (Math.abs(numar_(x[C.SUMA - 1]) - numar_(t.suma)) > 0.001 || String(x[C.COMERCIANT - 1]) !== String(t.comerciant || '')) {
+    throw new Error('Tabelul s-a schimbat între timp. Apasă ↻ și încearcă din nou.');
+  }
+  return { sh: sh, rand: rand, row: x };
+}
+
+/** o = {rand, suma, comerciant, categorie, regula:bool, luna} */
+function editeazaTranzactie(cheie, o) {
+  const ss = ss_();
+  verificaCheia_(ss, cheie);
+  const lock = LockService.getScriptLock(); lock.waitLock(15000);
+  try {
+    const t = randTranzactie_(ss, o);
+    if (o.categorie) {
+      t.sh.getRange(t.rand, C.CATEGORIE).setValue(o.categorie);
+      const tip = t.row[C.TIP - 1], suma = numar_(t.row[C.SUMA - 1]);
+      if (CAT_FARA_BUGET.indexOf(o.categorie) > -1 && ['Cheltuiala', 'Pre-auth', 'Venit'].indexOf(tip) > -1) t.sh.getRange(t.rand, C.TIP).setValue('Transfer');
+      else if (CAT_FARA_BUGET.indexOf(o.categorie) < 0 && tip === 'Transfer') {
+        t.sh.getRange(t.rand, C.TIP).setValue(suma < 0 ? 'Cheltuiala' : 'Venit');
+      }
+    }
+    if (CINE_VAL.indexOf(o.cine) > -1) t.sh.getRange(t.rand, C.CINE).setValue(o.cine);
+    if (o.nou) aplicaModificari_(ss, t, o.nou);
+    if (o.regula && o.categorie && String(o.comerciant || '').trim()) {
+      const cheieReg = String(o.comerciant).trim().toUpperCase();
+      const rgSh = ss.getSheetByName(SH.REGULI);
+      const existente = reguli_(ss);
+      const idx = existente.map(function (r) { return String(r[0]).toUpperCase(); }).indexOf(cheieReg);
+      if (idx > -1) rgSh.getRange(idx + 2, 2).setValue(o.categorie);
+      else { rgSh.insertRowBefore(2); rgSh.getRange(2, 1, 1, 2).setValues([[cheieReg, o.categorie]]); }
+    }
+  } finally { lock.releaseLock(); }
+  return getSumar(cheie, o.luna);
+}
+
+/** Modifică suma / data / comerciantul / contul unei tranzacții. nou = {suma, data:'yyyy-mm-ddThh:mm', comerciant, cont} */
+function aplicaModificari_(ss, t, nou) {
+  const row = t.row;
+  const tip = String(row[C.TIP - 1]);
+  if (nou.nota !== undefined) {
+    // păstrează marcajul [verificat] (ascuns în aplicație)
+    const ver = String(row[C.NOTA - 1] || '').indexOf('[verificat]') >= 0;
+    const n = String(nou.nota || '').replace(/\s*\[verificat\]/g, '').trim().slice(0, 500);
+    t.sh.getRange(t.rand, C.NOTA).setValue(n + (ver ? (n ? ' ' : '') + '[verificat]' : ''));
+  }
+  if (nou.suma !== undefined && nou.suma !== '') {
+    const abs = Math.abs(numar_(nou.suma));
+    if (!(abs > 0)) throw new Error('Sumă invalidă.');
+    const semn = numar_(row[C.SUMA - 1]) < 0 ? -abs : abs;
+    if (Math.abs(semn - numar_(row[C.SUMA - 1])) > 0.001) {
+      t.sh.getRange(t.rand, C.SUMA).setValue(semn);
+      const moneda = String(row[C.MONEDA - 1] || 'RON');
+      const ef = sumaEfectiva_(tip, semn);
+      t.sh.getRange(t.rand, C.RON).setValue(moneda === 'RON' || ef === 0 ? ef
+        : fx_('=IFERROR(D' + t.rand + '*GOOGLEFINANCE("CURRENCY:' + moneda + 'RON"),0)', sep_(ss)));
+      // soldul din SMS nu mai e valabil pentru o sumă schimbată de mână
+      if (row[C.SOLD - 1] !== '') t.sh.getRange(t.rand, C.SOLD).setValue('');
+    }
+  }
+  if (nou.data) {
+    const m = String(nou.data).match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
+    if (m) t.sh.getRange(t.rand, C.DATA).setValue(dataLoc_(+m[1], +m[2], +m[3], +m[4], +m[5]));
+  }
+  if (nou.comerciant !== undefined) t.sh.getRange(t.rand, C.COMERCIANT).setValue(String(nou.comerciant).trim());
+  if (nou.cont && CONTURI.indexOf(nou.cont) > -1 && nou.cont !== row[C.CONT - 1]) t.sh.getRange(t.rand, C.CONT).setValue(nou.cont);
+}
+
+/**
+ * Împarte o tranzacție pe mai multe categorii. parti = [{suma, categorie}, …], suma totală = suma tranzacției.
+ * Prima parte rămâne pe rândul original (cu soldul din SMS); celelalte devin rânduri noi, cu o secundă mai devreme,
+ * ca verificarea soldului BT să rămână corectă.
+ */
+function imparteTranzactie(cheie, o) {
+  const ss = ss_();
+  verificaCheia_(ss, cheie);
+  const lock = LockService.getScriptLock(); lock.waitLock(15000);
+  try {
+    const t = randTranzactie_(ss, o);
+    const row = t.row, suma = numar_(row[C.SUMA - 1]), semn = suma < 0 ? -1 : 1;
+    const parti = (o.parti || []).map(function (p) { return { suma: Math.abs(numar_(p.suma)), categorie: String(p.categorie || '') }; })
+      .filter(function (p) { return p.suma > 0 && p.categorie; });
+    if (parti.length < 2) throw new Error('Pune cel puțin două părți, fiecare cu sumă și categorie.');
+    const total = parti.reduce(function (s, p) { return s + p.suma; }, 0);
+    if (Math.abs(total - Math.abs(suma)) > 0.01) throw new Error('Părțile adună ' + rot_(total) + ' lei, dar tranzacția are ' + rot_(Math.abs(suma)) + ' lei.');
+    if (String(row[C.MONEDA - 1] || 'RON') !== 'RON') throw new Error('Doar tranzacțiile în lei se pot împărți.');
+    const tip = String(row[C.TIP - 1]);
+    const nota = 'Împărțită din ' + rot_(Math.abs(suma)) + ' lei';
+    // prima parte rămâne pe rândul original
+    t.sh.getRange(t.rand, C.SUMA).setValue(semn * parti[0].suma);
+    t.sh.getRange(t.rand, C.RON).setValue(sumaEfectiva_(tip, semn * parti[0].suma));
+    t.sh.getRange(t.rand, C.CATEGORIE).setValue(parti[0].categorie);
+    t.sh.getRange(t.rand, C.NOTA).setValue(nota);
+    const dt = new Date(new Date(row[0]).getTime() - 1000);
+    const sh = t.sh, prim = ultimulRand_(sh, C.DATA) + 1;
+    const noi = parti.slice(1).map(function (p) {
+      return [dt, row[C.CONT - 1], tip, semn * p.suma, 'RON', sumaEfectiva_(tip, semn * p.suma), row[C.COMERCIANT - 1], p.categorie, '', row[C.SURSA - 1] || 'Manual', nota, row[C.CINE - 1]];
+    });
+    sh.getRange(prim, 1, noi.length, NCOL).setValues(noi);
+  } finally { lock.releaseLock(); }
+  return getSumar(cheie, o.luna);
+}
+
+function stergeTranzactie(cheie, o) {
+  const ss = ss_();
+  verificaCheia_(ss, cheie);
+  const lock = LockService.getScriptLock(); lock.waitLock(15000);
+  try {
+    const t = randTranzactie_(ss, o);
+    const copie = t.row.map(function (v) { return Object.prototype.toString.call(v) === '[object Date]' ? { d: v.getTime() } : v; });
+    // dacă suma RON e formulă (monedă străină), o refacem la restaurare
+    CacheService.getScriptCache().put('sters_' + cheie, JSON.stringify(copie), 900);
+    t.sh.deleteRow(t.rand);
+  } finally { lock.releaseLock(); }
+  const r = getSumar(cheie, o.luna);
+  r.anulare = true;
+  return r;
+}
+
+/** Pune înapoi ultima tranzacție ștearsă de pe acest telefon (în 15 minute) */
+function anuleazaStergerea(cheie, luna) {
+  const ss = ss_();
+  verificaCheia_(ss, cheie);
+  const c = CacheService.getScriptCache();
+  const j = c.get('sters_' + cheie);
+  if (!j) throw new Error('Nu mai am ce restaura (au trecut peste 15 minute).');
+  const lock = LockService.getScriptLock(); lock.waitLock(15000);
+  try {
+    const row = JSON.parse(j).map(function (v) { return v && typeof v === 'object' && v.d ? new Date(v.d) : v; });
+    const sh = ss.getSheetByName(SH.TRANZ);
+    const rand = ultimulRand_(sh, C.DATA) + 1;
+    if (String(row[C.MONEDA - 1] || 'RON') !== 'RON' && sumaEfectiva_(row[C.TIP - 1], numar_(row[C.SUMA - 1])) !== 0) {
+      row[C.RON - 1] = fx_('=IFERROR(D' + rand + '*GOOGLEFINANCE("CURRENCY:' + row[C.MONEDA - 1] + 'RON"),0)', sep_(ss));
+    }
+    sh.getRange(rand, 1, 1, NCOL).setValues([row]);
+    c.remove('sters_' + cheie);
+  } finally { lock.releaseLock(); }
+  return getSumar(cheie, luna);
+}
+
+/** Apelat din mini-aplicație: adăugare manuală (tichete, numerar etc.) */
+function adaugaManual(cheie, o) {
+  const ss = ss_();
+  const eu = verificaCheia_(ss, cheie).persoana;
+  const suma = parseNumar_(o.suma);
+  if (!suma || isNaN(suma)) throw new Error('Sumă invalidă');
+  const tip = o.tip === 'Venit' ? 'Venit' : 'Cheltuiala';
+  const cont = CONTURI.indexOf(o.cont) > -1 ? o.cont : 'Numerar ' + eu;
+  const comerciant = String(o.comerciant || '').trim();
+  const tx = {
+    data: dataManuala_(o.data), cont: cont, tip: tip, suma: suma, moneda: 'RON', comerciant: comerciant,
+    sold: null, sursa: 'Manual', nota: String(o.nota || ''), cine: eu
+  };
+  tx.categorie = o.categorie || categorizeaza_(comerciant, tip, cont, reguli_(ss));
+  const lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    adaugaTranzactie_(ss, tx);
+    // dacă e o mișcare spre/din economii și s-a ales contul, îl actualizăm: depunere +, retragere −
+    if (tx.categorie === CAT_ECON && o.contEconomii) ajusteazaEconomie_(ss, o.contEconomii, tip === 'Venit' ? -suma : suma, eu);
+  } finally { lock.releaseLock(); }
+  return getSumar(cheie);
+}
+
+// ───────────────────────────── EDITARE MANUALĂ ÎN FOAIE ─────────────────────────────
+
+/** Când scrii un rând de mână în Tranzactii, completează ce lipsește */
+function onEdit(e) {
+  try {
+    const sh = e.range.getSheet();
+    if (sh.getName() !== SH.TRANZ || e.range.getRow() < 2) return;
+    const r0 = e.range.getRow(), nr = e.range.getNumRows();
+    for (let r = r0; r < r0 + nr; r++) {
+      const row = sh.getRange(r, 1, 1, NCOL).getValues()[0];
+      if (row[C.SUMA - 1] === '' || isNaN(row[C.SUMA - 1])) continue;
+      if (!row[C.DATA - 1]) sh.getRange(r, C.DATA).setValue(new Date());
+      if (!row[C.CONT - 1]) sh.getRange(r, C.CONT).setValue('BT');
+      const tip = row[C.TIP - 1] || (row[C.SUMA - 1] < 0 ? 'Cheltuiala' : 'Venit');
+      if (!row[C.TIP - 1]) sh.getRange(r, C.TIP).setValue(tip);
+      const moneda = row[C.MONEDA - 1] || 'RON';
+      if (!row[C.MONEDA - 1]) sh.getRange(r, C.MONEDA).setValue('RON');
+      if (row[C.RON - 1] === '') {
+        const ef = sumaEfectiva_(tip, row[C.SUMA - 1]);
+        sh.getRange(r, C.RON).setValue(moneda === 'RON' || ef === 0 ? ef
+          : fx_('=IFERROR(D' + r + '*GOOGLEFINANCE("CURRENCY:' + moneda + 'RON"),0)', sep_(e.source)));
+      }
+      if (!row[C.CATEGORIE - 1]) {
+        sh.getRange(r, C.CATEGORIE).setValue(categorizeaza_(row[C.COMERCIANT - 1], tip, row[C.CONT - 1] || 'BT', reguli_(e.source)));
+      }
+      if (!row[C.SURSA - 1]) sh.getRange(r, C.SURSA).setValue('Manual');
+      if (!row[C.CINE - 1]) sh.getRange(r, C.CINE).setValue(cineDinCont_(row[C.CONT - 1] || 'BT'));
+    }
+  } catch (err) { /* nu bloca editarea */ }
+}
+
+// ───────────────────────────── MENIU ─────────────────────────────
+
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu('💰 Buget')
+    .addItem('1. Configurare inițială (o singură dată)', 'setup')
+    .addItem('Recategorizează „Necategorizat” după reguli', 'recategorizeaza')
+    .addItem('Testează cu SMS-urile exemplu', 'testParser')
+    .addItem('Arată cheile', 'aratacheia')
+    .addItem('Trecere la doi utilizatori (o singură dată)', 'migrareFamilie')
+    .addSeparator()
+    .addItem('Pornește backup + raport lunar', 'instaleazaAutomatizari')
+    .addItem('Fă un backup acum', 'backupSaptamanal')
+    .addItem('Trimite acum raportul lunii trecute', 'raportLunar')
+    .addItem('Verifică sistemul', 'verificaSistemMeniu')
+    .addToUi();
+}
+
+function recategorizeaza() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sh = ss.getSheetByName(SH.TRANZ);
+  const n = ultimulRand_(sh, C.DATA);
+  if (n < 2) return;
+  const reg = reguli_(ss);
+  const rng = sh.getRange(2, 1, n - 1, NCOL);
+  const v = rng.getValues();
+  let k = 0;
+  const cats = v.map(function (r) {
+    if (r[C.CATEGORIE - 1] === 'Necategorizat' || r[C.CATEGORIE - 1] === '') {
+      const c = categorizeaza_(r[C.COMERCIANT - 1], r[C.TIP - 1], r[C.CONT - 1], reg);
+      if (c !== r[C.CATEGORIE - 1]) k++;
+      return [c];
+    }
+    return [r[C.CATEGORIE - 1]];
+  });
+  sh.getRange(2, C.CATEGORIE, cats.length, 1).setValues(cats);
+  SpreadsheetApp.getUi().alert(k + ' tranzacții recategorizate.');
+}
+
+function aratacheia() {
+  const cfg = config_(SpreadsheetApp.getActiveSpreadsheet());
+  SpreadsheetApp.getUi().alert('Chei (fiecare pe telefonul lui):\n\n' + Object.keys(cfg.chei).map(function (k) { return cfg.chei[k] + ': ' + k; }).join('\n'));
+}
+
+const SMS_EXEMPLE = [
+  'Tranz POS. Suma 49.50 RON. Card nr. ***1234, NUME. 03.12.26 15:07. Suma disponibila: 7.23 RON. Comerciant: 1MINUTE LAKEVIEW, RO,BUCURESTI, .',
+  'Tranz Internet respinsa, bani insuficienti. Suma 28.99 RON. Card nr. ***1234. Comerciant: Disney Plus, NL, 02.12.26 23:17.Detalii in BT Pay sau la 0264308000',
+  'Tranz INTERNET. Suma 1.36 RON. Card nr. ***1234, NUME. 26.11.26 17:36. Suma disponibila: 25.73 RON. Comerciant: EP*amparcat.ro, RO,BUCURESTI,',
+  'Incasat DE LA Popescu-Andrei Popescu in cont: RO97BTRLRONCRT04****02 suma: 100.00 RON,info: TRIMIS PRIN REVOLUT',
+  'Pre-auth Internet. Suma 16.62 RON. Card nr. ***1234, NUME. 24.11.26 21:42. Suma disponibila: 169.18 RON. Comerciant: PayU*hornbach.ro, RO,0213',
+  'Tranz ADDR/ACC VERIF. Card nr. ***1234, NUME. 23.11.26 15:04. Comerciant: VOXA.RO, RO,+40756726500, .'
+];
+
+function testParser() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const cfg = config_(ss);
+  const reg = reguli_(ss);
+  const linii = SMS_EXEMPLE.map(function (s) {
+    const t = parseBtSms(s, new Date(), cfg.numeProprii);
+    if (!t) return '✗ nerecunoscut: ' + s.slice(0, 40);
+    return '✓ ' + t.tip + ' | ' + sumaCuSemn_(t.tip, t.suma) + ' ' + t.moneda + ' | ' + t.comerciant + ' | ' +
+      categorizeaza_(t.comerciant, t.tip, t.cont, reg);
+  });
+  SpreadsheetApp.getUi().alert('Test parser (nu scrie nimic în foaie):\n\n' + linii.join('\n'));
+}
+
+
+function cheieNoua_() { return Utilities.getUuid().replace(/-/g, '').slice(0, 24); }
+
+/**
+ * O SINGURĂ DATĂ: trece tabelul existent pe formatul pentru doi utilizatori.
+ * Redenumește conturile (Up 1 → Up Andrei, Up 2 → Up Maria, Numerar → Numerar Andrei),
+ * adaugă coloana „Cine”, creează cheia Georgianei și reface Rezumatul. Se poate rula de mai multe ori fără probleme.
+ */
+function migrareFamilie() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet() || ss_();
+  const redenumire = { 'Up 1': 'Up Andrei', 'Up 2': 'Up Maria', 'Numerar': 'Numerar Andrei' };
+
+  // Tranzactii
+  const tr = ss.getSheetByName(SH.TRANZ);
+  tr.getRange(1, C.CINE).setValue('Cine').setFontWeight('bold').setBackground('#1f3b57').setFontColor('#ffffff');
+  const n = ultimulRand_(tr, C.DATA);
+  if (n >= 2) {
+    const rng = tr.getRange(2, 1, n - 1, NCOL);
+    const v = rng.getValues().map(function (x) {
+      x[C.CONT - 1] = redenumire[x[C.CONT - 1]] || x[C.CONT - 1];
+      if (!x[C.CINE - 1]) x[C.CINE - 1] = cineDinCont_(x[C.CONT - 1]);
+      return x;
+    });
+    tr.getRange(2, C.CONT, v.length, 1).setValues(v.map(function (x) { return [x[C.CONT - 1]]; }));
+    tr.getRange(2, C.CINE, v.length, 1).setValues(v.map(function (x) { return [x[C.CINE - 1]]; }));
+  }
+  tr.getRange('B2:B').setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(CONTURI, true).setAllowInvalid(true).build());
+  tr.getRange('L2:L').setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(CINE_VAL, true).setAllowInvalid(true).build());
+
+  // Venituri
+  const vn = ss.getSheetByName(SH.VENIT);
+  const vr = vn.getRange('C2:C20');
+  vr.setValues(vr.getValues().map(function (x) { return [redenumire[x[0]] || x[0]]; }));
+  vn.getRange('C2:C20').setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(CONTURI, true).build());
+  const vnA = vn.getRange('A2:A20');
+  vnA.setValues(vnA.getValues().map(function (x) {
+    return [String(x[0]).replace('card 1', 'Andrei').replace('card 2', 'Maria')];
+  }));
+
+  // Config: etichete noi, păstrând valorile; cheie nouă pentru Maria
+  const cf = ss.getSheetByName(SH.CONFIG);
+  if (cf.getRange('A2').getValue() === 'Cheie secretă') cf.getRange('A2').setValue('Cheie ' + PERSOANE[0]);
+  cf.getRange('A4').setValue('Sold inițial Up Andrei');
+  cf.getRange('A5').setValue('Sold inițial Up Maria');
+  cf.getRange('A6').setValue('Sold inițial Numerar Andrei');
+  cf.getRange('A7').setValue('Sold inițial Numerar Maria');
+  if (cf.getRange('B7').getValue() === '') cf.getRange('B7').setValue(0);
+  cf.getRange('A8').setValue('Cheie ' + PERSOANE[1]);
+  if (!cf.getRange('B8').getValue()) cf.getRange('B8').setValue(cheieNoua_());
+  cf.getRange('C8').setValue('← cheia Georgianei (pentru linkul de pe telefonul ei)');
+
+  construiesteRezumat_(ss);
+  SpreadsheetApp.flush();
+  const msg = 'Gata! Conturile au fost redenumite și s-a adăugat coloana „Cine”.\n\nCheia Georgianei: ' + cf.getRange('B8').getValue() +
+    '\n\nNu uita: Deploy → Manage deployments → ✏️ → New version.';
+  try { SpreadsheetApp.getUi().alert(msg); } catch (e) { Logger.log(msg); }
+}
+
+// ───────────────────────────── SETUP ─────────────────────────────
+
+function setup() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  PropertiesService.getScriptProperties().setProperty('SS_ID', ss.getId());
+
+  const foaie = function (nume) { return ss.getSheetByName(nume) || ss.insertSheet(nume); };
+  const titlu = function (rng) { rng.setFontWeight('bold').setBackground('#1f3b57').setFontColor('#ffffff'); };
+
+  // CONFIG
+  const cfg = foaie(SH.CONFIG);
+  if (!cfg.getRange('A2').getValue()) {
+    cfg.getRange('A1:B1').setValues([['Setare', 'Valoare']]); titlu(cfg.getRange('A1:B1'));
+    cfg.getRange('A2:B8').setValues([
+      ['Cheie ' + PERSOANE[0], cheieNoua_()],
+      ['Numele tău (pt. transferuri proprii)', 'POPESCU-ANDREI, POPESCU ANDREI'],
+      ['Sold inițial Up Andrei', 0],
+      ['Sold inițial Up Maria', 0],
+      ['Sold inițial Numerar Andrei', 0],
+      ['Sold inițial Numerar Maria', 0],
+      ['Cheie ' + PERSOANE[1], cheieNoua_()]
+    ]);
+    cfg.getRange('C2').setValue('← o pui în Shortcut și în mini-aplicație. Nu o da nimănui.');
+    cfg.getRange('C3').setValue('← încasările „DE LA” cineva care conține acest cuvânt sunt transferuri între conturile tale, nu venit');
+    cfg.getRange('C4').setValue('← soldul din Up Mobil în ziua în care începi să folosești tabelul');
+    cfg.setColumnWidth(1, 260); cfg.setColumnWidth(2, 220);
+  }
+
+  // TRANZACTII
+  const tr = foaie(SH.TRANZ);
+  if (!tr.getRange('A1').getValue()) {
+    tr.getRange(1, 1, 1, TRANZ_HEADERS.length).setValues([TRANZ_HEADERS]);
+    titlu(tr.getRange(1, 1, 1, TRANZ_HEADERS.length));
+    tr.setFrozenRows(1);
+    tr.getRange('A2:A').setNumberFormat('dd.mm.yyyy hh:mm');
+    tr.getRange('D2:D').setNumberFormat('#,##0.00');
+    tr.getRange('F2:F').setNumberFormat('#,##0.00');
+    tr.getRange('I2:I').setNumberFormat('#,##0.00');
+    tr.setColumnWidth(1, 130); tr.setColumnWidth(7, 200); tr.setColumnWidth(8, 210); tr.setColumnWidth(11, 220);
+    tr.getRange('B2:B').setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(CONTURI, true).setAllowInvalid(true).build());
+    tr.getRange('L2:L').setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(CINE_VAL, true).setAllowInvalid(true).build());
+    tr.getRange('C2:C').setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(TIPURI, true).setAllowInvalid(false).build());
+    const neg = SpreadsheetApp.newConditionalFormatRule().whenNumberLessThan(0).setFontColor('#c62828').setRanges([tr.getRange('D2:D'), tr.getRange('F2:F')]).build();
+    const poz = SpreadsheetApp.newConditionalFormatRule().whenNumberGreaterThan(0).setFontColor('#2e7d32').setRanges([tr.getRange('D2:D'), tr.getRange('F2:F')]).build();
+    const resp = SpreadsheetApp.newConditionalFormatRule().whenFormulaSatisfied('=$C2="Respinsa"').setFontColor('#9e9e9e').setRanges([tr.getRange('A2:K')]).build();
+    tr.setConditionalFormatRules([resp, neg, poz]);
+  }
+
+  // BUGET
+  const bg = foaie(SH.BUGET);
+  if (!bg.getRange('A1').getValue()) {
+    bg.getRange('A1:D1').setValues([['Categorie', 'Tip (Fix/Variabil)', 'Buget lunar (RON)', 'Plătit din (BT/Tichete)']]);
+    titlu(bg.getRange('A1:D1'));
+    bg.getRange(2, 1, BUGET_DEFAULT.length, 4).setValues(BUGET_DEFAULT);
+    bg.getRange('B2:B60').setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(['Fix', 'Variabil'], true).build());
+    bg.getRange('D2:D60').setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(['BT', 'Tichete'], true).build());
+    bg.getRange('C2:C60').setNumberFormat('#,##0');
+    bg.setColumnWidth(1, 240); bg.setColumnWidth(2, 130); bg.setColumnWidth(3, 140); bg.setColumnWidth(4, 170);
+    bg.setFrozenRows(1);
+    bg.getRange('F1').setValue('Completează coloana C. Poți adăuga/redenumi categorii (max. 40). „Necategorizat” las-o pe ultima.');
+  }
+
+  // VENITURI
+  const vn = foaie(SH.VENIT);
+  if (!vn.getRange('A1').getValue()) {
+    vn.getRange('A1:C1').setValues([['Venit fix lunar', 'Suma (RON)', 'Intră în contul']]);
+    titlu(vn.getRange('A1:C1'));
+    vn.getRange(2, 1, VENITURI_DEFAULT.length, 3).setValues(VENITURI_DEFAULT);
+    vn.getRange('C2:C20').setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(CONTURI, true).build());
+    vn.getRange('B2:B20').setNumberFormat('#,##0');
+    vn.setColumnWidth(1, 240);
+  }
+
+  // REGULI
+  const rg = foaie(SH.REGULI);
+  if (!rg.getRange('A1').getValue()) {
+    rg.getRange('A1:B1').setValues([['Dacă numele comerciantului conține', 'Categorie']]);
+    titlu(rg.getRange('A1:B1'));
+    rg.getRange(2, 1, REGULI_DEFAULT.length, 2).setValues(REGULI_DEFAULT);
+    rg.setColumnWidth(1, 260); rg.setColumnWidth(2, 260); rg.setFrozenRows(1);
+    rg.getRange('D1').setValue('Prima regulă găsită câștigă (de sus în jos). Majusculele nu contează. Adaugă reguli pentru salariu (ex. numele firmei → Salariu).');
+  }
+
+  // LISTE (ascunsă) – categorii pentru dropdown
+  const ls = foaie(SH.LISTE);
+  setFx_(ls.getRange('A1'), '={FILTER(Buget!A2:A,Buget!A2:A<>"");"' + CATEGORII_VENIT.join('";"') + '"}');
+  ls.hideSheet();
+  tr.getRange('H2:H').setDataValidation(SpreadsheetApp.newDataValidation().requireValueInRange(ls.getRange('A1:A80'), true).setAllowInvalid(true).build());
+
+  // JURNAL
+  const jr = foaie(SH.JURNAL);
+  if (!jr.getRange('A1').getValue()) {
+    jr.getRange('A1:C1').setValues([['Primit la', 'Text SMS', 'Rezultat']]);
+    titlu(jr.getRange('A1:C1'));
+    jr.getRange('A2:A').setNumberFormat('dd.mm.yyyy hh:mm:ss');
+    jr.setColumnWidth(2, 500);
+  }
+
+  construiesteRezumat_(ss);
+
+  ss.setActiveSheet(ss.getSheetByName(SH.REZUMAT));
+  ss.moveActiveSheet(1);
+  const def = ss.getSheetByName('Sheet1') || ss.getSheetByName('Foaie1');
+  if (def && def.getLastRow() === 0 && ss.getSheets().length > 1) ss.deleteSheet(def);
+
+  SpreadsheetApp.getUi().alert('Gata! Pașii următori:\n\n1. Completează foile Venituri și Buget (sumele lunare).\n2. Config: soldurile inițiale ale cardurilor Up.\n3. Deploy → New deployment → Web app.\n\nCheia ta secretă: ' + config_(ss).cheie);
+}
+
+function construiesteRezumat_(ss) {
+  const sh = ss.getSheetByName(SH.REZUMAT) || ss.insertSheet(SH.REZUMAT);
+  sh.clear();
+  sh.setConditionalFormatRules([]);
+
+  const T = 'Tranzactii!';
+  const luna = '(TEXT(' + T + '$A$2:$A,"yyyy-mm")=$B$1)';
+  const conteaza = '((' + T + '$C$2:$C="Cheltuiala")+(' + T + '$C$2:$C="Pre-auth")+(' + T + '$C$2:$C="Retur"))';
+  const F = T + '$F$2:$F';
+
+  sh.getRange('A1').setValue('Luna:');
+  setFx_(sh.getRange('B1'), '=IF(C1<>"",TEXT(C1,"yyyy-mm"),TEXT(TODAY(),"yyyy-mm"))');
+  sh.getRange('C1').setNote('Lasă gol pentru luna curentă. Ca să vezi altă lună, scrie aici o dată din luna respectivă (ex. 1.11.2026).');
+  sh.getRange('D1').setValue('← C1: scrie o dată ca să vezi altă lună');
+  sh.getRange('A1:B1').setFontWeight('bold').setFontSize(12);
+
+  // CONTROL ZILNIC
+  sh.getRange('A3').setValue('CONTROL ZILNIC');
+  sh.getRange('A4:B11').setValues([
+    ['Sold BT (din ultimul SMS)', ''],
+    ['Buget variabil plătit din BT', ''],
+    ['Cheltuit variabil din BT', ''],
+    ['Rămas variabil BT', ''],
+    ['Zile rămase în lună (cu azi)', ''],
+    ['➜ Poți cheltui pe zi din BT', ''],
+    ['Sold tichete (estimat)', ''],
+    ['➜ Poți cheltui pe zi din tichete', '']
+  ]);
+  setFx_(sh.getRange('B4'), '=IFERROR(INDEX(SORT(FILTER({' + T + 'A2:A,' + T + 'I2:I},' + T + 'B2:B="BT",' + T + 'I2:I<>""),1,FALSE),1,2),"–")');
+  setFx_(sh.getRange('B5'), '=SUMIFS(Buget!C2:C,Buget!B2:B,"Variabil",Buget!D2:D,"BT")');
+  setFx_(sh.getRange('B6'), '=SUMIF(B21:B60,"Variabil",F21:F60)');
+  setFx_(sh.getRange('B7'), '=B5-B6');
+  setFx_(sh.getRange('B8'), '=IF($B$1=TEXT(TODAY(),"yyyy-mm"),EOMONTH(TODAY(),0)-TODAY()+1,0)');
+  setFx_(sh.getRange('B9'), '=IF(B8>0,B7/B8,"–")');
+  setFx_(sh.getRange('B10'), '=B14+B15');
+  setFx_(sh.getRange('B11'), '=IF(B8>0,B10/B8,"–")');
+
+  // TICHETE
+  sh.getRange('A13:D13').setValues([['TICHETE', 'Sold estimat', 'Alimentat luna', 'Cheltuit luna']]);
+  ['Up Andrei', 'Up Maria'].forEach(function (cont, i) {
+    const r = 14 + i;
+    sh.getRange('A' + r).setValue(cont);
+    setFx_(sh.getRange('B' + r), '=Config!$B$' + (4 + i) + '+SUMIF(' + T + '$B$2:$B,$A' + r + ',' + F + ')');
+    setFx_(sh.getRange('C' + r), '=ARRAYFORMULA(SUMPRODUCT((' + T + '$B$2:$B=$A' + r + ')*(' + T + '$C$2:$C="Venit")*' + luna + ',' + F + '))');
+    setFx_(sh.getRange('D' + r), '=ARRAYFORMULA(-SUMPRODUCT((' + T + '$B$2:$B=$A' + r + ')*' + conteaza + '*' + luna + ',' + F + '))');
+  });
+
+  // PLAN LUNAR + REAL
+  sh.getRange('E3').setValue('PLAN LUNAR');
+  sh.getRange('E4:E7').setValues([['Venituri planificate (cu tichete)'], ['Cheltuieli fixe'], ['Cheltuieli variabile bugetate'], ['➜ Rămâne de economisit']]);
+  setFx_(sh.getRange('F4'), '=SUM(Venituri!B2:B)');
+  setFx_(sh.getRange('F5'), '=SUMIF(Buget!B2:B,"Fix",Buget!C2:C)');
+  setFx_(sh.getRange('F6'), '=SUMIF(Buget!B2:B,"Variabil",Buget!C2:C)');
+  setFx_(sh.getRange('F7'), '=F4-F5-F6');
+  sh.getRange('E9').setValue('REAL ÎN LUNA SELECTATĂ');
+  sh.getRange('E10:E12').setValues([['Încasat (fără transferuri proprii)'], ['Cheltuit total'], ['➜ Diferență']]);
+  setFx_(sh.getRange('F10'), '=ARRAYFORMULA(SUMPRODUCT((' + T + '$C$2:$C="Venit")*' + luna + ',' + F + '))');
+  setFx_(sh.getRange('F11'), '=ARRAYFORMULA(-SUMPRODUCT(' + conteaza + '*' + luna + ',' + F + '))');
+  setFx_(sh.getRange('F12'), '=F10-F11');
+
+  // PE CATEGORII
+  sh.getRange('A19').setValue('PE CATEGORII');
+  sh.getRange('A20:I20').setValues([['Categorie', 'Tip', 'Buget', 'Plătit din', 'Cheltuit', 'Din BT', 'Din tichete', 'Rămas', '% folosit']]);
+  const form = [];
+  for (let i = 0; i < 40; i++) {
+    const r = 21 + i, b = 2 + i;
+    const baza = '(' + T + '$H$2:$H=$A' + r + ')*' + conteaza + '*' + luna;
+    form.push([
+      '=IF(Buget!A' + b + '="","",Buget!A' + b + ')',
+      '=IF($A' + r + '="","",Buget!B' + b + ')',
+      '=IF($A' + r + '="","",N(Buget!C' + b + '))',
+      '=IF($A' + r + '="","",Buget!D' + b + ')',
+      '=IF($A' + r + '="","",ARRAYFORMULA(-SUMPRODUCT(' + baza + ',' + F + ')))',
+      '=IF($A' + r + '="","",ARRAYFORMULA(-SUMPRODUCT(' + baza + '*(' + T + '$B$2:$B="BT"),' + F + ')))',
+      '=IF($A' + r + '="","",E' + r + '-F' + r + ')',
+      '=IF($A' + r + '="","",C' + r + '-E' + r + ')',
+      '=IF(OR($A' + r + '="",N(C' + r + ')=0),"",E' + r + '/C' + r + ')'
+    ]);
+  }
+  const sepR = sep_(ss);
+  sh.getRange(21, 1, 40, 9).setFormulas(form.map(function (r) { return r.map(function (f) { return fx_(f, sepR); }); }));
+
+  // FORMATARE
+  ['A3', 'A13:D13', 'E3', 'E9', 'A19', 'A20:I20'].forEach(function (a) { sh.getRange(a).setFontWeight('bold'); });
+  sh.getRange('A13:D13').setBackground('#e8eef5');
+  sh.getRange('A20:I20').setBackground('#1f3b57').setFontColor('#ffffff');
+  sh.getRange('A9:B9').setFontWeight('bold').setFontSize(13).setBackground('#e6f4ea');
+  sh.getRange('A11:B11').setFontWeight('bold').setFontSize(13).setBackground('#fff4e0');
+  sh.getRange('E7:F7').setFontWeight('bold');
+  sh.getRange('E12:F12').setFontWeight('bold');
+  sh.getRange('B4:B11').setNumberFormat('#,##0.00');
+  sh.getRange('B8').setNumberFormat('0');
+  sh.getRange('B14:D15').setNumberFormat('#,##0.00');
+  sh.getRange('F4:F12').setNumberFormat('#,##0.00');
+  sh.getRange('C21:H60').setNumberFormat('#,##0.00');
+  sh.getRange('I21:I60').setNumberFormat('0%');
+  sh.setColumnWidth(1, 250); sh.setColumnWidth(2, 110); sh.setColumnWidth(5, 230); sh.setColumnWidth(6, 110);
+  sh.setFrozenRows(1);
+
+  const rosu = SpreadsheetApp.newConditionalFormatRule().whenNumberLessThan(0).setFontColor('#c62828').setBold(true)
+    .setRanges([sh.getRange('H21:H60'), sh.getRange('B7'), sh.getRange('B9'), sh.getRange('F12')]).build();
+  const peste = SpreadsheetApp.newConditionalFormatRule().whenNumberGreaterThan(1).setBackground('#fde0dc')
+    .setRanges([sh.getRange('I21:I60')]).build();
+  const aproape = SpreadsheetApp.newConditionalFormatRule().whenNumberBetween(0.8, 1).setBackground('#fff4e0')
+    .setRanges([sh.getRange('I21:I60')]).build();
+  sh.setConditionalFormatRules([rosu, peste, aproape]);
+}
+
+</script>
+<script>
+// Date fictive pentru demo (Andrei și Maria). Rulează peste codul real din Code.gs.
+(function () {
+  var SS = window.__SS;
+  var set = function (sh, rows, r0) { r0 = r0 || 1; var s = SS.getSheetByName(sh) || SS.insertSheet(sh); rows.forEach(function (r, i) { r.forEach(function (v, j) { s.set(r0 + i, j + 1, v); }); }); };
+  ['Config', 'Buget', 'Venituri', 'Reguli', 'Tranzactii', 'Liste', 'Rezumat', 'Jurnal', 'Economii', 'Economii istoric', 'Datorii', 'Datorii plati'].forEach(function (n) { SS.insertSheet(n); });
+
+  set('Config', [['Setare', 'Valoare'], ['Cheie Andrei', 'demo'], ['Numele tău (pt. transferuri proprii)', 'POPESCU ANDREI'],
+    ['Sold inițial Up Andrei', 210], ['Sold inițial Up Maria', 340], ['Sold inițial Numerar Andrei', 250], ['Sold inițial Numerar Maria', 120], ['Cheie Maria', 'demo-maria'], ['Email raport (opțional)', '']]);
+
+  var sume = { 'Locuință (chirie/rată)': 2400, 'Utilități': 450, 'Internet & telefon': 120, 'Abonamente': 90, 'Asigurări & credite': 350,
+    'Mâncare – supermarket': 1400, 'Mâncare – în oraș & livrări': 500, 'Cafea & gustări': 150, 'Mașină – combustibil': 600, 'Transport': 100,
+    'Copil': 400, 'Casă & bricolaj': 250, 'Cumpărături': 350, 'Sănătate & farmacie': 200, 'Distracție & ieșiri': 300, 'Diverse': 200 };
+  var B = BUGET_DEFAULT.map(function (r) { r = r.slice(); if (sume[r[0]] !== undefined) r[2] = sume[r[0]]; return r; });
+  set('Buget', [['Categorie', 'Tip', 'Buget', 'Din']].concat(B));
+  set('Venituri', [['Venit', 'Suma', 'Cont'], ['Salariu Andrei', 7200, 'BT'], ['Salariu Maria', 6100, 'BT'], ['Tichete Andrei', 800, 'Up Andrei'], ['Tichete Maria', 800, 'Up Maria']]);
+  set('Reguli', [['Conține', 'Categorie']].concat(REGULI_DEFAULT));
+  set('Tranzactii', [TRANZ_HEADERS]);
+
+  var now = new Date(), Y = now.getFullYear(), M0 = now.getMonth(), azi = now.getDate();
+  var T = [];
+  function tx(d, cont, tip, suma, com, cat, cine, nota) { T.push([d, cont, tip, suma, 'RON', tip === 'Respinsa' ? 0 : suma, com, cat, '', 'SMS', nota || '', cine || 'Comun']); }
+  // zi relativă în luna curentă: „fracția” f din lună se comprimă în zilele trecute deja, ca demo-ul să arate plin oricând
+  function zc(f, h, m) { var zi = Math.max(1, Math.min(azi, Math.round(1 + f * (azi - 1)))); var d = new Date(Y, M0, zi, h, m || 0); if (d > now) d = new Date(now.getTime() - 3600e3 * (1 + f)); return d; }
+  function zl(luniInapoi, zi, h, m) { return new Date(Y, M0 - luniInapoi, zi, h, m || 0); }
+
+  // ── lunile trecute (pentru „Evoluție pe luni”) ──
+  for (var k = 5; k >= 1; k--) {
+    var v = 1 + (k % 3) * 0.06;
+    tx(zl(k, 1, 9), 'BT', 'Venit', 7200, 'ACME SOFTWARE SRL', 'Salariu', 'Andrei');
+    tx(zl(k, 2, 9), 'BT', 'Venit', 6100, 'CLINICA SANA SRL', 'Salariu', 'Maria');
+    tx(zl(k, 1, 8), 'Up Andrei', 'Venit', 800, 'Alimentare tichete', 'Tichete de masă', 'Andrei');
+    tx(zl(k, 1, 8, 5), 'Up Maria', 'Venit', 800, 'Alimentare tichete', 'Tichete de masă', 'Maria');
+    tx(zl(k, 3, 10), 'BT', 'Cheltuiala', -2400, 'Chirie apartament', 'Locuință (chirie/rată)');
+    tx(zl(k, 8, 11), 'BT', 'Cheltuiala', -Math.round(420 * v), 'ENEL ENERGIE', 'Utilități');
+    tx(zl(k, 9, 12), 'BT', 'Cheltuiala', -60, 'DIGI ROMANIA', 'Internet & telefon');
+    tx(zl(k, 10, 18), 'BT', 'Cheltuiala', -52.99, 'NETFLIX.COM', 'Abonamente');
+    tx(zl(k, 6, 17), 'Up Andrei', 'Cheltuiala', -Math.round(380 * v), 'LIDL DISCOUNT', 'Mâncare – supermarket', 'Andrei');
+    tx(zl(k, 14, 17), 'Up Maria', 'Cheltuiala', -Math.round(410 / v), 'KAUFLAND', 'Mâncare – supermarket', 'Maria');
+    tx(zl(k, 22, 17), 'Up Andrei', 'Cheltuiala', -Math.round(300 * v), 'MEGA IMAGE', 'Mâncare – supermarket', 'Andrei');
+    tx(zl(k, 12, 8), 'BT', 'Cheltuiala', -Math.round(260 + k * 25), 'OMV 0123', 'Mașină – combustibil', 'Andrei');
+    tx(zl(k, 25, 8), 'BT', 'Cheltuiala', -Math.round(240 - k * 10), 'PETROM 0456', 'Mașină – combustibil', 'Andrei');
+    tx(zl(k, 13, 20), 'BT', 'Cheltuiala', -Math.round(150 + k * 30), 'GLOVO', 'Mâncare – în oraș & livrări');
+    tx(zl(k, 19, 19), 'BT', 'Cheltuiala', -Math.round(90 + (5 - k) * 25), 'CINEMA CITY', 'Distracție & ieșiri');
+    tx(zl(k, 16, 10), 'BT', 'Cheltuiala', -Math.round(180 + k * 20), 'SMYK', 'Copil', 'Maria');
+    tx(zl(k, 21, 15), 'BT', 'Cheltuiala', -Math.round(95 * v), 'CATENA 112', 'Sănătate & farmacie', 'Maria');
+    tx(zl(k, 26, 9), 'BT', 'Transfer', -2500, 'Transfer XTB', 'Economii', 'Andrei', 'Legat: economii XTB (depunere)');
+    tx(zl(k, 27, 18), 'Up Maria', 'Cheltuiala', -Math.round(480 * v), 'CARREFOUR', 'Mâncare – supermarket', 'Maria');
+    tx(zl(k, 11, 13), 'BT', 'Cheltuiala', -Math.round(450 + k * 90), 'EMAG.RO', 'Cumpărături');
+    tx(zl(k, 5, 9), 'BT', 'Cheltuiala', -350, 'ALLIANZ TIRIAC', 'Asigurări & credite');
+    tx(zl(k, 17, 8), 'BT', 'Cheltuiala', -Math.round(110 + k * 12), '1MINUTE VICTORIEI', 'Cafea & gustări', 'Andrei');
+    tx(zl(k, 23, 14), 'BT', 'Cheltuiala', -Math.round(160 + k * 15), 'Diverse cumpărături', 'Diverse');
+  }
+
+  // ── luna curentă ──
+  tx(zc(0, 8), 'Up Andrei', 'Venit', 800, 'Alimentare tichete', 'Tichete de masă', 'Andrei');
+  tx(zc(0, 8, 5), 'Up Maria', 'Venit', 800, 'Alimentare tichete', 'Tichete de masă', 'Maria');
+  tx(zc(0, 9), 'BT', 'Venit', 7200, 'ACME SOFTWARE SRL', 'Salariu', 'Andrei');
+  tx(zc(0.03, 9, 30), 'BT', 'Venit', 6100, 'CLINICA SANA SRL', 'Salariu', 'Maria');
+  tx(zc(0.06, 10), 'BT', 'Cheltuiala', -2400, 'Chirie apartament', 'Locuință (chirie/rată)', 'Comun', 'Chiria pe luna asta');
+  tx(zc(0.1, 12), 'BT', 'Cheltuiala', -60, 'DIGI ROMANIA', 'Internet & telefon');
+  tx(zc(0.12, 17, 40), 'Up Andrei', 'Cheltuiala', -186.4, 'LIDL DISCOUNT', 'Mâncare – supermarket', 'Andrei');
+  tx(zc(0.18, 8, 15), 'BT', 'Cheltuiala', -12.5, '1MINUTE VICTORIEI', 'Cafea & gustări', 'Andrei');
+  tx(zc(0.22, 8), 'BT', 'Cheltuiala', -287.3, 'OMV 0123', 'Mașină – combustibil', 'Andrei');
+  tx(zc(0.28, 19, 15), 'BT', 'Cheltuiala', -92, 'GLOVO', 'Mâncare – în oraș & livrări');
+  tx(zc(0.28, 19, 16), 'BT', 'Cheltuiala', -92, 'GLOVO', 'Mâncare – în oraș & livrări');
+  tx(zc(0.33, 18), 'Up Maria', 'Cheltuiala', -142.75, 'KAUFLAND', 'Mâncare – supermarket', 'Maria');
+  tx(zc(0.4, 11), 'BT', 'Cheltuiala', -164, 'DEDEMAN', 'Casă & bricolaj', 'Comun', 'Becuri și prize pt. hol');
+  tx(zc(0.45, 21, 42), 'BT', 'Pre-auth', -16.62, 'PayU*hornbach.ro', 'Casă & bricolaj');
+  tx(zc(0.5, 15, 7), 'BT', 'Cheltuiala', -49.5, '1MINUTE LAKEVIEW', 'Cafea & gustări', 'Maria');
+  tx(zc(0.55, 10), 'Numerar Maria', 'Cheltuiala', -35, 'Piața Obor', 'Mâncare – supermarket', 'Maria');
+  tx(zc(0.6, 16, 30), 'BT', 'Cheltuiala', -218.9, 'SMYK', 'Copil', 'Maria', 'Cizme de iarnă');
+  tx(zc(0.7, 13), 'BT', 'Cheltuiala', -27, 'MAGAZIN COLT SRL', 'Necategorizat');
+  tx(zc(0.75, 23, 17), 'BT', 'Respinsa', -28.99, 'Disney Plus', 'Abonamente', 'Comun', 'Respinsă: bani insuficienți');
+  tx(zc(0.8, 18, 20), 'Up Andrei', 'Cheltuiala', -64.2, 'MEGA IMAGE', 'Mâncare – supermarket', 'Andrei');
+  tx(zc(0.9, 20, 5), 'BT', 'Cheltuiala', -76, 'CINEMA CITY', 'Distracție & ieșiri');
+  tx(zc(0.95, 9, 10), 'BT', 'Cheltuiala', -11, 'VENDING ZONE SRL', 'Necategorizat');
+
+  T.sort(function (a, b) { return a[0] - b[0]; });
+  // soldul BT din „SMS-uri”, calculat cronologic
+  // pornim de la un sold ales astfel încât la finalul lunii trecute să fi rămas ~420 lei
+  var inceput = new Date(Y, M0, 1), inainte = 0;
+  T.forEach(function (r) { if (r[1] === 'BT' && r[2] !== 'Respinsa' && r[0] < inceput) inainte += r[3]; });
+  var sold = Math.round((420.35 - inainte) * 100) / 100;
+  T.forEach(function (r) { if (r[1] === 'BT' && r[2] !== 'Respinsa') { sold = Math.round((sold + r[3]) * 100) / 100; r[8] = sold; } });
+  set('Tranzactii', T, 2);
+
+  set('Jurnal', [['Primit la', 'Text', 'Rezultat'], [new Date(now.getTime() - 2 * 3600e3), 'Tranz POS (demo)', '{"ok":true}']]);
+
+  set('Economii', [['Cont', 'Valoare', 'Data'], ['XTB', 24850, zc(0.5, 10)], ['Cash acasă', 6000, zc(0.5, 10)], ['Depozit BT', 10000, zc(0.5, 10)]]);
+  var ist = [['Data', 'Cont', 'Valoare', 'Cine']];
+  [[5, 17900, 5000, 10000], [4, 19100, 5000, 10000], [3, 20400, 5500, 10000], [2, 21300, 5500, 10000], [1, 23600, 6000, 10000]].forEach(function (x) {
+    ist.push([zl(x[0], 28, 10), 'XTB', x[1], 'Andrei'], [zl(x[0], 28, 10), 'Cash acasă', x[2], 'Andrei'], [zl(x[0], 28, 10), 'Depozit BT', x[3], 'Maria']);
+  });
+  ist.push([zc(0.5, 10), 'XTB', 24850, 'Andrei'], [zc(0.5, 10), 'Cash acasă', 6000, 'Andrei'], [zc(0.5, 10), 'Depozit BT', 10000, 'Maria']);
+  set('Economii istoric', ist);
+
+  set('Datorii', [['ID', 'Creată', 'Direcție', 'Persoana', 'Suma', 'Scadența', 'Nota', 'Cine', 'Status'],
+    ['d1', zl(2, 10, 10), 'Datorez', 'Mama', 1500, new Date(Y, M0, Math.min(28, azi + 6), 12), 'Pentru mașina de spălat', 'Andrei', 'Activă'],
+    ['d2', zl(1, 15, 10), 'Îmi datorează', 'Vlad', 300, '', 'Bilete concert', 'Maria', 'Activă']]);
+  set('Datorii plati', [['Data', 'ID', 'Suma', 'Cont', 'Cine'], [zl(1, 20, 10), 'd1', 500, 'BT', 'Andrei']]);
+})();
+
+</script>
+<script>
+// google.script.run → funcțiile reale din Code.gs, rulate în pagină
+window.google = { script: { run: (function mk(ok, err) {
+  return new Proxy({}, { get: function (_, name) {
+    if (name === 'withSuccessHandler') return function (f) { return mk(f, err); };
+    if (name === 'withFailureHandler') return function (f) { return mk(ok, f); };
+    return function () {
+      var a = arguments;
+      setTimeout(function () {
+        try {
+          if (typeof window[name] !== 'function') throw new Error('Funcția „' + name + '” nu e disponibilă în demo.');
+          var r = window[name].apply(null, a);
+          ok && ok(r === undefined ? r : JSON.parse(JSON.stringify(r)));
+        } catch (e) { err && err(e); }
+      }, 120);
+    };
+  } });
+})(null, null) } };
+
+// „SMS” simulat de la BT: trece prin parserul și categorizarea reale, apoi arată notificarea pe care o primești pe iPhone
+(function () {
+  var COM = [['LIDL DISCOUNT', 34.9, 120], ['KAUFLAND', 40, 180], ['1MINUTE VICTORIEI', 9, 22], ['GLOVO', 45, 110], ['OMV 0123', 150, 280], ['CATENA 112', 15, 70], ['MAGAZIN NOU SRL', 20, 90]];
+  var p = function (n) { return String(n).padStart(2, '0'); };
   window.simuleazaSms = function () {
-    var c = COM[Math.floor(Math.random() * COM.length)], s = Math.round((c[1] + Math.random() * (c[2] - c[1])) * 100) / 100;
-    adaugaTx({ cont: 'BT', tip: 'Cheltuiala', suma: s, comerciant: c[0], categorie: '' }, 'Comun');
-    var b = document.getElementById('demoMsg');
-    b.textContent = 'SMS primit: plată ' + s.toLocaleString('ro-RO', { minimumFractionDigits: 2 }) + ' lei la ' + c[0] + '. A apărut singură în listă.';
+    var c = COM[Math.floor(Math.random() * COM.length)], s = (c[1] + Math.random() * (c[2] - c[1])).toFixed(2), d = new Date();
+    var ss = window.__SS, f = calculeazaSumar_(ss, lunaCurenta_(ss)), sold = Math.max(0, (f.soldBT || 500) - s).toFixed(2);
+    var txt = 'Tranz POS. Suma ' + s + ' RON. Card nr. ***1234, POPESCU ANDREI. ' + p(d.getDate()) + '.' + p(d.getMonth() + 1) + '.' + String(d.getFullYear()).slice(2) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()) + '. Suma disponibila: ' + sold + ' RON. Comerciant: ' + c[0] + ', RO,BUCURESTI, .';
+    var rez = proceseazaSms(txt, ss);
+    document.getElementById('demoMsg').textContent = '🔔 Notificare: ' + mesajSms_(ss, rez);
     if (typeof incarca === 'function') incarca();
   };
 })();
 
 </script>
 <script>
+  var VERSIUNE_APP = '2026-12-04.3';   // trebuie să fie identică cu VERSIUNE din Code.gs
   var CHEIE = 'demo';
   if (!CHEIE) { try { CHEIE = localStorage.getItem('bugetCheie') || ''; } catch (e) {} }
-  var filtru = '', contConstruit = false, seIncarca = false, toateCat = [], extins = false, D = null, lunaSel = null, txSel = null, txExtins = false, SET = null, tabSet = 'buget';
+  var filtru = '', contConstruit = false, reincarca = false, seIncarca = false, toateCat = [], extins = false, D = null, lunaSel = null, txSel = null, txExtins = false, SET = null, tabSet = 'buget';
   var LUNI = ['Ianuarie','Februarie','Martie','Aprilie','Mai','Iunie','Iulie','August','Septembrie','Octombrie','Noiembrie','Decembrie'];
 
   function $(id) { return document.getElementById(id); }
@@ -672,6 +2625,154 @@
       .sort(function (x, y) { return (y.c > 0) - (x.c > 0) || y.f - x.f || y.c - x.c; });
     randeazaCategorii(fTimp);
     randeazaTranzactii();
+    randeazaVerificare(d.verificare);
+    randeazaAvertismente(d);
+    randeazaFacturi(d, curenta);
+    randeazaRevizuit(d.revizuit);
+  }
+
+  function randeazaAvertismente(d) {
+    var h = '';
+    if (d.versiune && d.versiune !== VERSIUNE_APP) h += '<div class="avert"><b>Fișiere nepotrivite.</b> Scriptul are versiunea ' + esc(d.versiune) + ', aplicația ' + VERSIUNE_APP + '. Înlocuiește ambele fișiere (Code.gs și App) și fă Deploy → New version.</div>';
+    if (d.ultimulSms) {
+      var z = Math.floor((Date.now() - new Date(d.ultimulSms).getTime()) / 864e5);
+      if (z >= 3) h += '<div class="avert"><b>N-a mai venit niciun SMS de ' + z + ' zile.</b> Dacă ai plătit cu cardul BT între timp, verifică automatizarea din Shortcuts.</div>';
+    }
+    $('avert').innerHTML = h;
+  }
+
+  // Facturile lunii: categoriile fixe cu buget; plătite automat când cheltuielile din categorie ajung la buget
+  function randeazaFacturi(d, curenta) {
+    var el = $('facturi');
+    var f = (d.tabel || []).filter(function (r) { return r.tip === 'Fix' && nr(r.buget) > 0; });
+    if (!f.length || filtru) { el.hidden = true; return; }
+    el.hidden = false;
+    var platite = f.filter(function (r) { return nr(r.cheltuit) >= 0.9 * nr(r.buget); }).length;
+    var rest = f.reduce(function (s, r) { return s + Math.max(0, nr(r.buget) - nr(r.cheltuit)); }, 0);
+    var h = '<div class="cap" onclick="facturiDeschise=!facturiDeschise;randeazaFacturi(D,' + curenta + ')"><span class="et">Facturi și cheltuieli fixe ' + (curenta ? 'luna asta' : '') + '</span><span class="v">' + platite + ' din ' + f.length + ' plătite</span></div>';
+    if (facturiDeschise) h += f.map(function (r) {
+      var c = nr(r.cheltuit), b = nr(r.buget), st = c >= 0.9 * b ? ['ok', 'Plătită ' + lei(c, 0)] : c > 0 ? ['part', lei(c, 0) + ' din ' + lei(b, 0)] : ['nu', 'De plătit ' + lei(b, 0)];
+      return '<div class="factura"><span>' + esc(r.categorie) + '</span><span class="st ' + st[0] + '">' + st[1] + '</span></div>';
+    }).join('') + (rest > 0 ? '<div class="msg" style="text-align:left">Mai sunt de plătit aproximativ ' + lei(rest, 0) + ' lei.</div>' : '');
+    else if (rest > 0) h += '<div class="msg" style="text-align:left;margin-top:4px">Mai sunt de plătit aproximativ ' + lei(rest, 0) + ' lei. Atinge pentru detalii.</div>';
+    el.innerHTML = h;
+  }
+  var facturiDeschise = false;
+
+  function randeazaRevizuit(r) {
+    var el = $('revCard');
+    if (!r || !r.length || filtru) { el.hidden = true; return; }
+    el.hidden = false;
+    el.innerHTML = '<div class="cap" onclick="deschidePanou(\'revPanel\');randeazaRevLista()"><span class="et">De revizuit</span><span class="v" style="color:var(--warn)">' + r.length + (r.length === 1 ? ' tranzacție' : ' tranzacții') + ' →</span></div>';
+  }
+  function randeazaRevLista() {
+    var r = (D && D.revizuit) || [];
+    $('revLista').innerHTML = r.map(function (t, i) {
+      return '<div class="rev"><div class="t" onclick="deschideTxObj(D.revizuit[' + i + '])"><div class="com">' + esc(t.comerciant || t.categorie || '(fără nume)') + ' <span class="num" style="float:right">' + lei(t.suma) + '</span></div>' +
+        '<div class="cat2">' + esc(numeZi(t.iso) + ', ' + t.ora + ', ' + t.cont + ', ' + t.categorie) + '</div><div class="m">' + esc(t.motiv) + '</div></div>' +
+        '<button onclick="eInRegula(' + i + ')">E în regulă</button></div>';
+    }).join('') || '<div class="gol">Nimic de revizuit. ✓</div>';
+  }
+  function eInRegula(i) {
+    var t = D.revizuit[i]; if (!t) return;
+    run('marcheazaVerificat', CHEIE, { rand: t.rand, suma: t.suma, comerciant: t.comerciant || '', luna: lunaSel || '' }).then(function (d) { arata(d); randeazaRevLista(); },
+      function (e) { alertaScurta('Nu s-a salvat: ' + e.message); });
+  }
+
+  function deschidePanou(id) { $(id).classList.add('on'); }
+  function inchidePanou(id) { $(id).classList.remove('on'); incarca(); }
+
+  var toastTimer = null;
+  function alertaScurta(text, buton, actiune) {
+    var t = $('toast');
+    t.innerHTML = '<span>' + esc(text) + '</span>' + (buton ? '<button id="toastBtn">' + esc(buton) + '</button>' : '');
+    t.hidden = false;
+    if (buton) $('toastBtn').onclick = function () { t.hidden = true; actiune(); };
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.hidden = true; }, buton ? 12000 : 4000);
+  }
+
+  // ── Evoluție pe luni ──
+  var EVO = null, evoCat = '';
+  function deschideEvolutie() {
+    deschidePanou('evoPanel');
+    $('evoCont').innerHTML = '<div class="gol">Se încarcă…</div>';
+    run('getIstoric', CHEIE, 12).then(function (l) { EVO = l; randeazaEvolutie(); }, function (e) { $('evoCont').innerHTML = '<div class="gol">Nu s-a putut încărca: ' + esc(e.message) + '</div>'; });
+  }
+  function grafic(luni, serii) {
+    var W = 340, H = 170, p = 22, n = luni.length, max = 1;
+    serii.forEach(function (s) { s.v.forEach(function (x) { if (x > max) max = x; }); });
+    var bw = (W - p) / n, g = '';
+    luni.forEach(function (l, i) {
+      var x0 = p + i * bw;
+      serii.forEach(function (s, k) {
+        var h = (s.v[i] || 0) / max * (H - 30), w = (bw - 6) / serii.length;
+        g += '<rect x="' + (x0 + 3 + k * w).toFixed(1) + '" y="' + (H - 18 - h).toFixed(1) + '" width="' + Math.max(1, w - 1).toFixed(1) + '" height="' + h.toFixed(1) + '" rx="2" fill="' + s.c + '"><title>' + esc(s.n + ' ' + l + ': ' + lei(s.v[i], 0) + ' lei') + '</title></rect>';
+      });
+      g += '<text x="' + (x0 + bw / 2).toFixed(1) + '" y="' + (H - 4) + '" font-size="9" fill="var(--mute)" text-anchor="middle">' + LUNI[+l.slice(5, 7) - 1].slice(0, 3) + '</text>';
+    });
+    g += '<text x="0" y="10" font-size="9" fill="var(--mute)">' + lei(max, 0) + '</text><line x1="' + p + '" y1="' + (H - 18) + '" x2="' + W + '" y2="' + (H - 18) + '" stroke="var(--line)"/>';
+    return '<svg class="grafic" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Grafic pe luni">' + g + '</svg>' +
+      '<div class="small" style="display:flex;gap:14px;margin:4px 0 14px">' + serii.map(function (s) { return '<span><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:' + s.c + ';margin-right:4px"></span>' + esc(s.n) + '</span>'; }).join('') + '</div>';
+  }
+  function randeazaEvolutie() {
+    var l = EVO.filter(function (x, i) { return x.cheltuit || x.venit || i >= EVO.length - 3; });
+    if (!l.length) l = EVO.slice(-3);
+    var luni = l.map(function (x) { return x.luna; });
+    var cats = {};
+    l.forEach(function (x) { Object.keys(x.categorii).forEach(function (c) { cats[c] = (cats[c] || 0) + x.categorii[c]; }); });
+    var lc = Object.keys(cats).sort(function (a, b) { return cats[b] - cats[a]; });
+    var h = '<div class="card2" style="margin-top:0">' + grafic(luni, [{ n: 'Încasat', c: 'var(--bt)', v: l.map(function (x) { return x.venit; }) }, { n: 'Cheltuit', c: 'var(--tichete)', v: l.map(function (x) { return x.cheltuit; }) }]) +
+      '<table class="tabEvo"><tr><th>Luna</th><th>Încasat</th><th>Cheltuit</th><th>Diferență</th></tr>' + l.slice().reverse().map(function (x) {
+        var d = x.venit - x.cheltuit;
+        return '<tr><td>' + LUNI[+x.luna.slice(5, 7) - 1].slice(0, 3) + ' ' + x.luna.slice(2, 4) + '</td><td class="num">' + lei(x.venit, 0) + '</td><td class="num">' + lei(x.cheltuit, 0) + '</td><td class="num" style="color:' + (d >= 0 ? 'var(--bt)' : 'var(--over)') + '">' + (d > 0 ? '+' : '') + lei(d, 0) + '</td></tr>';
+      }).join('') + '</table></div>';
+    var ec = l.filter(function (x) { return x.economii !== null; });
+    if (ec.length > 1) h += '<h2>Economii la final de lună</h2><div class="card2" style="margin-top:0">' + grafic(ec.map(function (x) { return x.luna; }), [{ n: 'Economii și investiții', c: 'var(--bt)', v: ec.map(function (x) { return x.economii; }) }]) + '</div>';
+    if (lc.length) {
+      if (!evoCat || lc.indexOf(evoCat) < 0) evoCat = lc[0];
+      h += '<h2>Pe categorie</h2><div class="card2" style="margin-top:0"><select class="camp" style="margin:0 0 10px" onchange="evoCat=this.value;randeazaEvolutie()">' +
+        lc.map(function (c) { return '<option' + (c === evoCat ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('') + '</select>' +
+        grafic(luni, [{ n: evoCat, c: 'var(--tichete)', v: l.map(function (x) { return x.categorii[evoCat] || 0; }) }]) + '</div>';
+    }
+    $('evoCont').innerHTML = h;
+  }
+
+  // ── Verificare sistem (din Setări) ──
+  function verificaSistemUI() {
+    $('setCont').innerHTML = '<div class="gol">Verific…</div>';
+    [].forEach.call($('segSet').querySelectorAll('button'), function (b) { b.classList.remove('on'); });
+    tabSet = 'sistem';
+    run('verificaSistem', CHEIE).then(function (r) {
+      $('setCont').innerHTML = '<div class="lista">' + r.map(function (x) {
+        return '<div class="factura"><span>' + esc(x.text) + '</span><span class="st ' + (x.ok ? 'ok' : 'part') + '">' + (x.ok ? '✓' : '⚠') + '</span></div>';
+      }).join('') + '<div class="factura"><span>Versiunea aplicației: ' + VERSIUNE_APP + '</span><span class="st ok">✓</span></div></div>';
+    }, function (e) { $('setCont').innerHTML = '<div class="gol">Eroare: ' + esc(e.message) + '</div>'; });
+  }
+
+  function dtScurt(iso) { var d = new Date(iso); return d.toLocaleDateString('ro-RO', { day: 'numeric', month: 'short' }) + ', ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
+  function randeazaVerificare(v) {
+    var el = $('verif');
+    if (!v || filtru || !v.verificate) { el.hidden = true; return; }
+    el.hidden = false;
+    if (!v.goluri.length) { el.className = 'verif ok'; el.textContent = '✓ Soldul BT din SMS-uri se potrivește cu tranzacțiile din aplicație.'; return; }
+    el.className = 'verif alert';
+    el.innerHTML = '<div style="font-weight:600;margin-bottom:4px">Posibil lipsesc tranzacții BT</div>' + v.goluri.map(function (g, i) {
+      var iese = g.diferenta < 0;
+      return '<div class="gol1">' + (iese ? 'Au ieșit' : 'Au intrat') + ' <b class="num">' + lei(Math.abs(g.diferenta)) + ' lei</b> neînregistrați între ' +
+        esc(g.dupaCom || '') + ' (' + dtScurt(g.dupa) + ') și ' + esc(g.inainteCom || '') + ' (' + dtScurt(g.inainte) + ').' +
+        '<br><button onclick="completeazaLipsa(' + i + ')">Adaugă tranzacția lipsă</button></div>';
+    }).join('') + '<div class="msg" style="text-align:left">Caută în BT Pay ce s-a plătit în intervalul ăsta. Diferențele mici pot veni și din comisioane sau conversii valutare.</div>';
+  }
+  function completeazaLipsa(i) {
+    var g = D.verificare.goluri[i]; if (!g) return;
+    deschide('foaieAdd');
+    var tip = g.diferenta < 0 ? 'Cheltuiala' : 'Venit';
+    [].forEach.call($('segTip').querySelectorAll('button'), function (b) { b.classList.toggle('on', b.getAttribute('data-v') === tip); });
+    [].forEach.call($('segCont').querySelectorAll('button'), function (b) { b.classList.toggle('on', b.getAttribute('data-v') === 'BT'); });
+    $('suma').value = lei(Math.abs(g.diferenta), 2).replace(/\./g, '');
+    var d = new Date(new Date(g.dupa).getTime() + 60000);
+    $('dataTx').value = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') + 'T' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    $('com').focus();
   }
 
   function randeazaEconomii(e, curenta) {
@@ -737,6 +2838,7 @@
         '<div class="suma num' + (s > 0 ? ' in' : '') + '">' + (s > 0 ? '+' : '') + esc(lei(s)) + '</div></button>';
     });
     if (html) html += '</div>';
+    html += '<button class="maiMult" onclick="deschideImport()">Importă extras BT sau Up (PDF)</button>';
     if (toate.length > 25) html += '<button class="maiMult" onclick="txExtins=!txExtins;randeazaTranzactii()">' + (txExtins ? 'Arată mai puține' : 'Toate tranzacțiile din lună (' + toate.length + ')') + '</button>';
     $('ultimele').innerHTML = html || '<div class="gol">Nicio tranzacție în luna asta. Plătește cu cardul BT sau apasă „Adaugă”.</div>';
   }
@@ -754,15 +2856,17 @@
   // ── Încărcare & luni ──
   function incarca() {
     if (!CHEIE) { $('login').style.display = 'block'; return; }
-    if (seIncarca) return;
-    seIncarca = true; $('btnRef').classList.add('spin');
-    run('getSumar', CHEIE, lunaSel || '').then(function (d) {
+    if (seIncarca) { reincarca = true; return; }
+    seIncarca = true; reincarca = false; $('btnRef').classList.add('spin');
+    var cerut = lunaSel || '';
+    run('getSumar', CHEIE, cerut).then(function (d) {
       seIncarca = false; $('btnRef').classList.remove('spin');
+      if (reincarca || cerut !== (lunaSel || '')) { reincarca = false; return incarca(); }
       arata(d);
       var o = new Date();
       $('actualizat').textContent = 'Actualizat la ' + String(o.getHours()).padStart(2, '0') + ':' + String(o.getMinutes()).padStart(2, '0');
     }, function (e) {
-      seIncarca = false; $('btnRef').classList.remove('spin');
+      seIncarca = false; reincarca = false; $('btnRef').classList.remove('spin');
       if (/cheie/i.test(e.message)) { $('login').style.display = 'block'; $('app').hidden = true; $('fab').hidden = true; $('loginMsg').textContent = 'Cheia nu e corectă. Verifică foaia Config.'; }
       else { $('actualizat').textContent = 'Nu s-a putut actualiza. Verifică internetul și apasă ↻.'; }
     });
@@ -796,7 +2900,7 @@
   seg('segCont'); seg('segTip', function () { if (!$('boxEcon').hidden) arataEcon(); });
 
   var foaieDeschisa = null;
-  function esteDeschis() { return !!foaieDeschisa || $('setari').classList.contains('on') || $('datorii').classList.contains('on'); }
+  function esteDeschis() { return !!foaieDeschisa || ['setari', 'datorii', 'importPanel', 'revPanel', 'evoPanel'].some(function (id) { return $(id).classList.contains('on'); }); }
   function deschide(id) {
     foaieDeschisa = id; $(id).classList.add('on'); $('fundal').classList.add('on');
     if (id === 'foaieAdd') { $('addMsg').textContent = ''; setTimeout(function () { $('suma').focus(); }, 250); }
@@ -823,36 +2927,126 @@
 
   function adauga() {
     var o = { cont: valSeg('segCont'), tip: valSeg('segTip'), suma: $('suma').value, comerciant: $('com').value, categorie: $('cat').value,
-      contEconomii: $('cat').value === 'Economii' ? $('contEc').value : '' };
+      contEconomii: $('cat').value === 'Economii' ? $('contEc').value : '', data: $('dataTx').value };
     if (!o.suma) { $('addMsg').textContent = 'Scrie suma.'; return; }
     $('btnAdd').disabled = true; $('addMsg').textContent = 'Se salvează…';
     run('adaugaManual', CHEIE, o).then(function (d) {
       $('btnAdd').disabled = false; $('addMsg').textContent = 'Salvat: ' + o.suma + ' lei, ' + o.cont;
-      $('suma').value = ''; $('com').value = ''; $('cat').value = ''; $('boxEcon').hidden = true;
+      $('suma').value = ''; $('com').value = ''; $('cat').value = ''; $('dataTx').value = ''; $('boxEcon').hidden = true;
       lunaSel = null; arata(d);
       setTimeout(inchide, 700);
     }, function (e) { $('btnAdd').disabled = false; $('addMsg').textContent = 'Nu s-a salvat: ' + e.message; });
   }
 
   // ── Editare tranzacție ──
-  function deschideTx(i) {
-    var t = (D.tranzactii || [])[i]; if (!t) return;
+  function deschideTx(i) { var t = (D.tranzactii || [])[i]; if (t) deschideTxObj(t); }
+  function localInput(iso) { var d = new Date(iso), p = function (n) { return String(n).padStart(2, '0'); }; return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + 'T' + p(d.getHours()) + ':' + p(d.getMinutes()); }
+  function deschideTxObj(t) {
+    if (!t) return;
     txSel = t;
+    $('edBox').hidden = true; $('splitBox').hidden = true;
+    $('edCom').value = t.comerciant || '';
+    $('txNota').value = notaCurata(t.nota);
+    $('edSuma').value = lei(Math.abs(nr(t.suma) || 0), 2).replace(/\./g, '');
+    $('edData').value = localInput(t.iso);
+    $('edCont').innerHTML = ((D && D.conturi) || []).map(function (c) { return '<option' + (c === t.cont ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('');
     $('txCom').textContent = t.comerciant || '(fără nume)';
     $('txSuma').textContent = lei(t.suma) + ' lei';
     $('txDet').textContent = numeZi(t.iso) + ', ' + t.ora + ', ' + t.cont + (t.tip === 'Respinsa' ? ', respinsă' : '');
     $('txCat').innerHTML = (D.categorii || []).map(function (c) { return '<option' + (c === t.categorie ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('');
     if ((D.categorii || []).indexOf(t.categorie) < 0) $('txCat').insertAdjacentHTML('afterbegin', '<option selected>' + esc(t.categorie) + '</option>');
     [].forEach.call($('segCine').querySelectorAll('button'), function (b) { b.classList.toggle('on', b.getAttribute('data-v') === (t.cine || 'Comun')); });
+    var intra = (nr(t.suma) || 0) > 0, legat = /^Legat:/.test(t.nota || '');
+    $('txLeg').hidden = legat;
+    $('txLeg').innerHTML = '<option value="">O cheltuială / un venit obișnuit</option>' + (intra
+      ? '<option value="imprumutPrimit">Împrumut primit (o datorie de-a mea)</option><option value="primescInapoi">Bani dați înapoi de cineva care îmi datora</option><option value="economii">Retragere din economii</option>'
+      : '<option value="returnezEu">Returnez o datorie de-a mea</option><option value="imprumutDat">Împrumut dat cuiva</option><option value="economii">Depunere în economii</option>');
+    $('legBox').innerHTML = legat ? '<div class="msg" style="text-align:left">✓ ' + esc(t.nota) + '</div>' : '';
     $('txReg').checked = false;
     $('txReg').parentNode.style.display = t.comerciant ? '' : 'none';
     $('txRegTxt').textContent = 'Pune mereu „' + (t.comerciant || '') + '” în categoria asta';
+    $('txCat').disabled = false; $('txReg').parentNode.style.opacity = 1;
     $('btnDel').classList.remove('confirma'); $('btnDel').textContent = 'Șterge tranzacția';
     $('txMsg').textContent = '';
+    if ($('revPanel').classList.contains('on')) $('revPanel').classList.remove('on');
     deschide('foaieTx');
   }
+  function notaCurata(n) { return String(n || '').replace(/\s*\[verificat\]/g, '').trim(); }
+  function comutaEd() { $('edBox').hidden = !$('edBox').hidden; $('splitBox').hidden = true; }
+  function comutaSplit() {
+    $('splitBox').hidden = !$('splitBox').hidden; $('edBox').hidden = true;
+    if (!$('splitBox').hidden) { $('splitParti').innerHTML = ''; adaugaParte(Math.abs(nr(txSel.suma) || 0), txSel.categorie); adaugaParte(0, ''); }
+  }
+  function adaugaParte(suma, cat) {
+    var opt = ((D && D.categorii) || []).map(function (c) { return '<option' + (c === cat ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('');
+    $('splitParti').insertAdjacentHTML('beforeend', '<div class="partSplit"><input type="text" inputmode="decimal" value="' + (suma ? lei(suma, 2).replace(/\./g, '') : '') + '" placeholder="0" oninput="restSplit()"><select>' + opt + '</select></div>');
+    restSplit();
+  }
+  function partiSplit() { return [].map.call($('splitParti').querySelectorAll('.partSplit'), function (el) { return { suma: parseLei(el.querySelector('input').value), categorie: el.querySelector('select').value }; }); }
+  function restSplit() {
+    var tot = Math.abs(nr(txSel.suma) || 0), s = partiSplit().reduce(function (a, p) { return a + p.suma; }, 0), r = Math.round((tot - s) * 100) / 100;
+    $('splitRest').textContent = Math.abs(r) < 0.01 ? '✓ Părțile adună exact ' + lei(tot) + ' lei.' : (r > 0 ? 'Mai ai de împărțit ' + lei(r) + ' lei.' : 'Ai depășit cu ' + lei(-r) + ' lei.');
+    $('btnSplit').disabled = Math.abs(r) >= 0.01;
+  }
+  function salveazaSplit() {
+    var parti = partiSplit().filter(function (p) { return p.suma > 0; });
+    if (parti.length < 2) { $('splitRest').textContent = 'Pune cel puțin două părți.'; return; }
+    $('btnSplit').disabled = true; $('txMsg').textContent = 'Se salvează…';
+    run('imparteTranzactie', CHEIE, { rand: txSel.rand, suma: txSel.suma, comerciant: txSel.comerciant || '', parti: parti, luna: lunaSel || '' }).then(function (d) {
+      arata(d); $('txMsg').textContent = 'Împărțită.'; setTimeout(inchide, 600);
+    }, function (e) { $('btnSplit').disabled = false; $('txMsg').textContent = 'Nu s-a salvat: ' + e.message; });
+  }
+  function arataLeg() {
+    var v = $('txLeg').value, box = $('legBox'), dt = (D && D.datorii && D.datorii.toate) || [];
+    $('txCat').disabled = !!v; $('txReg').parentNode.style.opacity = v ? .4 : 1;
+    if (!v) { box.innerHTML = ''; return; }
+    if (v === 'economii') {
+      var ec = (D.economii && D.economii.conturi) || [];
+      box.innerHTML = ec.length ? '<select id="legEc" class="camp">' + ec.map(function (c) { return '<option>' + esc(c.cont) + '</option>'; }).join('') + '</select>' +
+        '<div class="msg" style="text-align:left">' + ((nr(txSel.suma) || 0) > 0 ? 'Contul ales scade' : 'Contul ales crește') + ' cu ' + lei(Math.abs(nr(txSel.suma))) + ' lei.</div>'
+        : '<div class="msg" style="text-align:left">Nu ai conturi de economii. Adaugă-le din ⚙︎ Setări → Economii.</div>';
+      return;
+    }
+    var dir = (v === 'imprumutPrimit' || v === 'returnezEu') ? 'Datorez' : 'Îmi datorează';
+    var creste = (v === 'imprumutPrimit' || v === 'imprumutDat');
+    var lista = dt.filter(function (d) { return d.directie === dir && (creste || d.status !== 'Achitată'); });
+    var opt = lista.map(function (d) { return '<option value="' + esc(d.id) + '">' + esc(d.persoana) + (d.status === 'Achitată' ? ' (achitată, se redeschide)' : ', mai are ' + lei(d.rest, 0) + ' lei') + '</option>'; }).join('');
+    if (creste) opt += '<option value="__nou">Persoană nouă…</option>';
+    if (!opt) { box.innerHTML = '<div class="msg" style="text-align:left">Nu ai nicio datorie în sensul ăsta. Adaug-o întâi din Datorii.</div>'; return; }
+    box.innerHTML = '<select id="legDat" class="camp" onchange="$(\'legNou\').hidden = this.value !== \'__nou\'">' + opt + '</select>' +
+      '<div id="legNou"' + (lista.length ? ' hidden' : '') + '><input id="legPers" class="camp" type="text" placeholder="' + (dir === 'Datorez' ? 'De la cine?' : 'Cui?') + '">' +
+      '<label class="lblCine" for="legScad">Când trebuie dați înapoi (opțional)</label><input id="legScad" class="camp" type="date" style="margin-top:0"></div>' +
+      '<div class="msg" style="text-align:left">' + (creste ? 'Suma se adaugă la datorie.' : 'Suma se scade din datorie.') + ' Tranzacția rămâne una singură și nu se numără ca ' + ((nr(txSel.suma) || 0) > 0 ? 'venit' : 'cheltuială') + '.</div>';
+  }
+
   function salveazaTx() {
+    var leg = $('txLeg').hidden ? '' : $('txLeg').value;
+    if (leg) {
+      var cine = $('segCine').querySelector('.on') ? $('segCine').querySelector('.on').getAttribute('data-v') : '';
+      var o = { rand: txSel.rand, suma: txSel.suma, comerciant: txSel.comerciant || '', luna: lunaSel || '', cine: cine, ce: leg };
+      if (leg === 'economii') { if (!$('legEc')) return; o.contEconomii = $('legEc').value; }
+      else {
+        if (!$('legDat')) return;
+        if ($('legDat').value === '__nou') { o.persoana = $('legPers').value; o.scadenta = $('legScad').value; }
+        else o.idDatorie = $('legDat').value;
+      }
+      $('btnTx').disabled = true; $('txMsg').textContent = 'Se salvează…';
+      run('alocaTranzactie', CHEIE, o).then(function (d) {
+        $('btnTx').disabled = false; arata(d); DAT = null; $('txMsg').textContent = 'Legată.'; setTimeout(inchide, 600);
+      }, function (e) { $('btnTx').disabled = false; $('txMsg').textContent = 'Nu s-a salvat: ' + e.message; });
+      return;
+    }
     var o = { rand: txSel.rand, suma: txSel.suma, comerciant: txSel.comerciant || '', categorie: $('txCat').value, cine: $('segCine').querySelector('.on') ? $('segCine').querySelector('.on').getAttribute('data-v') : '', regula: $('txReg').checked, luna: lunaSel || '' };
+    if (!$('edBox').hidden) {
+      var nou = {}, s = parseLei($('edSuma').value);
+      if ($('edCom').value.trim() !== (txSel.comerciant || '')) nou.comerciant = $('edCom').value.trim();
+      if (s > 0 && Math.abs(s - Math.abs(nr(txSel.suma) || 0)) > 0.001) nou.suma = s;
+      if ($('edData').value && $('edData').value !== localInput(txSel.iso)) nou.data = $('edData').value;
+      if ($('edCont').value && $('edCont').value !== txSel.cont) nou.cont = $('edCont').value;
+      o.nou = nou;
+    }
+    if ($('txNota').value.trim() !== notaCurata(txSel.nota)) { o.nou = o.nou || {}; o.nou.nota = $('txNota').value.trim(); }
+    if (o.nou && !Object.keys(o.nou).length) delete o.nou;
     $('btnTx').disabled = true; $('txMsg').textContent = 'Se salvează…';
     run('editeazaTranzactie', CHEIE, o).then(function (d) {
       $('btnTx').disabled = false; arata(d); $('txMsg').textContent = o.regula ? 'Salvat. De acum se aplică regula nouă.' : 'Salvat.';
@@ -864,12 +3058,285 @@
     if (!b.classList.contains('confirma')) { b.classList.add('confirma'); b.textContent = 'Apasă din nou ca să ștergi definitiv'; return; }
     b.disabled = true; $('txMsg').textContent = 'Se șterge…';
     run('stergeTranzactie', CHEIE, { rand: txSel.rand, suma: txSel.suma, comerciant: txSel.comerciant || '', luna: lunaSel || '' }).then(function (d) {
-      b.disabled = false; arata(d); $('txMsg').textContent = 'Șters.'; setTimeout(inchide, 500);
+      b.disabled = false; arata(d); $('txMsg').textContent = 'Șters.'; setTimeout(inchide, 400);
+      alertaScurta('Tranzacție ștearsă.', 'Anulează', function () {
+        run('anuleazaStergerea', CHEIE, lunaSel || '').then(function (d2) { arata(d2); alertaScurta('Tranzacția a fost pusă înapoi.'); }, function (e) { alertaScurta(e.message); });
+      });
     }, function (e) { b.disabled = false; $('txMsg').textContent = 'Nu s-a șters: ' + e.message; });
   }
 
+// ───────────── Citire extras de cont Banca Transilvania (PDF → tranzacții) ─────────────
+// items: [{page, str, x, top, w}] – textul din PDF cu poziții (top = distanța de la marginea de sus)
+function parseExtrasBT(items) {
+  var AM = /^-?\d{1,3}(,\d{3})*\.\d{2}$/;
+  var DATA = /^(\d{2})\/(\d{2})\/(\d{4})\b\s*(.*)$/;
+  var num = function (s) { return parseFloat(String(s).replace(/,/g, '')); };
+
+  // coloanele Debit / Credit (marginea din dreapta a antetului), pe fiecare pagină
+  var col = {}, ultimCol = null;
+  items.forEach(function (it) {
+    var s = String(it.str).trim();
+    if ((s === 'Debit' || s === 'Credit') && !(col[it.page] && col[it.page][s])) {
+      col[it.page] = col[it.page] || {};
+      col[it.page][s] = it.x + it.w;
+    }
+  });
+
+  // rânduri: grupăm după pagină și poziția verticală
+  var dupaPagina = {};
+  items.forEach(function (it) { if (String(it.str).trim()) (dupaPagina[it.page] = dupaPagina[it.page] || []).push(it); });
+  var linii = [];
+  Object.keys(dupaPagina).map(Number).sort(function (a, b) { return a - b; }).forEach(function (p) {
+    var c = col[p] && col[p].Debit && col[p].Credit ? col[p] : ultimCol;
+    if (col[p] && col[p].Debit && col[p].Credit) ultimCol = col[p];
+    var arr = dupaPagina[p].slice().sort(function (a, b) { return a.top - b.top || a.x - b.x; });
+    var cur = null;
+    arr.forEach(function (it) {
+      if (!cur || Math.abs(it.top - cur.top) > 3) { cur = { page: p, top: it.top, items: [], col: c }; linii.push(cur); }
+      cur.items.push(it);
+    });
+  });
+
+  var dataStart = '', dataSfarsit = '', soldInitial = null, soldFinal = null, disponibil = null, rows = [], blocate = [];
+  var tx = null, dataPost = null, inTabel = false, stare = 'tabel', blocat = null, astept = '';
+  linii.forEach(function (l) {
+    l.items.sort(function (a, b) { return a.x - b.x; });
+    var sume = [], text = [];
+    l.items.forEach(function (it) {
+      var s = String(it.str).trim();
+      // pdf.js poate lipi mai multe cuvinte într-un singur element; suma e de obicei separată
+      if (AM.test(s) && l.col && it.x + it.w > l.col.Debit - 70) {
+        var dreapta = it.x + it.w;
+        sume.push({ v: num(s), c: Math.abs(dreapta - l.col.Credit) < Math.abs(dreapta - l.col.Debit) ? 'C' : 'D' });
+      } else text.push(s);
+    });
+    var t = text.join(' ').replace(/\s+/g, ' ').trim();
+
+    // un fișier poate conține mai multe extrase (ex. extrase zilnice): perioada = primul început … ultimul sfârșit
+    var mp = t.match(/din (\d{2}\/\d{2}\/\d{4})(?: - (\d{2}\/\d{2}\/\d{4}))?/);
+    if (mp && /EXTRAS CONT|Numarul/.test(t)) { if (!dataStart) dataStart = mp[1]; dataSfarsit = mp[2] || mp[1]; }
+
+    if (/^Data Descriere/.test(t)) { inTabel = true; stare = 'tabel'; return; }
+    if (/^BANCA TRANSILVANIA S\.A\./.test(t)) { inTabel = false; return; }
+    if (!inTabel) return;
+
+    // după soldul final: doar sumele blocate și totalul disponibil, fără tranzacții noi
+    if (stare !== 'tabel') {
+      if (/^SUME BLOCATE/.test(t)) { stare = 'blocate'; return; }
+      if (/^TOTAL DISPONIBIL/.test(t)) { stare = 'final'; blocat = null; astept = 'disponibil'; if (sume[0]) { disponibil = sume[0].v; astept = ''; } return; }
+      if (astept === 'disponibil' && sume[0] && !t) { disponibil = sume[0].v; astept = ''; return; }
+      if (stare === 'blocate') {
+        var mb = t.match(/^-\s*([\d,]+\.\d{2})\s*RON\s+aferenta tranzactiei\s*(.*)$/i);
+        if (mb) { blocat = { suma: -num(mb[1]), desc: [mb[2]] }; blocate.push(blocat); }
+        else if (blocat && t && !/^La data curenta/.test(t)) blocat.desc.push(t);
+      }
+      return;
+    }
+
+    var md = t.match(DATA);
+    if (md) { dataPost = md[3] + '-' + md[2] + '-' + md[1]; t = md[4]; }
+
+    if (/^SOLD ANTERIOR/.test(t)) { if (sume[0] && soldInitial === null) soldInitial = sume[0].v; tx = null; return; }
+    if (/^SOLD FINAL CONT/.test(t)) { if (sume[0]) soldFinal = sume[0].v; tx = null; stare = 'dupa'; return; }
+    if (/^(RULAJ|SOLD FINAL ZI|TOTAL DISPONIBIL)/.test(t)) { tx = null; return; }
+
+    if (sume.length === 1 && t) {
+      tx = { dataPost: dataPost, tipBanca: t, suma: sume[0].c === 'C' ? sume[0].v : -sume[0].v, desc: [] };
+      rows.push(tx);
+    } else if (tx && t && !/^REF:/.test(t)) {
+      tx.desc.push(t);
+    }
+  });
+  var perioada = dataStart ? (dataStart === dataSfarsit ? dataStart : dataStart + ' - ' + dataSfarsit) : '';
+
+  rows = rows.map(function (r) {
+    var d = r.desc.join(' ').replace(/\s+/g, ' ').trim();
+    // data reală a tranzacției (din descriere, la plățile cu cardul), altfel data înregistrării
+    var data = r.dataPost, m = d.match(/\b(\d{2})\/(\d{2})\/(\d{4})\b/);
+    if (m && /POS|EPOS|UNKNOWN|Transfer bani/i.test(r.tipBanca + ' ' + d.slice(0, 12))) {
+      var cand = m[3] + '-' + m[2] + '-' + m[1];
+      var dif = (new Date(r.dataPost) - new Date(cand)) / 864e5;
+      if (dif >= 0 && dif <= 10) data = cand;
+    }
+    var rrn = (d.match(/RRN:?\s*(\d{6,})/) || [])[1] || '';
+    return { data: data, dataPost: r.dataPost, suma: Math.round(r.suma * 100) / 100, tipBanca: r.tipBanca,
+      comerciant: comerciantDinExtras(r.tipBanca, d, r.suma), descriere: d.slice(0, 220), rrn: rrn };
+  });
+  var sumaDecontate = rows.reduce(function (s, r) { return s + r.suma; }, 0);
+
+  // sume blocate (plăți autorizate, încă nedecontate): o singură dată per RRN și doar dacă nu apar deja decontate
+  var vazute = {};
+  rows.forEach(function (r) { if (r.rrn) vazute[r.rrn] = true; });
+  blocate.forEach(function (b) {
+    var d = b.desc.join(' ').replace(/\s+/g, ' ').trim();
+    var rrn = (d.match(/RRN:?\s*(\d{6,})/) || [])[1] || '';
+    if (rrn && vazute[rrn]) return;
+    if (rrn) vazute[rrn] = true;
+    var m = d.match(/\b(\d{2})\/(\d{2})\/(\d{4})\b/);
+    rows.push({ data: m ? m[3] + '-' + m[2] + '-' + m[1] : '', dataPost: '', suma: Math.round(b.suma * 100) / 100, tipBanca: 'Sumă blocată (plată în curs)',
+      comerciant: comerciantDinExtras('POS', d, b.suma), descriere: d.slice(0, 220), rrn: rrn, blocata: true });
+  });
+  return { perioada: perioada, soldInitial: soldInitial, soldFinal: soldFinal, disponibil: disponibil, sumaDecontate: sumaDecontate, rows: rows };
+}
+
+function comerciantDinExtras(tip, d, suma) {
+  var m, c = '';
+  if (/P2P/i.test(tip) && (m = d.match(/din card (.+?) catre (.+?)(?: reprezentand|;|$)/i))) c = suma > 0 ? m[1] : m[2];
+  else if ((m = d.match(/TID[: ]?\s*\S+\s+(.+?)\s+(?:[A-Z]{2,3}\s+)?\d{8}\b/))) c = m[1];
+  else if ((m = d.match(/MID\s+\S+\s+(.+?)\s+(?:\d{6,}\s+)?(?:RO|ROM)\b/))) c = m[1];
+  else if (d.indexOf(';') > -1) {
+    var p = d.split(';').map(function (x) { return x.replace(/^\/ROC\//, '').trim(); }).filter(Boolean);
+    var iban = -1;
+    for (var i = 0; i < p.length; i++) if (/^RO\d{2}[A-Z]{4}/.test(p[i])) { iban = i; break; }
+    if (iban > 0) c = p[iban - 1];
+    else if (/Pentru creditul/i.test(d)) c = (p[1] || p[0]).replace(/^Pentru creditul:\s*/i, '');
+    else c = p[1] || p[0];
+  }
+  c = String(c || '').replace(/\s+valoare.*$/i, '').replace(/\s+/g, ' ').trim();
+  if (!c || /^[\d\s+]+$/.test(c)) c = tip;
+  return c.slice(0, 50);
+}
+
+
+// ───────────── Extras Up Romania (tichete de masă) ─────────────
+function parseExtrasUp(items) {
+  var arr = items.filter(function (it) { return String(it.str).trim(); }).sort(function (a, b) { return a.page - b.page || a.top - b.top || a.x - b.x; });
+  var grupuri = [], cur = null;
+  arr.forEach(function (it) {
+    if (!cur || it.page !== cur.page || Math.abs(it.top - cur.top) > 3) { cur = { page: it.page, top: it.top, items: [] }; grupuri.push(cur); }
+    cur.items.push(it);
+  });
+  var text = grupuri.map(function (g) { return g.items.sort(function (a, b) { return a.x - b.x; }).map(function (i) { return String(i.str).trim(); }).join(' ').replace(/\s+/g, ' '); });
+  var nr = function (s) { return parseFloat(String(s).replace(/\./g, '').replace(',', '.')); };
+  var titular = '', perioada = '', soldInitial = null, soldFinal = null, rows = [];
+  text.forEach(function (t, i) {
+    var m;
+    if ((m = t.match(/Nume:\s*(.+?)(?:\s+Emitent:|$)/))) titular = m[1].trim();
+    if ((m = t.match(/Perioada:\s*(\d{2}\.\d{2}\.\d{4})\s*-\s*(\d{2}\.\d{2}\.\d{4})/))) perioada = m[1] + ' - ' + m[2];
+    if (/^Sold initial/.test(t) && text[i + 1]) {
+      var v = text[i + 1].match(/-?[\d.]+,\d{2}/g);
+      if (v && v.length >= 4) { soldInitial = nr(v[0]); soldFinal = nr(v[3]); }
+    }
+    if ((m = t.match(/^\d+\s+(\d{2})\.(\d{2})\.(\d{4})\s+([+-]?[\d.]+,\d{2})\s*lei\s+(\S+)\s*(.*)$/))) {
+      var tip = m[5], rest = m[6].replace(/\s+\d{6,}$/, '').trim();
+      var suma = nr(m[4]);
+      rows.push({ data: m[3] + '-' + m[2] + '-' + m[1], suma: Math.round(suma * 100) / 100, tipBanca: tip,
+        comerciant: (/Alimentare/i.test(tip) ? 'Alimentare tichete' + (rest ? ' – ' + rest : '') : rest || tip).slice(0, 50), descriere: t.slice(0, 200) });
+    }
+  });
+  return { tip: 'up', titular: titular, perioada: perioada, soldInitial: soldInitial, soldFinal: soldFinal, rows: rows };
+}
+
+/** Recunoaște tipul extrasului după text */
+function parseExtras(items) {
+  var tot = items.slice(0, 400).map(function (i) { return i.str; }).join(' ');
+  if (/Up Romania|Tichete de masa/i.test(tot)) return parseExtrasUp(items);
+  var r = parseExtrasBT(items); r.tip = 'bt'; return r;
+}
+
+  // ── Import extras ──
+  var IMP = null, arataVechi = false;
+  function contDinTitular(t) {
+    var u = String(t || '').toUpperCase(), p = (D && D.persoane) || [];
+    for (var i = 0; i < p.length; i++) if (u.indexOf(p[i].toUpperCase()) > -1) return 'Up ' + p[i];
+    return 'Up ' + ((D && D.eu) || '');
+  }
+  function sfarsitPerioada(per) { var m = String(per || '').match(/(\d{2})[.\/](\d{2})[.\/](\d{4})\s*$/); return m ? m[3] + '-' + m[2] + '-' + m[1] : ''; }
+  function previzualizeaza(ex, cont) {
+    $('impCont').innerHTML = '<div class="gol">Compar cu tranzacțiile din aplicație…</div>';
+    return run('previzualizeazaImport', CHEIE, ex.rows, cont).then(function (pv) { IMP = { ex: ex, pv: pv, cont: cont }; randeazaImport(); });
+  }
+  function schimbaContImport(c) { previzualizeaza(IMP.ex, c).catch(function (e) { $('impCont').innerHTML = '<div class="gol" style="color:var(--over)">' + esc(e.message) + '</div>'; }); }
+  function deschideImport() { $('importPanel').classList.add('on'); }
+  function inchideImport() { $('importPanel').classList.remove('on'); IMP = null; arataVechi = false; $('impCont').innerHTML = ''; $('fisierExtras').value = ''; incarca(); }
+  function incarcaPdfJs() {
+    return new Promise(function (ok, err) {
+      if (window.pdfjsLib) return ok(window.pdfjsLib);
+      var sc = document.createElement('script');
+      sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+      sc.onload = function () { pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'; ok(pdfjsLib); };
+      sc.onerror = function () { err(new Error('Nu s-a putut încărca cititorul de PDF. Verifică internetul.')); };
+      document.head.appendChild(sc);
+    });
+  }
+  function citesteExtras(f) {
+    if (!f) return;
+    var box = $('impCont');
+    box.innerHTML = '<div class="gol">Citesc extrasul…</div>';
+    incarcaPdfJs().then(function (lib) {
+      return f.arrayBuffer().then(function (buf) { return lib.getDocument({ data: buf }).promise; });
+    }).then(function (pdf) {
+      var pagini = [];
+      for (var i = 1; i <= pdf.numPages; i++) pagini.push(pdf.getPage(i).then(function (pg) {
+        var vp = pg.getViewport({ scale: 1 });
+        return pg.getTextContent().then(function (tc) {
+          return tc.items.map(function (it) { return { page: pg.pageNumber, str: it.str, x: it.transform[4], top: vp.height - it.transform[5], w: it.width }; });
+        });
+      }));
+      return Promise.all(pagini);
+    }).then(function (p) {
+      var ex = parseExtras([].concat.apply([], p));
+      if (!ex.rows.length) throw new Error('Nu am găsit tranzacții. E un extras BT sau Up, în format PDF?');
+      var suma = ex.rows.filter(function (r) { return !r.blocata; }).reduce(function (s, r) { return s + r.suma; }, 0);
+      ex.ok = ex.soldInitial !== null && ex.soldFinal !== null && Math.abs(ex.soldInitial + suma - ex.soldFinal) < 0.02;
+      return previzualizeaza(ex, ex.tip === 'up' ? contDinTitular(ex.titular) : 'BT');
+    }).catch(function (e) { box.innerHTML = '<div class="gol" style="color:var(--over)">' + esc(e.message || e) + '</div>'; });
+  }
+  function randImp(r, i, bifat) {
+    var d = new Date(r.data + 'T12:00:00');
+    return '<label class="impRand"><input type="checkbox" data-i="' + i + '"' + (bifat ? ' checked' : '') + ' onchange="numaraImport()">' +
+      '<span class="t"><div class="c1">' + esc(r.comerciant) + '</div><div class="c2">' + d.toLocaleDateString('ro-RO', { day: 'numeric', month: 'short' }) + ', ' + esc(r.tip === 'Transfer' ? 'transfer între conturile tale' : r.categorie) +
+      (r.blocata ? ', <span style="color:var(--warn)">plată în curs (sumă blocată)</span>' : '') + '</div></span>' +
+      '<span class="s num" style="color:' + (r.suma > 0 ? 'var(--bt)' : 'var(--ink)') + '">' + (r.suma > 0 ? '+' : '') + lei(r.suma) + '</span></label>';
+  }
+  function randeazaImport() {
+    var ex = IMP.ex, rows = IMP.pv.rows;
+    var noi = [], vechi = [], exist = 0;
+    rows.forEach(function (r, i) { if (r.status === 'nou') noi.push(i); else if (r.status === 'inainte') vechi.push(i); else exist++; });
+    var h = '<div class="bilant">' + (ex.tip === 'up'
+        ? '<div><span>Card</span><select class="camp" style="width:auto;margin:0;padding:6px 8px;font-size:15px" onchange="schimbaContImport(this.value)">' +
+          ((D && D.conturi) || []).filter(function (c) { return c.indexOf('Up') === 0; }).map(function (c) { return '<option' + (c === IMP.cont ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('') + '</select></div>'
+        : '<div><span>Cont</span><span>BT</span></div>') +
+      '<div><span>Perioada</span><span>' + esc(ex.perioada || '–') + '</span></div>' +
+      '<div><span>Tranzacții în extras</span><span class="num">' + rows.length + '</span></div>' +
+      '<div><span>Deja în aplicație</span><span class="num">' + exist + '</span></div>' +
+      '<div><span>Lipsesc</span><span class="num" style="color:' + (noi.length ? 'var(--warn)' : 'var(--bt)') + '">' + noi.length + '</span></div>' +
+      (ex.disponibil !== null && ex.disponibil !== undefined && rows.some(function (r) { return r.blocata; })
+        ? '<div><span>Disponibil (sold minus sume blocate)</span><span class="num">' + lei(ex.disponibil) + '</span></div>' : '') +
+      (ex.ok ? '<div class="tot" style="font-weight:400;color:var(--mute);font-size:13px"><span>✓ Extrasul a fost citit complet (soldurile se potrivesc)</span></div>'
+             : '<div class="tot" style="font-weight:400;color:var(--over);font-size:13px"><span>Atenție: e posibil să nu fi citit corect tot extrasul. Verifică lista.</span></div>') + '</div>';
+    if (noi.length) h += '<h2>Lipsesc din aplicație</h2>' + butoaneBifa('grupNoi') + '<div class="lista" id="grupNoi">' + noi.map(function (i) { return randImp(rows[i], i, true); }).join('') + '</div>';
+    else h += '<div class="gol">Nu lipsește nimic din perioada în care folosești aplicația. ✓</div>';
+    if (vechi.length) {
+      h += '<h2>Dinainte să folosești aplicația (' + vechi.length + ')</h2>';
+      if (!arataVechi) h += '<button class="adaugaRand" onclick="arataVechi=true;randeazaImport()">Arată-le, dacă vrei să imporți și istoricul</button>';
+      else h += butoaneBifa('grupVechi') + '<div class="lista" id="grupVechi">' + vechi.map(function (i) { return randImp(rows[i], i, false); }).join('') + '</div>';
+    }
+    if (ex.tip === 'up' && ex.soldFinal !== null && ex.ok) h += '<label class="bif"><input type="checkbox" id="impSold" checked onchange="numaraImport()"><span>Pune soldul ' + esc(IMP.cont) + ' la ' + lei(ex.soldFinal) + ' lei, cât arată extrasul la final</span></label>';
+    h += '<button class="salveaza salveazaFix" id="btnImp" onclick="importa()"></button><div class="msg" id="impMsg"></div>';
+    $('impCont').innerHTML = h;
+    numaraImport();
+  }
+  function butoaneBifa(grup) {
+    return '<div style="display:flex;gap:8px;margin:0 0 8px"><button class="adaugaRand" style="margin:0;height:38px;border-style:solid" onclick="bifeaza(\'' + grup + '\', true)">Bifează tot</button>' +
+      '<button class="adaugaRand" style="margin:0;height:38px;border-style:solid;color:var(--mute)" onclick="bifeaza(\'' + grup + '\', false)">Debifează tot</button></div>';
+  }
+  function bifeaza(grup, val) { [].forEach.call($(grup).querySelectorAll('input[type=checkbox]'), function (c) { c.checked = val; }); numaraImport(); }
+  function selectateImport() { return [].slice.call($('impCont').querySelectorAll('input[type=checkbox]:checked')).map(function (c) { return IMP.pv.rows[+c.getAttribute('data-i')]; }); }
+  function numaraImport() { var n = selectateImport().length, b = $('btnImp'); if (!b) return; b.disabled = !n && !($('impSold') && $('impSold').checked); b.textContent = n ? 'Importă ' + n + (n === 1 ? ' tranzacție' : ' tranzacții') : ($('impSold') && $('impSold').checked ? 'Actualizează doar soldul' : 'Nimic de importat'); }
+  function importa() {
+    var sel = selectateImport(); if (!sel.length && !($('impSold') && $('impSold').checked)) return;
+    $('btnImp').disabled = true; $('impMsg').textContent = 'Se importă…';
+    var sold = $('impSold') && $('impSold').checked ? { final: IMP.ex.soldFinal, sfarsit: sfarsitPerioada(IMP.ex.perioada) } : null;
+    run('importaTranzactii', CHEIE, sel, IMP.cont, sold).then(function (d) {
+      arata(d);
+      $('impCont').innerHTML = '<div class="gol" style="color:var(--bt)">✓ ' + (d.importate ? 'Am adăugat ' + d.importate + (d.importate === 1 ? ' tranzacție' : ' tranzacții') + '. Le găsești în listă cu data lor reală; categoriile le poți schimba atingând tranzacția.' : '') + (sold ? ' Soldul ' + esc(IMP.cont) + ' e acum cel din extras.' : '') + '</div>';
+      $('fisierExtras').value = '';
+    }, function (e) { $('btnImp').disabled = false; $('impMsg').textContent = 'Nu s-a importat: ' + e.message; });
+  }
+
   // ── Datorii ──
-  var DAT = null, formNouDeschis = false, platesteId = null, stergeId = null;
+  var DAT = null, formNouDeschis = false, platesteId = null, maresteId = null, stergeId = null;
   function deschideDatorii() {
     $('datorii').classList.add('on');
     if (DAT) randeazaDatorii(); else $('datCont').innerHTML = '<div class="gol">Se încarcă…</div>';
@@ -877,7 +3344,7 @@
   }
   function inchideDatorii() { $('datorii').classList.remove('on'); formNouDeschis = false; platesteId = null; incarca(); }
   function optConturi(sel) {
-    return ((D && D.conturi) || []).map(function (c) { return '<option' + (c === sel ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('') + '<option value="">Nu înregistra în niciun cont</option>';
+    return ((D && D.conturi) || []).map(function (c) { return '<option' + (c === sel ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('') + '<option value=""' + (sel === '' ? ' selected' : '') + '>Nu înregistra în niciun cont</option>';
   }
   function randeazaDatorii() {
     var active = DAT.filter(function (d) { return d.status !== 'Achitată'; }), gata = DAT.filter(function (d) { return d.status === 'Achitată'; });
@@ -898,7 +3365,10 @@
       '<button class="salveaza" style="margin:0" id="btnDat" onclick="salveazaDatorie()">Salvează</button></div><div class="msg" id="datMsg"></div></div>';
     active.forEach(function (d) { h += cardDatorie(d); });
     if (!active.length && !formNouDeschis) h += '<div class="gol">Nicio datorie activă.</div>';
-    if (gata.length) h += '<h2>Achitate</h2>' + gata.map(function (d) { return '<div class="datorie" style="opacity:.6"><div class="sus"><span class="pers">' + esc(d.persoana) + '</span><span class="num">' + lei(d.suma, 0) + ' lei</span></div><div class="info">' + (d.directie === 'Datorez' ? 'Ai împrumutat' : 'Ai dat cu împrumut') + ', achitată</div></div>'; }).join('');
+    if (gata.length) h += '<h2>Achitate</h2>' + gata.map(function (d) {
+      return maresteId === d.id ? cardDatorie(d) : '<div class="datorie" style="opacity:.7"><div class="sus"><span class="pers">' + esc(d.persoana) + '</span><span class="num">' + lei(d.suma, 0) + ' lei</span></div><div class="info">' + (d.directie === 'Datorez' ? 'Ai împrumutat' : 'Ai dat cu împrumut') + ', achitată</div>' +
+        '<div class="act"><button onclick="maresteId=\'' + d.id + '\';platesteId=null;randeazaDatorii()">+ Împrumut nou la ' + esc(d.persoana) + '</button></div></div>';
+    }).join('');
     $('datCont').innerHTML = h;
     if (formNouDeschis) seg('segDir', function (v) {
       $('dPers').placeholder = v === 'Datorez' ? 'De la cine?' : 'Cui?';
@@ -913,12 +3383,20 @@
       (d.scadenta ? '<div class="info scad' + (z < 0 ? ' tarziu' : '') + '">' + esc(textScadenta(d.scadenta)) + '</div>' : '') +
       (d.nota ? '<div class="info">' + esc(d.nota) + '</div>' : '') +
       (d.platit ? '<div class="bara" style="margin-top:8px"><i style="width:' + p.toFixed(1) + '%;background:var(--bt)"></i></div>' : '');
-    if (platesteId === d.id) {
+    if (maresteId === d.id) {
+      h += '<div class="formMic"><div class="info" style="margin-bottom:2px">' + (out ? 'Cât ai mai împrumutat de la ' : 'Cât i-ai mai dat lui ') + esc(d.persoana) + '?</div>' +
+        '<input id="mSuma" class="camp" type="text" inputmode="decimal" placeholder="Suma (lei)" aria-label="Suma">' +
+        '<select id="mCont" class="camp" aria-label="Contul">' + optConturi('') + '</select>' +
+        '<div class="msg" style="text-align:left">' + (out ? 'Dacă banii au venit în BT și ai primit SMS, lasă „Nu înregistra”: tranzacția există deja (schimbă-i doar categoria în Datorii). Dacă i-ai primit cash, alege Numerar.'
+          : 'Dacă banii au plecat din BT și ai primit SMS, lasă „Nu înregistra”. Dacă i-ai dat cash, alege Numerar.') + '</div>' +
+        '<div class="act"><button onclick="maresteId=null;randeazaDatorii()">Renunță</button><button class="prim" id="btnMr" onclick="maresteDatoria(\'' + d.id + '\')">Adaugă la datorie</button></div><div class="msg" id="mrMsg"></div></div>';
+    } else if (platesteId === d.id) {
       h += '<div class="formMic"><input id="pSuma" class="camp" type="text" inputmode="decimal" value="' + lei(d.rest, d.rest % 1 ? 2 : 0).replace(/\./g, '') + '" aria-label="Suma">' +
         '<select id="pCont" class="camp" aria-label="Contul">' + optConturi('BT') + '</select>' +
         '<div class="act"><button onclick="platesteId=null;randeazaDatorii()">Renunță</button><button class="prim" id="btnPl" onclick="platesteDatoria(\'' + d.id + '\')">Confirmă</button></div><div class="msg" id="plMsg"></div></div>';
     } else {
-      h += '<div class="act"><button class="prim" onclick="platesteId=\'' + d.id + '\';stergeId=null;randeazaDatorii()">' + (out ? 'Am dat înapoi' : 'Am primit înapoi') + '</button>' +
+      h += '<div class="act"><button class="prim" onclick="platesteId=\'' + d.id + '\';maresteId=null;stergeId=null;randeazaDatorii()">' + (out ? 'Am dat înapoi' : 'Am primit înapoi') + '</button>' +
+        '<button onclick="maresteId=\'' + d.id + '\';platesteId=null;stergeId=null;randeazaDatorii()">+ Încă</button>' +
         '<button class="sec' + (stergeId === d.id ? ' confirma' : '') + '" onclick="stergeDatoria(\'' + d.id + '\')">' + (stergeId === d.id ? 'Sigur ștergi?' : 'Șterge') + '</button></div>';
     }
     return h + '</div>';
@@ -934,6 +3412,11 @@
     run('platesteDatorie', CHEIE, { id: id, suma: $('pSuma').value, cont: $('pCont').value }).then(function (l) { DAT = l; platesteId = null; randeazaDatorii(); },
       function (e) { $('btnPl').disabled = false; $('plMsg').textContent = 'Nu s-a salvat: ' + e.message; });
   }
+  function maresteDatoria(id) {
+    $('btnMr').disabled = true; $('mrMsg').textContent = 'Se salvează…';
+    run('maresteDatorie', CHEIE, { id: id, suma: $('mSuma').value, cont: $('mCont').value }).then(function (l) { DAT = l; maresteId = null; randeazaDatorii(); },
+      function (e) { $('btnMr').disabled = false; $('mrMsg').textContent = 'Nu s-a salvat: ' + e.message; });
+  }
   function stergeDatoria(id) {
     if (stergeId !== id) { stergeId = id; randeazaDatorii(); return; }
     run('stergeDatorie', CHEIE, id).then(function (l) { DAT = l; stergeId = null; randeazaDatorii(); }, function () { stergeId = null; randeazaDatorii(); });
@@ -941,6 +3424,7 @@
 
   // ── Setări ──
   function deschideSetari(tab) {
+    if (!tab && tabSet === 'sistem') tab = 'buget';
     if (tab) {
       tabSet = tab;
       [].forEach.call($('segSet').querySelectorAll('button'), function (b) { b.classList.toggle('on', b.getAttribute('data-v') === tab); });
@@ -1016,7 +3500,7 @@
   }
 
   function citesteFormular() {
-    if (!SET) return;
+    if (!SET || tabSet === 'sistem') return;
     var rows = [].slice.call($('setCont').querySelectorAll('.rand'));
     if (tabSet === 'buget') {
       SET.buget = rows.map(function (el, i) {
