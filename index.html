@@ -8,25 +8,32 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Buget">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#EEF1F4" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#151A21" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#131313" id="culoareMeta">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <style>
   /* Singurul lucru de schimbat e linkul de mai jos, în <script>. */
-  html, body { margin:0; height:100%; background:#EEF1F4; }
-  @media (prefers-color-scheme: dark) { html, body { background:#151A21; } }
+  html, body { margin:0; height:100%; background:#131313; }
   iframe { position:fixed; left:0; right:0; top:env(safe-area-inset-top); bottom:env(safe-area-inset-bottom);
            width:100%; height:calc(100% - env(safe-area-inset-top) - env(safe-area-inset-bottom)); border:0; display:block; }
   #msg { font:16px/1.5 -apple-system, system-ui, sans-serif; color:#6A7584; padding:40px 24px; text-align:center; }
 </style>
 </head>
 <body>
+<script>
+  // culoarea temei alese în aplicație (o trimite aplicația; o ținem minte pentru pornirea următoare)
+  function puneCuloare(c) {
+    if (!/^#[0-9a-f]{3,8}$/i.test(c || '')) return;
+    document.documentElement.style.background = c; document.body.style.background = c;
+    document.getElementById('culoareMeta').setAttribute('content', c);
+  }
+  try { puneCuloare(localStorage.getItem('bugetCuloare')); } catch (x) {}
+</script>
 <div id="msg">Se încarcă…</div>
 <script>
   // Linkul Web app din Apps Script (Deploy → Manage deployments), cel care se termină în /exec:
-  var APP_URL = 'https://script.google.com/macros/s/AKfycbzgJZaPxQwf1rC-W01w_3nljxEPJfihtNdZih9C0qGBex8rVzgxUu5NnyT2dFG0hROv/exec';
+  var APP_URL = 'LIPESTE_AICI_LINKUL_EXEC';
 
   // Cheia NU se scrie aici (pagina e publică). O primește din linkul salvat pe ecran: …/buget/?k=CHEIA
   var k = new URLSearchParams(location.search).get('k') || '';
@@ -48,6 +55,7 @@
   addEventListener('message', function (e) {
     var h = ''; try { h = new URL(e.origin).hostname; } catch (x) {}
     if (!/\.googleusercontent\.com$/.test(h) || !e.data) return;
+    if (e.data.buget === 'culoare') { puneCuloare(e.data.c); try { localStorage.setItem('bugetCuloare', e.data.c); } catch (x) {} }
     if (e.data.buget === 'salveaza') { try { localStorage.setItem('bugetCache', JSON.stringify(e.data.d)); } catch (x) {} }
     if (e.data.buget === 'cere') { var d = null; try { d = JSON.parse(localStorage.getItem('bugetCache')); } catch (x) {} if (d) e.source.postMessage({ buget: 'cache', d: d }, e.origin); }
   });
